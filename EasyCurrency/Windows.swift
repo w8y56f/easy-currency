@@ -13,6 +13,14 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     private var preferences: NSWindow?
     private var updater: SPUStandardUpdaterController!
     private var timer: Timer?
+    private var openedFromMenuBar = false
+    private var backgroundLaunch = false
+    @Published var showDockFromMenuBar = UserDefaults.standard.object(forKey: "showDockFromMenuBar") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(showDockFromMenuBar, forKey: "showDockFromMenuBar")
+            updateDock()
+        }
+    }
     @Published var arrowX: CGFloat = 180
     @Published var pinned = false
     @Published var floating = false
@@ -23,6 +31,31 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
             UserDefaults.standard.set(theme, forKey: "theme")
             applyTheme()
         }
+    }
+
+    private var isBackgroundLaunch: Bool {
+        let event = NSAppleEventManager.shared().currentAppleEvent
+        let source = event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue
+        return source == keyAELaunchedAsLogInItem || source == keyAELaunchedAsServiceItem
+    }
+
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        backgroundLaunch = isBackgroundLaunch
+    }
+
+    private func menuBarIcon() -> NSImage {
+        let label = NSAttributedString(string: "¥⇄$", attributes: [
+            .font: NSFont.systemFont(ofSize: 15, weight: .bold),
+            .foregroundColor: NSColor.black
+        ])
+        let size = label.size()
+        let image = NSImage(size: NSSize(width: ceil(size.width), height: 18), flipped: false) { rect in
+            label.draw(at: NSPoint(x: 0, y: (rect.height - size.height) / 2))
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "Easy Currency"
+        return image
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -41,8 +74,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
         automatic = updater.updater.automaticallyChecksForUpdates
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         let button = status.button!
-        button.image = NSImage(systemSymbolName: "dollarsign.arrow.trianglehead.counterclockwise.rotate.90",
-                               accessibilityDescription: "Easy Currency")
+        button.image = menuBarIcon()
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         button.target = self
         button.action = #selector(toggle)
@@ -67,7 +99,12 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
             name: NSWorkspace.didWakeNotification, object: nil)
         timer = Timer.scheduledTimer(timeInterval: 60, target: self, selector: #selector(refresh),
                                      userInfo: nil, repeats: true)
-        refresh()
+        let manualLaunch = notification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool ?? true
+        if manualLaunch && !backgroundLaunch && !isBackgroundLaunch {
+            DispatchQueue.main.async { self.showPanel() }
+        } else {
+            refresh()
+        }
     }
 
     @objc private func sharedChanged() {
@@ -81,15 +118,14 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     func application(_ application: NSApplication, open urls: [URL]) {
         guard urls.contains(where: { $0.scheme == "easycurrency" && $0.host == "panel" }) else { return }
         DispatchQueue.main.async {
-            guard let panel = self.panel else { return }
-            if panel.isVisible {
-                NSApp.activate(ignoringOtherApps: true)
-                self.panel.makeKeyAndOrderFront(nil)
-            } else {
-                self.toggle()
-            }
+            self.showPanel()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.anchorMoved() }
         }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showPanel()
+        return false
     }
 
     func applyTheme() {
@@ -109,14 +145,34 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
 
     @objc func toggle() {
         if panel.isVisible {
-            panel.orderOut(nil)
+            hidePanel()
         } else {
-            model.receiveSharedChanges()
-            position()
-            NSApp.activate(ignoringOtherApps: true)
-            panel.makeKeyAndOrderFront(nil)
-            refresh()
+            showPanel(fromMenuBar: true)
         }
+    }
+
+    private func updateDock(showingPanel: Bool = false, showingSettings: Bool = false) {
+        let panelNeedsDock = (showingPanel || panel.isVisible) && (!openedFromMenuBar || showDockFromMenuBar)
+        let settingsNeedDock = showingSettings || preferences?.isVisible == true || preferences?.isMiniaturized == true
+        let policy: NSApplication.ActivationPolicy = panelNeedsDock || settingsNeedDock ? .regular : .accessory
+        if NSApp.activationPolicy() != policy {
+            NSApp.setActivationPolicy(policy)
+        }
+    }
+
+    private func showPanel(fromMenuBar: Bool = false) {
+        guard panel != nil else { return }
+        openedFromMenuBar = fromMenuBar
+        updateDock(showingPanel: true)
+        refresh()
+        position()
+        NSApp.activate(ignoringOtherApps: true)
+        panel.makeKeyAndOrderFront(nil)
+    }
+
+    private func hidePanel() {
+        panel.orderOut(nil)
+        updateDock()
     }
 
     @objc private func anchorMoved() {
@@ -154,16 +210,21 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     }
 
     func windowDidMove(_ notification: Notification) {
-        if floating { panel.saveFrame(usingName: "FloatingCurrency") }
+        if notification.object as? NSWindow === panel && floating { panel.saveFrame(usingName: "FloatingCurrency") }
     }
 
     func windowDidResignKey(_ notification: Notification) {
+        guard notification.object as? NSWindow === panel else { return }
         DispatchQueue.main.async {
             if !self.floating && !self.pinned && !self.panel.isKeyWindow &&
                 self.panel.childWindows?.isEmpty != false && !self.choosing {
-                self.panel.orderOut(nil)
+                self.hidePanel()
             }
         }
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        DispatchQueue.main.async { self.updateDock() }
     }
 
     var choosing = false
@@ -174,6 +235,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
             let host = NSHostingController(rootView: LocalizedContent { Preferences() }
                 .environmentObject(self).environmentObject(model))
             let window = NSWindow(contentViewController: host)
+            window.delegate = self
             window.styleMask = [.titled, .closable, .miniaturizable]
             window.title = "Easy Currency"
             window.isReleasedWhenClosed = false
@@ -181,6 +243,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
             window.center()
             preferences = window
         }
+        updateDock(showingSettings: true)
         NSApp.activate(ignoringOtherApps: true)
         if let window = preferences, (pinned || floating), panel.isVisible,
            panel.frame.intersects(window.frame), let area = panel.screen?.visibleFrame {

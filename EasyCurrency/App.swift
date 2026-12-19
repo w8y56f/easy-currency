@@ -17,7 +17,7 @@ struct Preferences: View {
                 .tabItem { Label("General", systemImage: "gearshape") }.tag(false)
             About()
                 .tabItem { Label("About", systemImage: "info.circle") }.tag(true)
-        }.frame(width: 454, height: 480)
+        }.frame(width: 454, height: 520)
     }
 }
 
@@ -86,6 +86,7 @@ struct General: View {
                 }.pickerStyle(.segmented)
                 Toggle("Open at login", isOn: Binding(get: { login }, set: setLogin))
                 if !loginError.isEmpty { Text(loginError).foregroundStyle(.secondary) }
+                Toggle("Show in Dock when clicking the menu bar icon", isOn: $windows.showDockFromMenuBar)
             }
             Section {
                 Picker("Maximum decimal places", selection: $digits) {

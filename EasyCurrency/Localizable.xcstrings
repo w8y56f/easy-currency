@@ -67,6 +67,17 @@
         }
       }
     },
+    "Show in Dock when clicking the menu bar icon": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击菜单栏图标时在 Dock 中显示"
+          }
+        }
+      }
+    },
     "Open at login": {
       "extractionState": "manual",
       "localizations": {
