@@ -135,25 +135,22 @@ struct RateView: View {
             } else {
                 column(codes[...], count: large ? 10 : 4)
             }
+            if small, config.showTime, let date = entry.rates?.synced {
+                refreshTime(date).font(.caption).foregroundStyle(.secondary)
+            }
             HStack(spacing: small ? 3 : 4) {
                 Button(intent: RefreshCurrency()) {
-                    Image(systemName: "arrow.clockwise").frame(width: small ? 16 : 22, height: 18)
+                    Image(systemName: "arrow.clockwise")
+                        .foregroundStyle(.blue)
+                        .frame(width: small ? 16 : 22, height: 18)
                 }.buttonStyle(.plain).accessibilityLabel("Refresh rates")
-                if config.showTime, let date = entry.rates?.synced {
-                    if small {
-                        Text(verbatim: date.formatted(.dateTime.hour().minute().locale(preferences.locale)))
-                            .monospacedDigit().fixedSize(horizontal: true, vertical: false)
-                    } else {
-                        Text(date, style: .time)
-                    }
-                    if large {
-                        Text("·")
-                        Text(date, style: .relative)
-                    }
+                if !small, config.showTime, let date = entry.rates?.synced {
+                    refreshTime(date)
                 }
                 Spacer(minLength: 0)
                 Text("Total: \(entry.state.selection.codes.count)")
                     .monospacedDigit().fixedSize(horizontal: small, vertical: false).layoutPriority(1)
+                if small { Spacer(minLength: 0) }
                 Link(destination: URL(string: "easycurrency://panel")!) {
                     Image(systemName: "arrow.up.right")
                         .foregroundStyle(.blue)
@@ -163,6 +160,15 @@ struct RateView: View {
             }.font(.caption).foregroundStyle(.secondary)
         }
         .lineLimit(1).minimumScaleFactor(0.5)
+    }
+
+    private func refreshTime(_ date: Date) -> Text {
+        let time = date.formatted(.verbatim("\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits)", timeZone: .current, calendar: .current))
+        let minutes = Text(.currentDate, format: .offset(to: date, allowedFields: [.minute], sign: .never))
+        if preferences.locale.language.languageCode?.identifier == "zh" {
+            return Text("\(time) · \(minutes)前刷新汇率")
+        }
+        return Text("\(time) · Rates updated \(minutes) ago")
     }
 }
 
