@@ -11,8 +11,10 @@
 		192D8CA8FA84DC93B80A5BCC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */; };
 		2784AE712D37A635E7A4B21F /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE67566A697919E9FD582DF /* App.swift */; };
 		2DB9E4D1469BA5FB652F446E /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F306BBB74ED1A477F50F9743 /* Panel.swift */; };
+		5067AE9E86FCA4562489B4F7 /* Windows.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83F8903CA6042C827A196D3 /* Windows.swift */; };
 		67E5467FDCBEB06DEF98EBBE /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99EF1BF5731F2C8946A2DE4 /* Currency.swift */; };
 		79A72383D6F18E281EA4662F /* CurrencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5BEAFAB86056A01A5C92EF /* CurrencyTests.swift */; };
+		F80565756BA926042FD40D01 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 36BE801410E9760B4110A02B /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,10 +33,23 @@
 		9BE67566A697919E9FD582DF /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		A99EF1BF5731F2C8946A2DE4 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
 		AA9390575B5F005AC4C4DE34 /* EasyCurrency.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EasyCurrency.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C25CFD5B14BA927334631194 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E5859C76E8CBA423E8140ED2 /* EasyCurrencyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EasyCurrencyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E83F8903CA6042C827A196D3 /* Windows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Windows.swift; sourceTree = "<group>"; };
 		EF5BEAFAB86056A01A5C92EF /* CurrencyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyTests.swift; sourceTree = "<group>"; };
 		F306BBB74ED1A477F50F9743 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CD9330BA8C89E970340C9AED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F80565756BA926042FD40D01 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		35C205E962EAFD2B1D6D3DA9 /* EasyCurrency */ = {
@@ -43,8 +58,10 @@
 				9BE67566A697919E9FD582DF /* App.swift */,
 				789B7F6CCBF9882BCEFCBA9D /* Assets.xcassets */,
 				A99EF1BF5731F2C8946A2DE4 /* Currency.swift */,
+				C25CFD5B14BA927334631194 /* Info.plist */,
 				167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */,
 				F306BBB74ED1A477F50F9743 /* Panel.swift */,
+				E83F8903CA6042C827A196D3 /* Windows.swift */,
 			);
 			path = EasyCurrency;
 			sourceTree = "<group>";
@@ -84,6 +101,8 @@
 			buildPhases = (
 				8143A4DBE50983902D814668 /* Sources */,
 				6BEE5458C57356DBDF8B27EB /* Resources */,
+				CD9330BA8C89E970340C9AED /* Frameworks */,
+				86BAC7B5E0137A77B06DE7AA /* Record revision */,
 			);
 			buildRules = (
 			);
@@ -91,6 +110,7 @@
 			);
 			name = EasyCurrency;
 			packageProductDependencies = (
+				36BE801410E9760B4110A02B /* Sparkle */,
 			);
 			productName = EasyCurrency;
 			productReference = AA9390575B5F005AC4C4DE34 /* EasyCurrency.app */;
@@ -135,6 +155,9 @@
 			);
 			mainGroup = F8111BBD3ABEAAEF2B7B1837;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0270DE8DDAC0375AD6529949 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 76C9C245CCF6DCE8495C9F57 /* Products */;
 			projectDirPath = "";
@@ -158,6 +181,29 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		86BAC7B5E0137A77B06DE7AA /* Record revision */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Record revision";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/revision.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "git rev-parse --short=7 HEAD > \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt\" || echo unknown > \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		8143A4DBE50983902D814668 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -166,6 +212,7 @@
 				2784AE712D37A635E7A4B21F /* App.swift in Sources */,
 				67E5467FDCBEB06DEF98EBBE /* Currency.swift in Sources */,
 				2DB9E4D1469BA5FB652F446E /* Panel.swift in Sources */,
+				5067AE9E86FCA4562489B4F7 /* Windows.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -223,7 +270,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "-";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -243,7 +290,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -260,7 +307,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_KEY_LSUIElement = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = EasyCurrency/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -277,7 +325,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_KEY_LSUIElement = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = EasyCurrency/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -356,7 +405,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "-";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -370,7 +419,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -412,6 +461,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0270DE8DDAC0375AD6529949 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		36BE801410E9760B4110A02B /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0270DE8DDAC0375AD6529949 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BE32C0D0D53E46EF98324675 /* Project object */;
 }

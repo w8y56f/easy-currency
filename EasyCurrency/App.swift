@@ -3,61 +3,50 @@ import ServiceManagement
 
 @main
 struct EasyCurrencyApp: App {
-    @StateObject private var model = CurrencyModel()
-    @AppStorage("language") private var language = "system"
-    @AppStorage("theme") private var theme = "system"
-
-    var locale: Locale {
-        let chinese = language == "zh-Hans" || (language == "system" &&
-            Bundle.main.preferredLocalizations.first?.hasPrefix("zh") == true)
-        return Locale(identifier: chinese ? "zh-Hans" : "en")
-    }
-
-    var appearance: ColorScheme? {
-        switch theme {
-        case "dark": return .dark
-        case "light": return .light
-        default: return nil
-        }
-    }
-
+    @NSApplicationDelegateAdaptor(Windows.self) var windows
     var body: some Scene {
-        MenuBarExtra {
-            Panel()
-                .environmentObject(model)
-                .environment(\.locale, locale)
-                .preferredColorScheme(appearance)
-        } label: {
-            Image(systemName: "dollarsign.arrow.trianglehead.counterclockwise.rotate.90")
-                .accessibilityLabel("Easy Currency")
-                .task {
-                    guard NSClassFromString("XCTestCase") == nil else { return }
-                    while !Task.isCancelled {
-                        await model.refresh()
-                        try? await Task.sleep(for: .seconds(60))
-                    }
-                }
-                .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didWakeNotification)) { _ in
-                    Task { await model.refresh() }
-                }
-        }
-        .menuBarExtraStyle(.window)
-        Window("Easy Currency", id: "preferences") {
-            Preferences()
-                .environmentObject(model)
-                .environment(\.locale, locale)
-                .preferredColorScheme(appearance)
-        }
-        .defaultLaunchBehavior(.suppressed)
-        .restorationBehavior(.disabled)
-        .windowResizability(.contentSize)
+        Settings { EmptyView() }
     }
 }
 
 struct Preferences: View {
+    @EnvironmentObject var windows: Windows
+    var body: some View {
+        TabView(selection: $windows.about) {
+            General()
+                .tabItem { Label("General", systemImage: "gearshape") }.tag(false)
+            About()
+                .tabItem { Label("About", systemImage: "info.circle") }.tag(true)
+        }.frame(width: 454, height: 480)
+    }
+}
+
+struct About: View {
+    @EnvironmentObject var windows: Windows
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+    let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+    let revision = Bundle.main.url(forResource: "revision", withExtension: "txt")
+        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }?.trimmingCharacters(in: .whitespacesAndNewlines)
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text(verbatim: "\(ProcessInfo.processInfo.processName) \(version) (\(build))")
+                .font(.system(size: 28, weight: .light))
+            if let revision { Text("(\(revision))").foregroundStyle(.secondary).font(.caption) }
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 116, height: 116)
+            Text(verbatim: "Powered by Stone Wang").font(.headline)
+            Link("View on GitHub", destination: URL(string: "https://github.com/w8y56f/easy-currency")!)
+            Button("Check Now", action: windows.check).padding(.top, 8)
+            Toggle("Automatically Check for Updates",
+                   isOn: Binding(get: { windows.automatic }, set: windows.setAutomatic))
+        }
+    }
+}
+
+struct General: View {
+    @EnvironmentObject var windows: Windows
     @EnvironmentObject var model: CurrencyModel
     @AppStorage("language") var language = "system"
-    @AppStorage("theme") var theme = "system"
     @AppStorage("digits") var digits = 3
     @AppStorage("grouping") var grouping = true
     @AppStorage("codeOnly") var codeOnly = false
@@ -73,7 +62,7 @@ struct Preferences: View {
                     Text(verbatim: "English").tag("en")
                     Text(verbatim: "简体中文").tag("zh-Hans")
                 }
-                Picker("Appearance", selection: $theme) {
+                Picker("Appearance", selection: $windows.theme) {
                     Text("System").tag("system")
                     Text("Light").tag("light")
                     Text("Dark").tag("dark")
@@ -100,15 +89,8 @@ struct Preferences: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
-            HStack {
-                Text(verbatim: "Easy Currency 1.0.0")
-                Spacer()
-                Link("Frankfurter", destination: URL(string: "https://frankfurter.dev")!)
-                Link("GitHub", destination: URL(string: "https://github.com/w8y56f/easy-currency")!)
-            }.font(.caption)
         }
         .formStyle(.grouped)
-        .frame(width: 440, height: 456)
     }
 
     func setLogin(_ enabled: Bool) {

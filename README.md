@@ -13,3 +13,7 @@ macOS 15+ 菜单栏多币种换算工具，使用 SwiftUI 和 AppKit 实现。
 ```sh
 xcodebuild -scheme EasyCurrency -destination 'platform=macOS' test
 ```
+
+底栏可添加币种、复制全部金额、置顶、切换悬浮窗口和打开更多菜单。悬浮时可拖动顶部移动窗口。设置中的“关于”提供手动检查和自动检查更新开关。
+
+更新使用 Sparkle 2.10.1。详见[发布说明](docs/updates.md)。

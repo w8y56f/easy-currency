@@ -3,7 +3,9 @@ import SwiftUI
 struct Panel: View {
     @EnvironmentObject var model: CurrencyModel
     @Environment(\.locale) var locale
-    @Environment(\.openWindow) var openWindow
+    @EnvironmentObject var windows: Windows
+    @State private var copied = false
+    @State private var hovered: String?
     @AppStorage("limit") var limit = 10
     @AppStorage("digits") var digits = 3
     @AppStorage("grouping") var grouping = true
@@ -28,21 +30,6 @@ struct Panel: View {
                 Button { Task { await model.refresh(force: true) } } label: {
                     Image(systemName: "arrow.clockwise")
                 }.disabled(model.loading).help("Refresh")
-                Button {
-                    search = ""
-                    adding = true
-                } label: { Image(systemName: "plus") }
-                    .disabled(full || model.snapshot == nil)
-                    .help(full ? Text("Currency limit reached") : Text("Add currency"))
-                    .popover(isPresented: $adding) { chooser }
-                Menu {
-                    Button("Settings…") {
-                        openWindow(id: "preferences")
-                        NSApp.activate(ignoringOtherApps: true)
-                    }.keyboardShortcut(",")
-                    Button("Quit Easy Currency") { NSApp.terminate(nil) }.keyboardShortcut("q")
-                } label: { Image(systemName: "gearshape") }
-                    .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
             }
             .buttonStyle(.plain)
             .padding(14)
@@ -60,9 +47,17 @@ struct Panel: View {
                 }
             }
             .frame(height: min(CGFloat(model.selection.codes.count * 57),
-                               (NSScreen.main?.visibleFrame.height ?? 780) - 136))
+                               (NSScreen.main?.visibleFrame.height ?? 780) - 178))
+            Divider()
+            toolbar
         }
         .frame(width: 360)
+        .background(Color(nsColor: .windowBackgroundColor))
+        .clipShape(RoundedRectangle(cornerRadius: 15))
+        .onChange(of: model.selection.codes.count) { windows.resize() }
+        .onChange(of: model.failed) { windows.resize() }
+        .onChange(of: adding) { windows.choosing = adding }
+        .onKeyPress(.escape) { windows.toggle(); return .handled }
         .tint(accent)
         .onAppear { Task { await model.refresh() } }
         .onChange(of: editing) { _, code in
@@ -72,6 +67,59 @@ struct Panel: View {
                 (NSApp.keyWindow?.firstResponder as? NSTextView)?.selectAll(nil)
             }
         }
+    }
+
+    var toolbar: some View {
+        HStack(spacing: 0) {
+            Button {
+                search = ""
+                adding = true
+            } label: { icon("plus") }
+                .disabled(full || model.snapshot == nil)
+                .help(full ? Text("Currency limit reached") : Text("Add currency"))
+                .popover(isPresented: $adding) { chooser }
+            Button {
+                let lines = model.selection.codes.map { $0 + " " + formatted($0, edit: false) }
+                NSPasteboard.general.clearContents()
+                copied = NSPasteboard.general.setString(lines.joined(separator: "\n"), forType: .string)
+            } label: {
+                icon(copied ? "checkmark" : "doc.on.doc", active: copied)
+            }.help("Copy all")
+                .task(id: copied) {
+                    guard copied else { return }
+                    try? await Task.sleep(for: .seconds(1.5))
+                    copied = false
+                }
+            Button(action: windows.togglePin) {
+                icon(windows.pinned ? "pin.fill" : "pin", active: windows.pinned)
+            }.help("Pin")
+            Button(action: windows.toggleFloating) {
+                icon("macwindow.on.rectangle", active: windows.floating)
+            }.help("Floating Mode")
+            Menu {
+                Button("About Easy Currency") { windows.settings(about: true) }
+                Button("Check for Updates…", action: windows.check)
+                Divider()
+                Button("Settings…") { windows.settings(about: false) }.keyboardShortcut(",")
+                Divider()
+                Button("Quit Easy Currency") { NSApp.terminate(nil) }.keyboardShortcut("q")
+            } label: { icon("ellipsis.circle") }
+                .menuStyle(.borderlessButton).menuIndicator(.hidden)
+                .frame(width: 69).tint(.secondary).help("More")
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 6)
+        .frame(height: 44)
+    }
+
+    func icon(_ name: String, active: Bool = false) -> some View {
+        Image(systemName: name).font(.system(size: 17))
+            .foregroundStyle(active ? accent : Color.secondary)
+            .frame(maxWidth: .infinity, minHeight: 36)
+            .background(hovered == name ? Color.primary.opacity(0.08) : .clear,
+                        in: RoundedRectangle(cornerRadius: 8))
+            .contentShape(Rectangle())
+            .onHover { inside in hovered = inside ? name : nil }
     }
 
     @ViewBuilder var status: some View {

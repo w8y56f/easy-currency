@@ -6,18 +6,44 @@ settings:
   SWIFT_VERSION: "5.0"
   GENERATE_INFOPLIST_FILE: YES
   CODE_SIGN_IDENTITY: "-"
-  MARKETING_VERSION: 1.0.0
-  CURRENT_PROJECT_VERSION: 1
+  MARKETING_VERSION: 1.1.0
+  CURRENT_PROJECT_VERSION: 2
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.1
 targets:
   EasyCurrency:
     type: application
     platform: macOS
     sources: [EasyCurrency]
+    dependencies:
+      - package: Sparkle
+    info:
+      path: EasyCurrency/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        SUFeedURL: https://raw.githubusercontent.com/w8y56f/easy-currency/main/appcast.xml
+        SUPublicEDKey: vQbDtirEJ53S4T2/vWsH0cNkc/RVKu9a4uHOEdhduvY=
+        SURequireSignedFeed: true
+        SUVerifyUpdateBeforeExtraction: true
+        SUEnableAutomaticChecks: true
+        SUAllowsAutomaticUpdates: false
+        SUScheduledCheckInterval: 86400
+    postBuildScripts:
+      - name: Record revision
+        basedOnDependencyAnalysis: false
+        script: |
+          git rev-parse --short=7 HEAD > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt" || echo unknown > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt"
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/revision.txt
     settings:
       PRODUCT_NAME: Easy Currency
       PRODUCT_MODULE_NAME: EasyCurrency
       PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency
-      INFOPLIST_KEY_LSUIElement: YES
+      ENABLE_USER_SCRIPT_SANDBOXING: NO
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   EasyCurrencyTests:
     type: bundle.unit-test
