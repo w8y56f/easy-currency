@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0F71B41194C4AD4DE6A6340F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 789B7F6CCBF9882BCEFCBA9D /* Assets.xcassets */; };
+		192D8CA8FA84DC93B80A5BCC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */; };
+		2784AE712D37A635E7A4B21F /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE67566A697919E9FD582DF /* App.swift */; };
+		2DB9E4D1469BA5FB652F446E /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F306BBB74ED1A477F50F9743 /* Panel.swift */; };
+		67E5467FDCBEB06DEF98EBBE /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99EF1BF5731F2C8946A2DE4 /* Currency.swift */; };
+		79A72383D6F18E281EA4662F /* CurrencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5BEAFAB86056A01A5C92EF /* CurrencyTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6B06A2110568B8835E541A74 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BE32C0D0D53E46EF98324675 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D41C0CB81FAE01855A7B7FB2;
+			remoteInfo = EasyCurrency;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		789B7F6CCBF9882BCEFCBA9D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9BE67566A697919E9FD582DF /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		A99EF1BF5731F2C8946A2DE4 /* Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Currency.swift; sourceTree = "<group>"; };
+		AA9390575B5F005AC4C4DE34 /* EasyCurrency.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EasyCurrency.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5859C76E8CBA423E8140ED2 /* EasyCurrencyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EasyCurrencyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF5BEAFAB86056A01A5C92EF /* CurrencyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyTests.swift; sourceTree = "<group>"; };
+		F306BBB74ED1A477F50F9743 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		35C205E962EAFD2B1D6D3DA9 /* EasyCurrency */ = {
+			isa = PBXGroup;
+			children = (
+				9BE67566A697919E9FD582DF /* App.swift */,
+				789B7F6CCBF9882BCEFCBA9D /* Assets.xcassets */,
+				A99EF1BF5731F2C8946A2DE4 /* Currency.swift */,
+				167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */,
+				F306BBB74ED1A477F50F9743 /* Panel.swift */,
+			);
+			path = EasyCurrency;
+			sourceTree = "<group>";
+		};
+		4A589A2E5094FAB5D8BF473E /* EasyCurrencyTests */ = {
+			isa = PBXGroup;
+			children = (
+				EF5BEAFAB86056A01A5C92EF /* CurrencyTests.swift */,
+			);
+			path = EasyCurrencyTests;
+			sourceTree = "<group>";
+		};
+		76C9C245CCF6DCE8495C9F57 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA9390575B5F005AC4C4DE34 /* EasyCurrency.app */,
+				E5859C76E8CBA423E8140ED2 /* EasyCurrencyTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F8111BBD3ABEAAEF2B7B1837 = {
+			isa = PBXGroup;
+			children = (
+				35C205E962EAFD2B1D6D3DA9 /* EasyCurrency */,
+				4A589A2E5094FAB5D8BF473E /* EasyCurrencyTests */,
+				76C9C245CCF6DCE8495C9F57 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D41C0CB81FAE01855A7B7FB2 /* EasyCurrency */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 17F73FA8091424AEC04EDB32 /* Build configuration list for PBXNativeTarget "EasyCurrency" */;
+			buildPhases = (
+				8143A4DBE50983902D814668 /* Sources */,
+				6BEE5458C57356DBDF8B27EB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EasyCurrency;
+			packageProductDependencies = (
+			);
+			productName = EasyCurrency;
+			productReference = AA9390575B5F005AC4C4DE34 /* EasyCurrency.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D85D1A1BAF0AB4B0FBE2C079 /* EasyCurrencyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8747C4A43E6511533AE0A15C /* Build configuration list for PBXNativeTarget "EasyCurrencyTests" */;
+			buildPhases = (
+				B104FFFA3A36FA22DE583709 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CFA2E806D71C138EFC6BECC3 /* PBXTargetDependency */,
+			);
+			name = EasyCurrencyTests;
+			packageProductDependencies = (
+			);
+			productName = EasyCurrencyTests;
+			productReference = E5859C76E8CBA423E8140ED2 /* EasyCurrencyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BE32C0D0D53E46EF98324675 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = D0B7285267921697EC559122 /* Build configuration list for PBXProject "EasyCurrency" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+			);
+			mainGroup = F8111BBD3ABEAAEF2B7B1837;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 76C9C245CCF6DCE8495C9F57 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D41C0CB81FAE01855A7B7FB2 /* EasyCurrency */,
+				D85D1A1BAF0AB4B0FBE2C079 /* EasyCurrencyTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6BEE5458C57356DBDF8B27EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F71B41194C4AD4DE6A6340F /* Assets.xcassets in Resources */,
+				192D8CA8FA84DC93B80A5BCC /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8143A4DBE50983902D814668 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2784AE712D37A635E7A4B21F /* App.swift in Sources */,
+				67E5467FDCBEB06DEF98EBBE /* Currency.swift in Sources */,
+				2DB9E4D1469BA5FB652F446E /* Panel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B104FFFA3A36FA22DE583709 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79A72383D6F18E281EA4662F /* CurrencyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CFA2E806D71C138EFC6BECC3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D41C0CB81FAE01855A7B7FB2 /* EasyCurrency */;
+			targetProxy = 6B06A2110568B8835E541A74 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4692E64944CD7A9CCD53538B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5157F0A7DA9D952C86F1D626 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.stone.easycurrency;
+				PRODUCT_MODULE_NAME = EasyCurrency;
+				PRODUCT_NAME = "Easy Currency";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		6C2A3D630D64AD27585E49D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.stone.easycurrency;
+				PRODUCT_MODULE_NAME = EasyCurrency;
+				PRODUCT_NAME = "Easy Currency";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		716D6AEDB9AB417EC3622187 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.stone.easycurrency.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Easy Currency.app/Contents/MacOS/Easy Currency";
+			};
+			name = Release;
+		};
+		8AE31E6EA63F2C506EBA07E4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.stone.easycurrency.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Easy Currency.app/Contents/MacOS/Easy Currency";
+			};
+			name = Debug;
+		};
+		AEDF332BB079EC6BEAFE9869 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		17F73FA8091424AEC04EDB32 /* Build configuration list for PBXNativeTarget "EasyCurrency" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C2A3D630D64AD27585E49D5 /* Debug */,
+				5157F0A7DA9D952C86F1D626 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8747C4A43E6511533AE0A15C /* Build configuration list for PBXNativeTarget "EasyCurrencyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8AE31E6EA63F2C506EBA07E4 /* Debug */,
+				716D6AEDB9AB417EC3622187 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D0B7285267921697EC559122 /* Build configuration list for PBXProject "EasyCurrency" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4692E64944CD7A9CCD53538B /* Debug */,
+				AEDF332BB079EC6BEAFE9869 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BE32C0D0D53E46EF98324675 /* Project object */;
+}

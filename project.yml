@@ -1,0 +1,37 @@
+name: EasyCurrency
+options:
+  deploymentTarget:
+    macOS: "15.0"
+settings:
+  SWIFT_VERSION: "5.0"
+  GENERATE_INFOPLIST_FILE: YES
+  CODE_SIGN_IDENTITY: "-"
+  MARKETING_VERSION: 1.0.0
+  CURRENT_PROJECT_VERSION: 1
+targets:
+  EasyCurrency:
+    type: application
+    platform: macOS
+    sources: [EasyCurrency]
+    settings:
+      PRODUCT_NAME: Easy Currency
+      PRODUCT_MODULE_NAME: EasyCurrency
+      PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency
+      INFOPLIST_KEY_LSUIElement: YES
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  EasyCurrencyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [EasyCurrencyTests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency.tests
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Easy Currency.app/Contents/MacOS/Easy Currency"
+    dependencies:
+      - target: EasyCurrency
+schemes:
+  EasyCurrency:
+    build:
+      targets:
+        EasyCurrency: all
+    test:
+      targets: [EasyCurrencyTests]
