@@ -146,16 +146,11 @@ enum CurrencyInfo {
                 map[code] = region.identifier
             }
         }
-        for pair in ["USD":"US","EUR":"EU","GBP":"GB","AUD":"AU","NZD":"NZ","CHF":"CH","CNY":"CN"] {
+        for pair in ["USD":"US","EUR":"EU","GBP":"GB","AUD":"AU","NZD":"NZ","CHF":"CH","CNY":"CN","TWD":"TW","HKD":"HK","SGD":"SG","JPY":"JP"] {
             map[pair.key] = pair.value
         }
         return map
     }()
-
-    static func flag(_ code: String) -> String {
-        guard let region = regions[code] else { return "🌐" }
-        return String(String.UnicodeScalarView(region.unicodeScalars.compactMap { UnicodeScalar($0.value + 127397) }))
-    }
 
     static func name(_ code: String, _ locale: Locale) -> String {
         locale.localizedString(forCurrencyCode: code) ?? code

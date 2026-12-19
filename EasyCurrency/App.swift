@@ -50,7 +50,7 @@ struct General: View {
     @AppStorage("digits") var digits = 3
     @AppStorage("grouping") var grouping = true
     @AppStorage("codeOnly") var codeOnly = false
-    @AppStorage("limit") var limit = 10
+    @AppStorage("limit") var limit = 15
     @State private var login = SMAppService.mainApp.status == .enabled
     @State private var loginError = ""
 
@@ -80,7 +80,7 @@ struct General: View {
                     Text("Code only").tag(true)
                 }
                 Picker("Currency limit", selection: $limit) {
-                    ForEach(2...10, id: \.self) { count in
+                    ForEach(2...15, id: \.self) { count in
                         Text(String(count)).disabled(count < model.selection.codes.count)
                     }
                 }

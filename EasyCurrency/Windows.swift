@@ -13,6 +13,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     private var preferences: NSWindow?
     private var updater: SPUStandardUpdaterController!
     private var timer: Timer?
+    @Published var arrowX: CGFloat = 180
     @Published var pinned = false
     @Published var floating = false
     @Published var about = false
@@ -26,6 +27,11 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard NSClassFromString("XCTestCase") == nil else { return }
+        let defaults = UserDefaults.standard
+        if !defaults.bool(forKey: "expandedCurrencyLimit") {
+            if defaults.integer(forKey: "limit") == 10 { defaults.set(15, forKey: "limit") }
+            defaults.set(true, forKey: "expandedCurrencyLimit")
+        }
         applyTheme()
         updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
         automatic = updater.updater.automaticallyChecksForUpdates
@@ -84,9 +90,10 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
         let area = (floating ? panel.screen : nil)?.visibleFrame ?? screen.visibleFrame
         let size = panel.contentView!.fittingSize
         let origin = floating ? panel.frame.origin :
-            NSPoint(x: anchor.frame.midX - size.width / 2, y: area.maxY - size.height - 4)
+            NSPoint(x: anchor.frame.midX - size.width / 2, y: area.maxY - size.height)
         let x = max(area.minX, min(origin.x, area.maxX - size.width))
         let y = max(area.minY, min(origin.y, area.maxY - size.height))
+        if !floating { arrowX = anchor.frame.midX - x }
         panel.setFrame(NSRect(origin: NSPoint(x: x, y: y), size: size), display: true)
     }
 
@@ -95,15 +102,17 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     }
 
     func togglePin() {
+        guard !floating else { return }
         pinned.toggle()
         panel.level = pinned ? .floating : .normal
     }
 
     func toggleFloating() {
         floating.toggle()
+        panel.level = floating || pinned ? .floating : .normal
         panel.isMovableByWindowBackground = floating
         if floating { panel.setFrameUsingName("FloatingCurrency") }
-        position()
+        resize()
     }
 
     func windowDidMove(_ notification: Notification) {

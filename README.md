@@ -14,6 +14,8 @@ macOS 15+ 菜单栏多币种换算工具，使用 SwiftUI 和 AppKit 实现。
 xcodebuild -scheme EasyCurrency -destination 'platform=macOS' test
 ```
 
-底栏可添加币种、复制全部金额、置顶、切换悬浮窗口和打开更多菜单。悬浮时可拖动顶部移动窗口。设置中的“关于”提供手动检查和自动检查更新开关。
+底栏可添加币种、复制全部金额、置顶、切换悬浮窗口和打开更多菜单。悬浮时自动置顶，可拖动顶部移动窗口。币种上限默认为 15，复制格式为“人民币(CNY) 33.508”。设置中的“关于”提供手动检查和自动检查更新开关。
 
 更新使用 Sparkle 2.10.1。详见[发布说明](docs/updates.md)。
+
+扁平旗帜来自 [flag-icons 7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2)，遵循 [MIT 许可](EasyCurrency/Flags/flag-icons-LICENSE.txt)。

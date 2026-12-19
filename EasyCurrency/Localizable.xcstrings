@@ -407,6 +407,17 @@
           }
         }
       }
+    },
+    "Always on top in floating mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "悬浮模式下始终置顶"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
