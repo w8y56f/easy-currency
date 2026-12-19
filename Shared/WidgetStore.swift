@@ -43,8 +43,15 @@ struct WidgetState: Codable {
 }
 
 struct WidgetStore {
+    static let scheme = Bundle.main.object(forInfoDictionaryKey: "CurrencyScheme") as! String
+    static let panelURL = URL(string: "\(scheme)://panel")!
+    #if DEBUG
+    static let kind = "EasyCurrencyDevWidget"
+    static let notification = "com.stone.easycurrency.dev.widgetChanged"
+    #else
     static let kind = "EasyCurrencyWidget"
     static let notification = "com.stone.easycurrency.widgetChanged"
+    #endif
     static let shared: WidgetStore? = {
         guard let group = Bundle.main.object(forInfoDictionaryKey: "CurrencyGroup") as? String,
               let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)

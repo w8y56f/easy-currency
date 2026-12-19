@@ -11,7 +11,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     private var status: NSStatusItem!
     private var panel: CurrencyPanel!
     private var preferences: NSWindow?
-    private var updater: SPUStandardUpdaterController!
+    private var updater: SPUStandardUpdaterController?
     private var timer: Timer?
     private var openedFromMenuBar = false
     private var backgroundLaunch = false
@@ -44,17 +44,24 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     }
 
     private func menuBarIcon() -> NSImage {
+        #if DEBUG
+        let color = NSColor.systemOrange
+        #else
+        let color = NSColor.black
+        #endif
         let label = NSAttributedString(string: "¥⇄$", attributes: [
             .font: NSFont.systemFont(ofSize: 15, weight: .bold),
-            .foregroundColor: NSColor.black
+            .foregroundColor: color
         ])
         let size = label.size()
         let image = NSImage(size: NSSize(width: ceil(size.width), height: 18), flipped: false) { rect in
             label.draw(at: NSPoint(x: 0, y: (rect.height - size.height) / 2))
             return true
         }
+        #if !DEBUG
         image.isTemplate = true
-        image.accessibilityDescription = "Easy Currency"
+        #endif
+        image.accessibilityDescription = ProcessInfo.processInfo.processName
         return image
     }
 
@@ -70,8 +77,11 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
         NotificationCenter.default.addObserver(self, selector: #selector(preferencesChanged),
             name: UserDefaults.didChangeNotification, object: UserDefaults.standard)
         applyTheme()
-        updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
-        automatic = updater.updater.automaticallyChecksForUpdates
+        #if !DEBUG
+        let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+        updater = controller
+        automatic = controller.updater.automaticallyChecksForUpdates
+        #endif
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         let button = status.button!
         button.image = menuBarIcon()
@@ -116,7 +126,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {
-        guard urls.contains(where: { $0.scheme == "easycurrency" && $0.host == "panel" }) else { return }
+        guard urls.contains(where: { $0.scheme == WidgetStore.scheme && $0.host == "panel" }) else { return }
         DispatchQueue.main.async {
             self.showPanel()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.anchorMoved() }
@@ -237,7 +247,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
             let window = NSWindow(contentViewController: host)
             window.delegate = self
             window.styleMask = [.titled, .closable, .miniaturizable]
-            window.title = "Easy Currency"
+            window.title = ProcessInfo.processInfo.processName
             window.isReleasedWhenClosed = false
             window.setContentSize(host.view.fittingSize)
             window.center()
@@ -265,7 +275,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
             item.target = self
         }
         add("About Easy Currency", action: #selector(showAbout))
-        add("Check for Updates…", action: #selector(check))
+        if updater != nil { add("Check for Updates…", action: #selector(check)) }
         menu.addItem(.separator())
         add("Settings…", key: ",", action: #selector(showGeneral))
         menu.addItem(.separator())
@@ -280,10 +290,11 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
 
     @objc func check() {
         NSApp.activate(ignoringOtherApps: true)
-        updater.checkForUpdates(nil)
+        updater?.checkForUpdates(nil)
     }
 
     func setAutomatic(_ enabled: Bool) {
+        guard let updater else { return }
         updater.updater.automaticallyChecksForUpdates = enabled
         automatic = updater.updater.automaticallyChecksForUpdates
     }

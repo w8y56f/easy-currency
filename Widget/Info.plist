@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Easy Currency</string>
+	<string>$(CURRENCY_NAME)</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -21,7 +21,9 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>CurrencyGroup</key>
-	<string>$(DEVELOPMENT_TEAM).com.stone.easycurrency</string>
+	<string>$(DEVELOPMENT_TEAM).$(CURRENCY_ID)</string>
+	<key>CurrencyScheme</key>
+	<string>$(CURRENCY_SCHEME)</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

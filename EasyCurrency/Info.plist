@@ -20,17 +20,19 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.stone.easycurrency</string>
+			<string>$(CURRENCY_ID)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>easycurrency</string>
+				<string>$(CURRENCY_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>CurrencyGroup</key>
-	<string>$(DEVELOPMENT_TEAM).com.stone.easycurrency</string>
+	<string>$(DEVELOPMENT_TEAM).$(CURRENCY_ID)</string>
+	<key>CurrencyScheme</key>
+	<string>$(CURRENCY_SCHEME)</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>SUAllowsAutomaticUpdates</key>

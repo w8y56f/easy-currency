@@ -151,7 +151,7 @@ struct RateView: View {
                 Text("Total: \(entry.state.selection.codes.count)")
                     .monospacedDigit().fixedSize(horizontal: small, vertical: false).layoutPriority(1)
                 if small { Spacer(minLength: 0) }
-                Link(destination: URL(string: "easycurrency://panel")!) {
+                Link(destination: WidgetStore.panelURL) {
                     Image(systemName: "arrow.up.right")
                         .foregroundStyle(.blue)
                         .frame(width: small ? 16 : 20, height: 18)
@@ -178,7 +178,11 @@ struct EasyCurrencyWidget: Widget {
         AppIntentConfiguration(kind: WidgetStore.kind, intent: CurrencyConfiguration.self, provider: Provider()) {
             RateView(entry: $0)
         }
+        #if DEBUG
+        .configurationDisplayName("Easy Currency Dev")
+        #else
         .configurationDisplayName("Easy Currency")
+        #endif
         .description("Tap a currency to convert one unit.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()

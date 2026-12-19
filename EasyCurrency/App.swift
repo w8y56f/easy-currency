@@ -36,9 +36,11 @@ struct About: View {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 116, height: 116)
             Text(verbatim: "Powered by Stone Wang").font(.headline)
             Link("View on GitHub", destination: URL(string: "https://github.com/w8y56f/easy-currency")!)
+            #if !DEBUG
             Button("Check Now", action: windows.check).padding(.top, 8)
             Toggle("Automatically Check for Updates",
                    isOn: Binding(get: { windows.automatic }, set: windows.setAutomatic))
+            #endif
         }
     }
 }

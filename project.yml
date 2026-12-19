@@ -3,13 +3,25 @@ options:
   deploymentTarget:
     macOS: "15.0"
 settings:
-  SWIFT_VERSION: "5.0"
-  GENERATE_INFOPLIST_FILE: YES
-  CODE_SIGN_IDENTITY: Apple Development
-  DEVELOPMENT_TEAM: KNS7MMQF3V
-  CODE_SIGN_STYLE: Manual
-  MARKETING_VERSION: 0.9.1
-  CURRENT_PROJECT_VERSION: 6
+  configs:
+    Debug:
+      CURRENCY_ID: com.stone.easycurrency.dev
+      CURRENCY_NAME: Easy Currency Dev
+      CURRENCY_SCHEME: easycurrency-dev
+      CURRENCY_ICON: DevIcon
+    Release:
+      CURRENCY_ID: com.stone.easycurrency
+      CURRENCY_NAME: Easy Currency
+      CURRENCY_SCHEME: easycurrency
+      CURRENCY_ICON: AppIcon
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_IDENTITY: Apple Development
+    DEVELOPMENT_TEAM: KNS7MMQF3V
+    CODE_SIGN_STYLE: Manual
+    MARKETING_VERSION: 0.9.1
+    CURRENT_PROJECT_VERSION: 6
 packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
@@ -22,7 +34,7 @@ targets:
     entitlements:
       path: EasyCurrency/EasyCurrency.entitlements
       properties:
-        com.apple.security.application-groups: ["$(DEVELOPMENT_TEAM).com.stone.easycurrency"]
+        com.apple.security.application-groups: ["$(DEVELOPMENT_TEAM).$(CURRENCY_ID)"]
     dependencies:
       - package: Sparkle
       - target: EasyCurrencyWidget
@@ -30,13 +42,14 @@ targets:
     info:
       path: EasyCurrency/Info.plist
       properties:
-        CurrencyGroup: $(DEVELOPMENT_TEAM).com.stone.easycurrency
+        CurrencyScheme: $(CURRENCY_SCHEME)
+        CurrencyGroup: $(DEVELOPMENT_TEAM).$(CURRENCY_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true
         CFBundleURLTypes:
-          - CFBundleURLName: com.stone.easycurrency
-            CFBundleURLSchemes: [easycurrency]
+          - CFBundleURLName: $(CURRENCY_ID)
+            CFBundleURLSchemes: ["$(CURRENCY_SCHEME)"]
         SUFeedURL: https://raw.githubusercontent.com/w8y56f/easy-currency/main/appcast.xml
         SUPublicEDKey: vQbDtirEJ53S4T2/vWsH0cNkc/RVKu9a4uHOEdhduvY=
         SURequireSignedFeed: true
@@ -59,17 +72,17 @@ targets:
         outputFiles:
           - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/revision.txt
     settings:
-      PRODUCT_NAME: Easy Currency
+      PRODUCT_NAME: $(CURRENCY_NAME)
       PRODUCT_MODULE_NAME: EasyCurrency
-      PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency
+      PRODUCT_BUNDLE_IDENTIFIER: $(CURRENCY_ID)
       ENABLE_USER_SCRIPT_SANDBOXING: NO
-      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_APPICON_NAME: $(CURRENCY_ICON)
   EasyCurrencyWidget:
     type: app-extension
     platform: macOS
     sources: [Widget, Shared, EasyCurrency/Flags, EasyCurrency/Localizable.xcstrings]
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency.widget
+      PRODUCT_BUNDLE_IDENTIFIER: $(CURRENCY_ID).widget
       PRODUCT_MODULE_NAME: EasyCurrency
       SWIFT_INSTALL_MODULE: NO
       SKIP_INSTALL: YES
@@ -77,8 +90,9 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: Easy Currency
-        CurrencyGroup: $(DEVELOPMENT_TEAM).com.stone.easycurrency
+        CFBundleDisplayName: $(CURRENCY_NAME)
+        CurrencyScheme: $(CURRENCY_SCHEME)
+        CurrencyGroup: $(DEVELOPMENT_TEAM).$(CURRENCY_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -88,14 +102,14 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
-        com.apple.security.application-groups: ["$(DEVELOPMENT_TEAM).com.stone.easycurrency"]
+        com.apple.security.application-groups: ["$(DEVELOPMENT_TEAM).$(CURRENCY_ID)"]
   EasyCurrencyTests:
     type: bundle.unit-test
     platform: macOS
     sources: [EasyCurrencyTests]
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency.tests
-      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Easy Currency.app/Contents/MacOS/Easy Currency"
+      PRODUCT_BUNDLE_IDENTIFIER: $(CURRENCY_ID).tests
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/$(CURRENCY_NAME).app/Contents/MacOS/$(CURRENCY_NAME)"
     dependencies:
       - target: EasyCurrency
 schemes:

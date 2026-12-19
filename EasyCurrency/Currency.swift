@@ -37,7 +37,8 @@ final class CurrencyModel: ObservableObject {
     private var restoring = false
     private var retryAfter = Date.distantPast
     private let cache = URL.applicationSupportDirectory
-        .appending(path: "com.stone.easycurrency/rates.json")
+        .appending(path: Bundle.main.bundleIdentifier!)
+        .appending(path: "rates.json")
 
     init(defaults: UserDefaults = .standard, sharedStore: WidgetStore? = nil) {
         store = sharedStore
