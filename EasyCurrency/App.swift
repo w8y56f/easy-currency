@@ -44,6 +44,23 @@ struct About: View {
 }
 
 struct General: View {
+    @Environment(\.locale) private var locale
+    @State private var confirmingRestore = false
+
+    private var restoreMessage: String {
+        let chinese = locale.language.languageCode?.identifier == "zh"
+        let names = Selection.defaultCodes.map { CurrencyInfo.name($0, locale) }
+        let list = names.joined(separator: chinese ? "、" : ", ")
+        var paragraphs = chinese
+            ? ["当前的币种列表及排序将被替换为以下 10 种常用币种：", list + "。", "换算金额将重置为 1 美元。"]
+            : ["Your current currency list and order will be replaced with the following 10 currencies:",
+               list + ".", "The conversion amount will be reset to 1 USD."]
+        if limit < names.count {
+            paragraphs.append(chinese ? "币种数量上限将自动调整为 10。" : "The currency limit will be raised to 10.")
+        }
+        return paragraphs.joined(separator: "\n\n")
+    }
+
     @EnvironmentObject var windows: Windows
     @EnvironmentObject var model: CurrencyModel
     @AppStorage("language") var language = "system"
@@ -61,7 +78,7 @@ struct General: View {
                     Text("System").tag("system")
                     Text(verbatim: "English").tag("en")
                     Text(verbatim: "简体中文").tag("zh-Hans")
-                }
+                }.pickerStyle(.segmented)
                 Picker("Appearance", selection: $windows.theme) {
                     Text("System").tag("system")
                     Text("Light").tag("light")
@@ -88,6 +105,13 @@ struct General: View {
                     Text("Remove currencies before choosing a lower limit.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
+                Button("Restore Default Currencies…") { confirmingRestore = true }
+                    .alert("Restore Default Currencies?", isPresented: $confirmingRestore) {
+                        Button("Cancel", role: .cancel) {}
+                        Button("Restore", role: .destructive) { model.restoreDefaultCurrencies() }
+                    } message: {
+                        Text(verbatim: restoreMessage)
+                    }
             }
         }
         .formStyle(.grouped)

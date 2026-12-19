@@ -7,7 +7,7 @@ final class CurrencyPanel: NSPanel {
 
 @MainActor
 final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindowDelegate {
-    let model = CurrencyModel()
+    let model = CurrencyModel(sharedStore: NSClassFromString("XCTestCase") == nil ? .shared : nil)
     private var status: NSStatusItem!
     private var panel: CurrencyPanel!
     private var preferences: NSWindow?
@@ -32,6 +32,10 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
             if defaults.integer(forKey: "limit") == 10 { defaults.set(15, forKey: "limit") }
             defaults.set(true, forKey: "expandedCurrencyLimit")
         }
+        DistributedNotificationCenter.default().addObserver(self, selector: #selector(sharedChanged),
+            name: Notification.Name(WidgetStore.notification), object: nil, suspensionBehavior: .deliverImmediately)
+        NotificationCenter.default.addObserver(self, selector: #selector(preferencesChanged),
+            name: UserDefaults.didChangeNotification, object: UserDefaults.standard)
         applyTheme()
         updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
         automatic = updater.updater.automaticallyChecksForUpdates
@@ -39,8 +43,14 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
         let button = status.button!
         button.image = NSImage(systemSymbolName: "dollarsign.arrow.trianglehead.counterclockwise.rotate.90",
                                accessibilityDescription: "Easy Currency")
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         button.target = self
         button.action = #selector(toggle)
+        // The menu bar may finish laying out after a widget launches the app.
+        if let anchor = button.window {
+            NotificationCenter.default.addObserver(self, selector: #selector(anchorMoved),
+                name: NSWindow.didMoveNotification, object: anchor)
+        }
         panel = CurrencyPanel(contentRect: .zero, styleMask: [.borderless], backing: .buffered, defer: false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
@@ -60,6 +70,28 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
         refresh()
     }
 
+    @objc private func sharedChanged() {
+        model.receiveSharedChanges()
+    }
+
+    @objc private func preferencesChanged() {
+        model.syncPreferences()
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard urls.contains(where: { $0.scheme == "easycurrency" && $0.host == "panel" }) else { return }
+        DispatchQueue.main.async {
+            guard let panel = self.panel else { return }
+            if panel.isVisible {
+                NSApp.activate(ignoringOtherApps: true)
+                self.panel.makeKeyAndOrderFront(nil)
+            } else {
+                self.toggle()
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.anchorMoved() }
+        }
+    }
+
     func applyTheme() {
         switch theme {
         case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
@@ -71,6 +103,7 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
     }
 
     @objc func refresh() {
+        model.receiveSharedChanges()
         Task { await model.refresh() }
     }
 
@@ -78,11 +111,16 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
         if panel.isVisible {
             panel.orderOut(nil)
         } else {
+            model.receiveSharedChanges()
             position()
             NSApp.activate(ignoringOtherApps: true)
             panel.makeKeyAndOrderFront(nil)
             refresh()
         }
+    }
+
+    @objc private func anchorMoved() {
+        if panel?.isVisible == true && !floating { position() }
     }
 
     func position() {
@@ -154,7 +192,30 @@ final class Windows: NSObject, ObservableObject, NSApplicationDelegate, NSWindow
         preferences?.makeKeyAndOrderFront(nil)
     }
 
-    func check() {
+    func showMore(locale: Locale) {
+        let menu = NSMenu()
+        let language = locale.language.languageCode?.identifier == "zh" ? "zh-Hans" : "en"
+        let bundle = Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
+        func add(_ title: String, key: String = "", action: Selector) {
+            let item = menu.addItem(withTitle: bundle.localizedString(forKey: title, value: title, table: nil),
+                                    action: action, keyEquivalent: key)
+            item.target = self
+        }
+        add("About Easy Currency", action: #selector(showAbout))
+        add("Check for Updates…", action: #selector(check))
+        menu.addItem(.separator())
+        add("Settings…", key: ",", action: #selector(showGeneral))
+        menu.addItem(.separator())
+        add("Quit Easy Currency", key: "q", action: #selector(quit))
+        let anchor = NSPoint(x: panel.frame.maxX - 65, y: panel.frame.minY + 4)
+        menu.popUp(positioning: nil, at: anchor, in: nil)
+    }
+
+    @objc private func showGeneral() { settings(about: false) }
+    @objc private func showAbout() { settings(about: true) }
+    @objc private func quit() { NSApp.terminate(nil) }
+
+    @objc func check() {
         NSApp.activate(ignoringOtherApps: true)
         updater.checkForUpdates(nil)
     }

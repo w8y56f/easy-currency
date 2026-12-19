@@ -11,7 +11,7 @@ struct Panel: View {
     @AppStorage("grouping") var grouping = true
     @AppStorage("codeOnly") var codeOnly = false
     @FocusState private var editing: String?
-    @State private var draft = ""
+    @State private var draft: (code: String, revision: Int, text: String)?
     @State private var adding = false
     @State private var search = ""
     @State private var dragging: String?
@@ -21,29 +21,52 @@ struct Panel: View {
     @GestureState private var tracking = false
     @State private var cancelled = false
     @State private var escapeMonitor: Any?
-    private let rowHeight: CGFloat = 57
+    @Environment(\.colorScheme) private var scheme
+    @State private var frames: [String: CGRect] = [:]
+    private let rowHeight: CGFloat = 52
+    private let gap: CGFloat = 8
+    private var contentHeight: CGFloat {
+        CGFloat(model.selection.codes.count) * (rowHeight + gap) + gap
+    }
+    private var cardColor: Color {
+        scheme == .dark ? Color(white: 0.208) : Color(white: 0.941)
+    }
     private var viewport: CGFloat {
-        min(CGFloat(model.selection.codes.count) * rowHeight,
+        min(contentHeight,
             (NSScreen.main?.visibleFrame.height ?? 780) - 185)
     }
     private var outline: PanelOutline {
         PanelOutline(center: windows.floating ? nil : windows.arrowX)
     }
     private let accent = Color(red: 0.04, green: 0.57, blue: 0.51)
+    private var versionLabel: String? {
+        guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+              let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
+        else { return nil }
+        return "\(version)(\(build))"
+    }
 
     var full: Bool { model.selection.codes.count >= limit }
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 14) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Easy Currency").font(.headline)
-                    status
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text("Easy Currency").font(.system(size: 17, weight: .bold))
+                    if let versionLabel {
+                        Text(verbatim: versionLabel).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Text("Total: \(model.selection.codes.count)")
+                        .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                 }
-                Spacer()
-                Button { Task { await model.refresh(force: true) } } label: {
-                    Image(systemName: "arrow.clockwise")
-                }.disabled(model.loading).help("Refresh")
+                HStack(spacing: 14) {
+                    status
+                    Spacer(minLength: 0)
+                    Button { Task { await model.refresh(force: true) } } label: {
+                        Image(systemName: "arrow.clockwise")
+                    }.disabled(model.loading).help("Refresh rates")
+                }
             }
             .buttonStyle(.plain)
             .padding(14)
@@ -65,16 +88,46 @@ struct Panel: View {
         .onChange(of: model.failed) { windows.resize() }
         .onChange(of: adding) { windows.choosing = adding }
         .onKeyPress(.escape) {
-            if tracking { cancelDrag() } else { windows.toggle() }
+            if tracking {
+                cancelDrag()
+            } else if !windows.pinned && !windows.floating {
+                windows.toggle()
+            }
             return .handled
         }
         .tint(accent)
         .onAppear { Task { await model.refresh() } }
+        .onChange(of: model.editorRevision) {
+            draft = nil
+            scroll.scrollTo(edge: .top)
+            editing = nil
+            if let panel = NSApp.keyWindow as? CurrencyPanel { focusDefault(in: panel) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { event in
+            if let panel = event.object as? CurrencyPanel { focusDefault(in: panel) }
+        }
+        .defaultFocus($editing, model.selection.source)
         .onChange(of: editing) { _, code in
+            draft = nil
             guard let code else { return }
-            draft = formatted(code, edit: true)
+            model.activate(code)
             DispatchQueue.main.async {
-                (NSApp.keyWindow?.firstResponder as? NSTextView)?.selectAll(nil)
+                guard editing == code, let panel = NSApp.keyWindow as? CurrencyPanel else { return }
+                (panel.firstResponder as? NSTextView)?.selectAll(nil)
+            }
+        }
+    }
+
+    private func focusDefault(in panel: CurrencyPanel) {
+        guard model.needsDefaultFocus else { return }
+        DispatchQueue.main.async {
+            guard panel.isKeyWindow, model.needsDefaultFocus else { return }
+            model.needsDefaultFocus = false
+            scroll.scrollTo(id: model.selection.source)
+            editing = model.selection.source
+            DispatchQueue.main.async {
+                guard panel.isKeyWindow, editing == model.selection.source else { return }
+                (panel.firstResponder as? NSTextView)?.selectAll(nil)
             }
         }
     }
@@ -90,7 +143,7 @@ struct Panel: View {
                 .popover(isPresented: $adding) { chooser }
             Button {
                 let lines = model.selection.codes.map { code in
-                    CurrencyInfo.name(code, locale) + "(" + code + ") " + formatted(code, edit: false)
+                    formatted(code, edit: false) + "\t" + CurrencyInfo.name(code, locale) + "(" + code + ")"
                 }
                 NSPasteboard.general.clearContents()
                 copied = NSPasteboard.general.setString(lines.joined(separator: "\n"), forType: .string)
@@ -110,21 +163,9 @@ struct Panel: View {
             Button(action: windows.toggleFloating) {
                 icon("macwindow.on.rectangle", active: windows.floating)
             }.help("Floating Mode")
-            Menu {
-                Button("About Easy Currency") { windows.settings(about: true) }
-                Button("Check for Updates…", action: windows.check)
-                Divider()
-                Button("Settings…") { windows.settings(about: false) }.keyboardShortcut(",")
-                Divider()
-                Button("Quit Easy Currency") { NSApp.terminate(nil) }.keyboardShortcut("q")
-            } label: {
-                Color.clear.frame(width: 69, height: 36).contentShape(Rectangle())
-            }
-                .menuStyle(.borderlessButton).menuIndicator(.hidden)
-                .frame(width: 69)
-                .overlay(icon("ellipsis.circle").allowsHitTesting(false))
-                .onHover { hovered = $0 ? "ellipsis.circle" : nil }
-                .help("More")
+            Button { windows.showMore(locale: locale) } label: {
+                icon("ellipsis.circle")
+            }.help("More")
         }
         .buttonStyle(.plain)
         .padding(.horizontal, 6)
@@ -155,8 +196,12 @@ struct Panel: View {
                         .help("Provider date is ahead of the local date")
                 }
                 Text("Rates updated")
-                Text(verbatim: formatter.string(from: snapshot.synced))
+                TimelineView(.periodic(from: snapshot.synced, by: 60)) { context in
+                    let relative = SyncTime.relative(snapshot.synced, now: context.date, locale: locale)
+                    Text(verbatim: formatter.string(from: snapshot.synced) + " (" + relative + ")")
+                }
             }.font(.caption).foregroundStyle(.secondary)
+                .lineLimit(1).minimumScaleFactor(0.82)
                 .help(Text("Frankfurter · Rate dates ") + Text(verbatim: snapshot.dates))
         }
     }
@@ -168,19 +213,26 @@ struct Panel: View {
         return Money.display(value, digits: edit && code == model.selection.source ? 30 : digits, grouping: !edit && grouping)
     }
 
+    private func displayedAmount(_ code: String) -> String {
+        if editing == code, let draft, draft.code == code, draft.revision == model.editorRevision {
+            return draft.text
+        }
+        return formatted(code, edit: editing == code)
+    }
+
     func amount(_ code: String) -> Binding<String> {
-        Binding {
-            editing == code ? draft : formatted(code, edit: false)
+        let revision = model.editorRevision
+        return Binding {
+            displayedAmount(code)
         } set: { text in
-            guard editing == code else { return }
+            guard editing == code, revision == model.editorRevision else { return }
             let value = Money.parse(text)
             guard value != nil || ["", "-", Locale.current.decimalSeparator ?? "."].contains(text) else {
                 NSSound.beep()
                 return
             }
-            draft = text
-            model.selection.source = code
-            model.selection.amount = value
+            draft = (code, revision, text)
+            model.applyAmount(value, from: code, revision: revision)
         }
     }
 
@@ -195,6 +247,13 @@ struct Panel: View {
         } else {
             Image(systemName: "globe").frame(width: small ? 26 : 36)
         }
+    }
+
+    private func amountWidth(_ code: String) -> CGFloat {
+        let text = displayedAmount(code)
+        let font = NSFont.monospacedDigitSystemFont(ofSize: 22, weight: .regular)
+        let width = (text as NSString).size(withAttributes: [.font: font]).width
+        return min(codeOnly ? 210 : 146, max(84, ceil(width) + 8))
     }
 
     func row(_ code: String) -> some View {
@@ -215,14 +274,19 @@ struct Panel: View {
                 .textFieldStyle(.plain)
                 .multilineTextAlignment(.trailing)
                 .font(.system(size: 22).monospacedDigit())
-                .frame(width: codeOnly ? 210 : 146)
+                .frame(width: amountWidth(code))
                 .focused($editing, equals: code)
+                .id(model.editorRevision)
                 .onSubmit { editing = nil }
                 .accessibilityLabel(code)
                 .help(formatted(code, edit: false))
         }
-        .padding(.horizontal, 14).frame(height: 56)
-        .background(editing == code ? accent.opacity(0.12) : .clear)
+        .padding(.horizontal, 10).frame(height: rowHeight)
+        .background(cardColor)
+        .overlay {
+            if model.selection.source == code { accent.opacity(0.12).allowsHitTesting(false) }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 7))
         .contentShape(Rectangle())
         .contextMenu {
             Button("Remove", role: .destructive) {
@@ -232,9 +296,17 @@ struct Panel: View {
         }
     }
 
-    private var insertion: Int? {
-        guard dragging != nil, (0...360).contains(cursor.x), (0...viewport).contains(cursor.y) else { return nil }
-        return max(0, min(model.selection.codes.count, Int(((cursor.y + offset) / rowHeight).rounded())))
+    private func destination(at point: CGPoint) -> (index: Int, y: CGFloat)? {
+        let codes = model.selection.codes
+        guard let dragging, let source = codes.firstIndex(of: dragging),
+              (0...360).contains(point.x), (0...viewport).contains(point.y) else { return nil }
+        let cards = codes.compactMap { frames[$0] }
+        guard cards.count == codes.count, let last = cards.last else { return nil }
+        let index = cards.firstIndex { point.y < $0.midY } ?? cards.count
+        guard index != source && index != source + 1 else { return nil }
+        let above = index == 0 ? cards[0].minY - gap : cards[index - 1].maxY
+        let below = index == cards.count ? last.maxY + gap : cards[index].minY
+        return (index, (above + below) / 2)
     }
 
     private func cancelDrag() {
@@ -268,28 +340,53 @@ struct Panel: View {
             .onEnded { value in
                 cursor = value.location
                 defer { finishDrag() }
-                guard let target = insertion, let source = model.selection.codes.firstIndex(of: code) else { return }
+                guard let target = destination(at: value.location)?.index, let source = model.selection.codes.firstIndex(of: code) else { return }
                 withAnimation(.easeInOut(duration: 0.2)) {
                     model.selection.codes.move(fromOffsets: [source], toOffset: target)
                 }
             }
     }
 
+    private var previewOrigin: CGFloat {
+        guard let line = destination(at: cursor)?.y else { return cursor.y - 24 }
+        if line < 54 { return line + 5 }
+        if line > viewport - 54 { return line - 53 }
+        return cursor.y < line ? line - 53 : line + 5
+    }
+
     private var currencyList: some View {
         ScrollView {
-            VStack(spacing: 0) {
+            VStack(spacing: gap) {
                 ForEach(model.selection.codes, id: \.self) { code in
                     row(code)
                         .opacity(dragging == code ? 0.35 : 1)
-                        .frame(height: rowHeight)
-                        .overlay(alignment: .bottom) { Divider().padding(.leading, 60) }
+                        .onGeometryChange(for: CGRect.self) { geometry in
+                            geometry.frame(in: .named("currencyList"))
+                        } action: { frame in
+                            frames[code] = frame
+                        }
                 }
             }
+            .scrollTargetLayout()
+            .padding(.horizontal, 10)
+            .padding(.vertical, gap)
         }
         .scrollPosition($scroll)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y } action: { _, y in offset = y }
         .frame(height: viewport)
         .coordinateSpace(name: "currencyList")
+        .overlay(alignment: .top) {
+            if let target = destination(at: cursor) {
+                HStack(spacing: 0) {
+                    Circle().frame(width: 5, height: 5)
+                    Rectangle().frame(height: 2)
+                    Circle().frame(width: 5, height: 5)
+                }
+                .foregroundStyle(accent).padding(.horizontal, 10)
+                .offset(y: target.y - 2.5)
+                .allowsHitTesting(false)
+            }
+        }
         .overlay(alignment: .top) {
             if let code = dragging {
                 HStack {
@@ -301,17 +398,8 @@ struct Panel: View {
                 .padding(.horizontal, 14).frame(height: 48)
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 9))
                 .shadow(radius: 5).opacity(0.9)
-                .offset(y: cursor.y - 24).allowsHitTesting(false)
-            }
-            if let insertion {
-                HStack(spacing: 0) {
-                    Circle().frame(width: 6, height: 6)
-                    Rectangle().frame(height: 2)
-                    Circle().frame(width: 6, height: 6)
-                }
-                .foregroundStyle(accent).padding(.horizontal, 6)
-                .offset(y: min(viewport - 6, max(0, CGFloat(insertion) * rowHeight - offset - 3)))
-                .allowsHitTesting(false)
+                .padding(.horizontal, 10)
+                .offset(y: previewOrigin).allowsHitTesting(false)
             }
         }
         .clipped()
@@ -319,8 +407,9 @@ struct Panel: View {
         .onDisappear { finishDrag() }
         .task(id: dragging) {
             while dragging != nil && !Task.isCancelled {
-                if insertion != nil && (cursor.y < 28 || cursor.y > viewport - 28) {
-                    let end = CGFloat(model.selection.codes.count) * rowHeight - viewport
+                if (0...360).contains(cursor.x), (0...viewport).contains(cursor.y),
+                   cursor.y < 28 || cursor.y > viewport - 28 {
+                    let end = contentHeight - viewport
                     scroll.scrollTo(y: max(0, min(end, offset + (cursor.y < 28 ? -6 : 6))))
                 }
                 try? await Task.sleep(for: .milliseconds(20))
@@ -330,11 +419,7 @@ struct Panel: View {
 
     var choices: [String] {
         let available = Set(model.snapshot?.quotes.keys.map { $0 } ?? []).union(["USD"])
-        return available.intersection(Locale.commonISOCurrencyCodes).sorted().filter { code in
-            search.isEmpty || [code, CurrencyInfo.name(code, Locale(identifier: "zh-Hans")),
-                              CurrencyInfo.name(code, Locale(identifier: "en"))]
-                .contains { $0.localizedCaseInsensitiveContains(search) }
-        }
+        return CurrencyInfo.search(available, for: search)
     }
 
     var chooser: some View {

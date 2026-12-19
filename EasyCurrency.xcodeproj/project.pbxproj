@@ -8,155 +8,317 @@
 
 /* Begin PBXBuildFile section */
 		0000C8560FDED52E83EE596F /* flag-et.png in Resources */ = {isa = PBXBuildFile; fileRef = 02B174C49C0EF51FD3C1D194 /* flag-et.png */; };
+		000581A9F6455942568C9AF3 /* flag-gi.png in Resources */ = {isa = PBXBuildFile; fileRef = 270F3F0502D4609B0627FA5A /* flag-gi.png */; };
 		00A9F3DC7C67F7436853E241 /* flag-bz.png in Resources */ = {isa = PBXBuildFile; fileRef = 58B2F3EF0753BD287B7376FA /* flag-bz.png */; };
 		016D13AC9E3522AD2D064F4E /* flag-ec.png in Resources */ = {isa = PBXBuildFile; fileRef = D239E96C18F47BDF88105EE6 /* flag-ec.png */; };
+		024579523E956429BCE189A4 /* flag-icons-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 34DCF45D3ABCFEAD8A8945FE /* flag-icons-LICENSE.txt */; };
+		0455936BAD84626BBEE1F44E /* flag-mc.png in Resources */ = {isa = PBXBuildFile; fileRef = 275325E3782A5297BCD91128 /* flag-mc.png */; };
+		04F977697F12DFA642D71EC2 /* flag-ci.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D1DABA580CE30A60BE377A6 /* flag-ci.png */; };
+		053EA76E081C2579B3481683 /* flag-ga.png in Resources */ = {isa = PBXBuildFile; fileRef = CDD0B90A8BA1FD9B667A6188 /* flag-ga.png */; };
+		05877600D29A8540F4786D99 /* flag-py.png in Resources */ = {isa = PBXBuildFile; fileRef = FE5EA5A27A48ED003C5902D8 /* flag-py.png */; };
 		06E2E3DDBDB0BE50B6AA33A3 /* flag-ru.png in Resources */ = {isa = PBXBuildFile; fileRef = 91A5900FEABB05902281AFA2 /* flag-ru.png */; };
+		07117A060215925551369019 /* flag-kg.png in Resources */ = {isa = PBXBuildFile; fileRef = 48DD327737743675ACB61D9A /* flag-kg.png */; };
 		071B5053046872E1988BF0C7 /* flag-sv.png in Resources */ = {isa = PBXBuildFile; fileRef = 1EFABF26A0563E5B4DE1A88E /* flag-sv.png */; };
 		0720F77674C08D5BE606FFA9 /* flag-hk.png in Resources */ = {isa = PBXBuildFile; fileRef = 35FD0A6349B0A046815C26E0 /* flag-hk.png */; };
+		07A3B317C77587EC5860D6F0 /* flag-mr.png in Resources */ = {isa = PBXBuildFile; fileRef = B62138265A3A839F34F1C646 /* flag-mr.png */; };
 		07ABDE8E6785F1DC42F5DBB5 /* flag-sy.png in Resources */ = {isa = PBXBuildFile; fileRef = 96DBDD71479C26982EE41305 /* flag-sy.png */; };
 		07BF6B8A7CCD3DABD125139B /* flag-pg.png in Resources */ = {isa = PBXBuildFile; fileRef = 87CABF89EF2CF48BD7770917 /* flag-pg.png */; };
+		07CB8C2B34878EAB8EB945FE /* flag-mx.png in Resources */ = {isa = PBXBuildFile; fileRef = 84BB8D0D82E486937203C975 /* flag-mx.png */; };
+		07CDB08A7F3FC2A116433EE4 /* flag-rs.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E8F75711D72E6469A043345 /* flag-rs.png */; };
 		086CC4B1F54B3E91B68DA7F1 /* flag-is.png in Resources */ = {isa = PBXBuildFile; fileRef = 1914E91B8651BCD1661B3287 /* flag-is.png */; };
+		08E1069F8AB042184B85C0BA /* flag-cd.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E5D7753E3807CE5C47D1571 /* flag-cd.png */; };
+		0A19990D49B44111ABADD617 /* flag-hn.png in Resources */ = {isa = PBXBuildFile; fileRef = 4197FBCF0571B62831707E4B /* flag-hn.png */; };
+		0A3DC41BA62938DFFD94D4F9 /* flag-ml.png in Resources */ = {isa = PBXBuildFile; fileRef = 4450802678677B4775E17A8D /* flag-ml.png */; };
 		0A481F1DFFE022F313337DA9 /* flag-aw.png in Resources */ = {isa = PBXBuildFile; fileRef = 7DA1906A228F2B42E2BE1C0A /* flag-aw.png */; };
+		0A934E4D0BE774269895904D /* flag-cn.png in Resources */ = {isa = PBXBuildFile; fileRef = 36979BC035B280D1A954B024 /* flag-cn.png */; };
 		0BC5E95BE054DC74F3A8BBF5 /* flag-tf.png in Resources */ = {isa = PBXBuildFile; fileRef = 79A72F5FFEA16DC7A07D9F8B /* flag-tf.png */; };
 		0C10F54669635DC4CCC1D6FA /* flag-je.png in Resources */ = {isa = PBXBuildFile; fileRef = 507B75CAA2BFF159E4EF0379 /* flag-je.png */; };
+		0C7B4585030B3E918EBA10E8 /* flag-hm.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CAD4C28A091CC410E576842 /* flag-hm.png */; };
+		0CA4FD36536FBA1AF1C30987 /* flag-it.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AADCCE51D66F61261B90BE3 /* flag-it.png */; };
+		0CF73623285FAFA833DB195B /* flag-np.png in Resources */ = {isa = PBXBuildFile; fileRef = 5BCF8D65878776A025DD9C06 /* flag-np.png */; };
+		0E2A503A515770B49B74179F /* flag-pr.png in Resources */ = {isa = PBXBuildFile; fileRef = A97F983FCD62BF1AAB22A458 /* flag-pr.png */; };
+		0E94AE85B963CAD46F5E5F22 /* flag-dj.png in Resources */ = {isa = PBXBuildFile; fileRef = 65FEDF6B33E2C37EF3B64506 /* flag-dj.png */; };
 		0F390AA4F48F6F7A6F077BC3 /* flag-bm.png in Resources */ = {isa = PBXBuildFile; fileRef = 0CA2DFBD5CE6E88B149C14C3 /* flag-bm.png */; };
 		0F71B41194C4AD4DE6A6340F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 789B7F6CCBF9882BCEFCBA9D /* Assets.xcassets */; };
 		0F73E3EABCB651D7FFEF5D5A /* flag-gd.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F93940B993C1B446E9A7664 /* flag-gd.png */; };
 		107EFAD336DC0942CB233AD3 /* flag-sk.png in Resources */ = {isa = PBXBuildFile; fileRef = 0C4A094E5D8B01E77877FB51 /* flag-sk.png */; };
+		108940FEC41B34A9F947D945 /* flag-ck.png in Resources */ = {isa = PBXBuildFile; fileRef = 3FBFEB9BD8AB1E502D5944F0 /* flag-ck.png */; };
+		10CF07104DEAC2E8A0319CC7 /* flag-gg.png in Resources */ = {isa = PBXBuildFile; fileRef = B192E2A7F674CCABD566CB56 /* flag-gg.png */; };
 		1196AF05931C294023110A37 /* flag-mn.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A33E949BB1FA603F4A736F6 /* flag-mn.png */; };
 		11AB07FC34ABD630E669284B /* flag-xx.png in Resources */ = {isa = PBXBuildFile; fileRef = ABA0EABD1993A3C397843EC5 /* flag-xx.png */; };
 		11B38032DA1A1DB3245EEB12 /* flag-cf.png in Resources */ = {isa = PBXBuildFile; fileRef = DB836913AC1B33E86679B28F /* flag-cf.png */; };
 		1214501181CC7177E53C4EC6 /* flag-cv.png in Resources */ = {isa = PBXBuildFile; fileRef = 8F37FDFAF2A838FE5221BEE9 /* flag-cv.png */; };
+		12D893D1C3AB8F9FD9380362 /* flag-pa.png in Resources */ = {isa = PBXBuildFile; fileRef = 505FAE4E9083441A344E37F4 /* flag-pa.png */; };
 		12F5000B353A25A0877ADBD9 /* flag-am.png in Resources */ = {isa = PBXBuildFile; fileRef = 320ADD391D566C2FA8EB62E5 /* flag-am.png */; };
+		138CFF8F0E8F8F3982402E39 /* flag-lu.png in Resources */ = {isa = PBXBuildFile; fileRef = EC34F9B873C1AB3B46507E33 /* flag-lu.png */; };
+		139C18E85F21BD545FC5F36A /* flag-bz.png in Resources */ = {isa = PBXBuildFile; fileRef = 58B2F3EF0753BD287B7376FA /* flag-bz.png */; };
+		13C466DE57D3ED16EDEAED59 /* flag-br.png in Resources */ = {isa = PBXBuildFile; fileRef = 4ADA1CD05E540B786ED582A8 /* flag-br.png */; };
+		1458950FD14C8955F23E45C0 /* flag-pg.png in Resources */ = {isa = PBXBuildFile; fileRef = 87CABF89EF2CF48BD7770917 /* flag-pg.png */; };
+		14A6C5BA07D8DCEFE11AADE2 /* flag-un.png in Resources */ = {isa = PBXBuildFile; fileRef = 2EB8D1C5DA394EEC69D1D799 /* flag-un.png */; };
 		1518C83A9365064568705B87 /* flag-nr.png in Resources */ = {isa = PBXBuildFile; fileRef = 5DAAF91DDC91C663C023A71B /* flag-nr.png */; };
+		154A3011400160249C5B709F /* flag-pe.png in Resources */ = {isa = PBXBuildFile; fileRef = 6B6075B07ED591AEEBFA9EF5 /* flag-pe.png */; };
 		1632C736EEC74C067F1CBD9F /* flag-kg.png in Resources */ = {isa = PBXBuildFile; fileRef = 48DD327737743675ACB61D9A /* flag-kg.png */; };
 		16538797D805B9628FE5847F /* flag-tg.png in Resources */ = {isa = PBXBuildFile; fileRef = 67507770D27B37667FB4486A /* flag-tg.png */; };
+		1694C97CAE232E6B6B99D0F8 /* flag-za.png in Resources */ = {isa = PBXBuildFile; fileRef = 4BED31A260DE2746DB95BBEA /* flag-za.png */; };
+		17DBAC58E2D7054B42A454B8 /* flag-ar.png in Resources */ = {isa = PBXBuildFile; fileRef = FBED7D7C3F8505089CE1EAF8 /* flag-ar.png */; };
+		18EFFD8027EC116705DD7CBF /* flag-bs.png in Resources */ = {isa = PBXBuildFile; fileRef = B86CB251168107C69E2D7D76 /* flag-bs.png */; };
 		192D8CA8FA84DC93B80A5BCC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */; };
 		1A7502BAECC0DC9960E423FF /* flag-xk.png in Resources */ = {isa = PBXBuildFile; fileRef = 8D29832B54CC2DBC91DCEF59 /* flag-xk.png */; };
 		1A889D6B2A10A4BE5F0D500C /* flag-ps.png in Resources */ = {isa = PBXBuildFile; fileRef = E7C8BC524909892EBCEB2BC2 /* flag-ps.png */; };
+		1ACD7B375C85A733F83C28AC /* flag-ru.png in Resources */ = {isa = PBXBuildFile; fileRef = 91A5900FEABB05902281AFA2 /* flag-ru.png */; };
 		1B4E565EA0BEB465996CCE03 /* flag-pc.png in Resources */ = {isa = PBXBuildFile; fileRef = BBD6CF08DD461A0CF7303E28 /* flag-pc.png */; };
+		1CE0B8BC3E10BA7A5F2874F8 /* flag-pk.png in Resources */ = {isa = PBXBuildFile; fileRef = 28435134CC3BEE1A799BCDF8 /* flag-pk.png */; };
 		1CF58CDE774CCBC19CEBA42C /* flag-ic.png in Resources */ = {isa = PBXBuildFile; fileRef = EB0A45AC35EE82612C6B3080 /* flag-ic.png */; };
+		1EEDF0DD7045E9B2A6417EDA /* flag-tf.png in Resources */ = {isa = PBXBuildFile; fileRef = 79A72F5FFEA16DC7A07D9F8B /* flag-tf.png */; };
 		1F0BFE7C2AB19F6B4E3DEA6B /* flag-in.png in Resources */ = {isa = PBXBuildFile; fileRef = 42C4EAD3696025C5272F6819 /* flag-in.png */; };
 		1FA081BFD2E4ECF8C370BE78 /* flag-mm.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C2AC86DF94AD0E0AB5706CF /* flag-mm.png */; };
+		20A85D5EF86003771D7C9178 /* flag-ng.png in Resources */ = {isa = PBXBuildFile; fileRef = 2C44917299E3685938A75385 /* flag-ng.png */; };
+		213942F2C3A8173D4BD77EB4 /* flag-et.png in Resources */ = {isa = PBXBuildFile; fileRef = 02B174C49C0EF51FD3C1D194 /* flag-et.png */; };
+		2246EB5BA9A13AC3718CF657 /* flag-cc.png in Resources */ = {isa = PBXBuildFile; fileRef = F69F047678E92E3D80F40A57 /* flag-cc.png */; };
+		2299BE1DFD93C958A2746757 /* flag-cr.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C7DB5C0992B8A3C3D2AEB18 /* flag-cr.png */; };
+		22CC543B093F3E77B26ECF67 /* flag-sx.png in Resources */ = {isa = PBXBuildFile; fileRef = FB688B992654AD1327B1B2D6 /* flag-sx.png */; };
+		231F7DB3A05FA5D34E7E72A6 /* flag-aw.png in Resources */ = {isa = PBXBuildFile; fileRef = 7DA1906A228F2B42E2BE1C0A /* flag-aw.png */; };
 		23507887DBA386C83EEF28C3 /* flag-ht.png in Resources */ = {isa = PBXBuildFile; fileRef = D128A373D7BF606F0A5B6A2C /* flag-ht.png */; };
+		23AAA48980826697C9E166E2 /* flag-me.png in Resources */ = {isa = PBXBuildFile; fileRef = EC4EB7ED20962EF2AA07C26B /* flag-me.png */; };
 		240E76DA136DCA726992519B /* flag-eg.png in Resources */ = {isa = PBXBuildFile; fileRef = EA25A216A6E702F84B89986B /* flag-eg.png */; };
 		24935158198AA1DFAFD08A1C /* flag-jm.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E13DA16BB1BEFFEAB0111C3 /* flag-jm.png */; };
+		24F66B2AE8C33DCF3686C632 /* flag-rw.png in Resources */ = {isa = PBXBuildFile; fileRef = 0CA66215D17322CBD433484D /* flag-rw.png */; };
+		25DB21E4623FB0C0E45DFD75 /* flag-mh.png in Resources */ = {isa = PBXBuildFile; fileRef = 2F2B5D369CA19661709EF3CC /* flag-mh.png */; };
+		263753D1EBA4ED0C369E356B /* flag-bl.png in Resources */ = {isa = PBXBuildFile; fileRef = 282B6AD5B46E6964DF7EBEBB /* flag-bl.png */; };
+		264F032391AF05E5D39EBFC4 /* flag-gn.png in Resources */ = {isa = PBXBuildFile; fileRef = 76B020F3C101E1C1F525FCC2 /* flag-gn.png */; };
+		266D0FF43630A6B95A4C77D9 /* flag-sa.png in Resources */ = {isa = PBXBuildFile; fileRef = 8430C3B9B5B3B2174B2C3300 /* flag-sa.png */; };
 		27295FC21FEB6AFD8AB37352 /* flag-cz.png in Resources */ = {isa = PBXBuildFile; fileRef = 3CABBA9E185A6511CC4FF6D7 /* flag-cz.png */; };
+		2765A9A8FCAD7F7C3F7E7B71 /* flag-bw.png in Resources */ = {isa = PBXBuildFile; fileRef = EF0126D41EAA03D33B880715 /* flag-bw.png */; };
 		2784AE712D37A635E7A4B21F /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE67566A697919E9FD582DF /* App.swift */; };
 		27E389088CA83590AAE94565 /* flag-tw.png in Resources */ = {isa = PBXBuildFile; fileRef = 3F45338F5560A0E8E1B437AD /* flag-tw.png */; };
 		2839FC9063593F4135A39BE6 /* flag-mz.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C4ACE51210B55A71A3B3BE3 /* flag-mz.png */; };
 		2854D6F0164817E3DD4E78CB /* flag-tm.png in Resources */ = {isa = PBXBuildFile; fileRef = A78A30ABC9D400C89901B593 /* flag-tm.png */; };
+		28C19EF7E902F0A6BA23B2EB /* flag-ca.png in Resources */ = {isa = PBXBuildFile; fileRef = F1AD4155E2CEE12DAD9347E3 /* flag-ca.png */; };
 		28C7274301DE02F7C0813F73 /* flag-hu.png in Resources */ = {isa = PBXBuildFile; fileRef = 7C7BF1EA770919E9FE7E6A97 /* flag-hu.png */; };
 		29181B5336C570FFCE7DE9E1 /* flag-gn.png in Resources */ = {isa = PBXBuildFile; fileRef = 76B020F3C101E1C1F525FCC2 /* flag-gn.png */; };
 		296F08DE18536DBEB5F69112 /* flag-va.png in Resources */ = {isa = PBXBuildFile; fileRef = 837D600057984958DEAF0821 /* flag-va.png */; };
+		29F4A309DCF5DA8099D750F1 /* flag-by.png in Resources */ = {isa = PBXBuildFile; fileRef = D8448932C06C9B01EFB00393 /* flag-by.png */; };
 		2A2D3114695253B6E5EBF60B /* flag-pt.png in Resources */ = {isa = PBXBuildFile; fileRef = B175FFD8D93602460AACA568 /* flag-pt.png */; };
 		2AA40A069EDD980391AED919 /* flag-al.png in Resources */ = {isa = PBXBuildFile; fileRef = B1D59A2F962CE6270BE19E92 /* flag-al.png */; };
+		2B0B6D79A3B9310FE2B5B767 /* flag-jp.png in Resources */ = {isa = PBXBuildFile; fileRef = 2B558AFB403804B47F417A1C /* flag-jp.png */; };
 		2B640DBCC3E8D44E2D0F0510 /* flag-kp.png in Resources */ = {isa = PBXBuildFile; fileRef = B10B0D57A644D005524B6F54 /* flag-kp.png */; };
+		2D2E203A598FBC75FC40F303 /* flag-eg.png in Resources */ = {isa = PBXBuildFile; fileRef = EA25A216A6E702F84B89986B /* flag-eg.png */; };
 		2DB9E4D1469BA5FB652F446E /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F306BBB74ED1A477F50F9743 /* Panel.swift */; };
+		2DC111D8924C28CD049C22C9 /* flag-tj.png in Resources */ = {isa = PBXBuildFile; fileRef = 203018C4E755C88BBB11720F /* flag-tj.png */; };
 		2EC3AF4E55C87343E2FC8565 /* flag-vg.png in Resources */ = {isa = PBXBuildFile; fileRef = C3C9F5777756EE03D8265142 /* flag-vg.png */; };
 		2EDAE6DFA75CCE89CCBC9CB2 /* flag-bf.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C4C36B65278CFA15385DD91 /* flag-bf.png */; };
 		2FF2B3453B10D102BC1BC27C /* flag-gu.png in Resources */ = {isa = PBXBuildFile; fileRef = C701B96A1611B193E5149BBB /* flag-gu.png */; };
 		30126CD75C1A56E12260AAD3 /* flag-sm.png in Resources */ = {isa = PBXBuildFile; fileRef = 61B58E94E9AF1A29E332FAEC /* flag-sm.png */; };
+		301A3322221B458DE8C371BB /* flag-eh.png in Resources */ = {isa = PBXBuildFile; fileRef = 8501B7EC51470955406B7752 /* flag-eh.png */; };
+		310E008AF39A5203D22A71A6 /* flag-es.png in Resources */ = {isa = PBXBuildFile; fileRef = AA27DAB46C1C815398171F66 /* flag-es.png */; };
+		318787DB22F4A9541B7F2449 /* flag-iq.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A6DA85DC8520FFB234B4995 /* flag-iq.png */; };
 		31F7899C9F0DE080D36104D6 /* flag-cd.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E5D7753E3807CE5C47D1571 /* flag-cd.png */; };
 		3230E2D44E303903E7C01F47 /* flag-sa.png in Resources */ = {isa = PBXBuildFile; fileRef = 8430C3B9B5B3B2174B2C3300 /* flag-sa.png */; };
 		32526363D27EFC43A6EA6FB7 /* flag-gh.png in Resources */ = {isa = PBXBuildFile; fileRef = 5C542EF6161806A629DA87D5 /* flag-gh.png */; };
 		33A165B6243A3A26354C0D79 /* flag-es.png in Resources */ = {isa = PBXBuildFile; fileRef = AA27DAB46C1C815398171F66 /* flag-es.png */; };
 		3444B9AEF6F0CACB11F79C1D /* flag-ca.png in Resources */ = {isa = PBXBuildFile; fileRef = F1AD4155E2CEE12DAD9347E3 /* flag-ca.png */; };
+		351BBCDBD617FB00933D44E8 /* flag-do.png in Resources */ = {isa = PBXBuildFile; fileRef = 7903250D64CBD383038CE86C /* flag-do.png */; };
 		3624BB2619B9C15513A3E22C /* flag-icons-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 34DCF45D3ABCFEAD8A8945FE /* flag-icons-LICENSE.txt */; };
+		379E7013D6C96AE4DCE27C1E /* flag-eu.png in Resources */ = {isa = PBXBuildFile; fileRef = 746A9FA435E7E232E8B3B585 /* flag-eu.png */; };
+		37AC40B72FAA964EC5840176 /* flag-ae.png in Resources */ = {isa = PBXBuildFile; fileRef = BDBFE6156860FF46C9ED289D /* flag-ae.png */; };
 		37CB1F49D17D69D2DBE0047F /* flag-gm.png in Resources */ = {isa = PBXBuildFile; fileRef = 82C3EBCA7196B80BE9D72953 /* flag-gm.png */; };
 		3835B771BC8592C8820C1A64 /* flag-se.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A4ED22A3EC114DF737D4747 /* flag-se.png */; };
+		3838E51681041EE83E5D2E4E /* flag-is.png in Resources */ = {isa = PBXBuildFile; fileRef = 1914E91B8651BCD1661B3287 /* flag-is.png */; };
 		38859F0CBC05ECF0688280E8 /* flag-pe.png in Resources */ = {isa = PBXBuildFile; fileRef = 6B6075B07ED591AEEBFA9EF5 /* flag-pe.png */; };
+		38F6CBE4369507C9F5CC3F91 /* flag-tz.png in Resources */ = {isa = PBXBuildFile; fileRef = 0160E977E9800CF9EC053A50 /* flag-tz.png */; };
+		39E97184D0B704C228A9E8A4 /* flag-mg.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B8A0E2D95C71A2492A9690A /* flag-mg.png */; };
+		3A22F227B711F6D7E0E97C3A /* flag-bb.png in Resources */ = {isa = PBXBuildFile; fileRef = CBAA3FAC81A605892B9359E0 /* flag-bb.png */; };
 		3AA3D2D4FA01A1607BD00420 /* flag-nl.png in Resources */ = {isa = PBXBuildFile; fileRef = FF4D9A536DB9D742AE48C1AB /* flag-nl.png */; };
+		3AB4C468E529A19434146FAD /* flag-hu.png in Resources */ = {isa = PBXBuildFile; fileRef = 7C7BF1EA770919E9FE7E6A97 /* flag-hu.png */; };
 		3AC2BB532C6434A00E406E99 /* flag-gi.png in Resources */ = {isa = PBXBuildFile; fileRef = 270F3F0502D4609B0627FA5A /* flag-gi.png */; };
 		3B421CF46A40CAC27F453D5A /* flag-hr.png in Resources */ = {isa = PBXBuildFile; fileRef = D2BA3D081D8EF0F135421732 /* flag-hr.png */; };
 		3B5F7AA8F74DA5BD8A84A57A /* flag-no.png in Resources */ = {isa = PBXBuildFile; fileRef = 7DC583840CF89DAA4AB53CD5 /* flag-no.png */; };
 		3B74237DF6631F61F66EE8C1 /* flag-cu.png in Resources */ = {isa = PBXBuildFile; fileRef = B33D4FD918B1A80DF958491E /* flag-cu.png */; };
+		3BF11540EC3F2BAE38345113 /* flag-om.png in Resources */ = {isa = PBXBuildFile; fileRef = 709585C9A9227F990A9D04E9 /* flag-om.png */; };
+		3CE095D6A49B5157496621F5 /* flag-uz.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F2F3D4FEF325AC0D48D19DB /* flag-uz.png */; };
 		3D19B5949D1B541A55EC3149 /* flag-vu.png in Resources */ = {isa = PBXBuildFile; fileRef = C089B607C6E82EF16B4D54EE /* flag-vu.png */; };
+		3D60CE7D95DB2130AF1843BF /* flag-fr.png in Resources */ = {isa = PBXBuildFile; fileRef = 9F3F80CF806A818F249E11B6 /* flag-fr.png */; };
+		3DD11F65F4906C42DFD8AAA1 /* flag-wf.png in Resources */ = {isa = PBXBuildFile; fileRef = A6F86C022ADC96904FD93619 /* flag-wf.png */; };
+		3E6E367CF4F5766AFAF15887 /* flag-sh.png in Resources */ = {isa = PBXBuildFile; fileRef = 32C34F9A964B1FFF33C13313 /* flag-sh.png */; };
+		3EFA9AFEE29990C1AF5E5043 /* flag-nf.png in Resources */ = {isa = PBXBuildFile; fileRef = 51613C843AA2544E57528CF5 /* flag-nf.png */; };
 		40AB9B04AA3035915A511F33 /* flag-ph.png in Resources */ = {isa = PBXBuildFile; fileRef = B0177761889A8489B96D4F5D /* flag-ph.png */; };
 		4104C0B86DB7FACAC4AEC62F /* flag-bo.png in Resources */ = {isa = PBXBuildFile; fileRef = E3E15E35FEF3BD3A49B28B95 /* flag-bo.png */; };
+		426EA74F7A5ECB6A83AB2E0D /* flag-sy.png in Resources */ = {isa = PBXBuildFile; fileRef = 96DBDD71479C26982EE41305 /* flag-sy.png */; };
 		4275A4F6AEABE9F04DD88F18 /* flag-fi.png in Resources */ = {isa = PBXBuildFile; fileRef = 3CB15EBB0A0C0DB2A63A544F /* flag-fi.png */; };
+		42A362284C815BB5459BAA71 /* flag-lk.png in Resources */ = {isa = PBXBuildFile; fileRef = F9F4C3412EFBEB9872DE6170 /* flag-lk.png */; };
+		42CE9F6ED8371846A60960DD /* flag-ve.png in Resources */ = {isa = PBXBuildFile; fileRef = BD81D6B9AAB745231ADA2C17 /* flag-ve.png */; };
+		4306E7FD5C6C9F3451611770 /* flag-ni.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F0F9C838ECD94602E2F97D2 /* flag-ni.png */; };
+		433C10775962C6176DFCF202 /* flag-to.png in Resources */ = {isa = PBXBuildFile; fileRef = 6FE9A2317FA2B952A0F9C144 /* flag-to.png */; };
+		433D7D40425C2ED8487A1595 /* flag-pt.png in Resources */ = {isa = PBXBuildFile; fileRef = B175FFD8D93602460AACA568 /* flag-pt.png */; };
 		44BB0F3C350B14A6A0FD364A /* flag-th.png in Resources */ = {isa = PBXBuildFile; fileRef = CA58713D1124C7B3DD242DDB /* flag-th.png */; };
 		450E77C8F217EA9A9B2EB574 /* flag-gq.png in Resources */ = {isa = PBXBuildFile; fileRef = A699ED4E5251E98B8D6BDC2B /* flag-gq.png */; };
+		466C8816BA2B05B1AD676960 /* flag-cm.png in Resources */ = {isa = PBXBuildFile; fileRef = F76307FB153A9A2A7E77A04B /* flag-cm.png */; };
 		47FCBB7F6AFD5BA0B1296ACD /* flag-cc.png in Resources */ = {isa = PBXBuildFile; fileRef = F69F047678E92E3D80F40A57 /* flag-cc.png */; };
 		489FE6C4842211FF2EB39223 /* flag-bs.png in Resources */ = {isa = PBXBuildFile; fileRef = B86CB251168107C69E2D7D76 /* flag-bs.png */; };
+		49E3B3F0B2247683CB6A6C8B /* flag-gy.png in Resources */ = {isa = PBXBuildFile; fileRef = 23E2E3ADD20BB3DFB0C4B248 /* flag-gy.png */; };
+		4AAB885E76F9D3F3B7897BC6 /* flag-at.png in Resources */ = {isa = PBXBuildFile; fileRef = 35B48F2D9E5FE7804679E148 /* flag-at.png */; };
+		4C04A068FBB589F6F6E09855 /* flag-lt.png in Resources */ = {isa = PBXBuildFile; fileRef = E6AF02E41B3B80C04CDF87A6 /* flag-lt.png */; };
 		4C2B439F8809CFD788E3F5CD /* flag-mr.png in Resources */ = {isa = PBXBuildFile; fileRef = B62138265A3A839F34F1C646 /* flag-mr.png */; };
 		4D9AC623D70F4A0926BF18AD /* flag-cp.png in Resources */ = {isa = PBXBuildFile; fileRef = 31B64389157BD125D1E2D4D3 /* flag-cp.png */; };
+		4DE9DAC1523FC58E70D69E41 /* flag-tc.png in Resources */ = {isa = PBXBuildFile; fileRef = 866DFFDB4F2D17A885D821B9 /* flag-tc.png */; };
 		4E520C16C665A779B6DBC355 /* flag-gf.png in Resources */ = {isa = PBXBuildFile; fileRef = 47DAA970A57DEF88550C202B /* flag-gf.png */; };
+		4E5B97E809A63BF9063A4A57 /* flag-er.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D9F1F058BA7496743DC9A8C /* flag-er.png */; };
+		4E984832ED729248F7F84814 /* flag-zw.png in Resources */ = {isa = PBXBuildFile; fileRef = CA5302F5B7FE3F03DFC80799 /* flag-zw.png */; };
+		4F686DF9B96BB6BB054D471B /* flag-hr.png in Resources */ = {isa = PBXBuildFile; fileRef = D2BA3D081D8EF0F135421732 /* flag-hr.png */; };
+		4F6B32DD65BE688CD5AEC2A0 /* flag-mv.png in Resources */ = {isa = PBXBuildFile; fileRef = 2CBAADB9AC048B3DB1512607 /* flag-mv.png */; };
 		5067AE9E86FCA4562489B4F7 /* Windows.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83F8903CA6042C827A196D3 /* Windows.swift */; };
 		50E9ADD13EC507ABE8B24D3A /* flag-pk.png in Resources */ = {isa = PBXBuildFile; fileRef = 28435134CC3BEE1A799BCDF8 /* flag-pk.png */; };
 		51AAE1EAE3473C01FED42AF9 /* flag-ie.png in Resources */ = {isa = PBXBuildFile; fileRef = D1293BB9B9A536E7482B793F /* flag-ie.png */; };
 		52C600A0E70ADFCF30C6413B /* flag-af.png in Resources */ = {isa = PBXBuildFile; fileRef = 2A05BDA2656D7E03250F7BDD /* flag-af.png */; };
 		52D43EC7038A9AB1E637D6DA /* flag-bn.png in Resources */ = {isa = PBXBuildFile; fileRef = 7D3DF86FDAA5E6B4FCA3F9F5 /* flag-bn.png */; };
+		5329C7C7960E81174F8D8FC9 /* flag-bj.png in Resources */ = {isa = PBXBuildFile; fileRef = 5FC86759F05CF53C0B72E2FF /* flag-bj.png */; };
 		5410D9946137388F5493E9DB /* flag-ly.png in Resources */ = {isa = PBXBuildFile; fileRef = E6E7A48293E196043824A85B /* flag-ly.png */; };
 		5433F099072A16E0EC98ADEE /* flag-gr.png in Resources */ = {isa = PBXBuildFile; fileRef = D3E1D5BA6C5BA25356D47200 /* flag-gr.png */; };
+		543A980089E9E7907561F5CE /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 147EF17D9DC60AE5CD6834F6 /* Intents.swift */; };
+		55C7BE4577C93BF85EBCAA24 /* flag-tl.png in Resources */ = {isa = PBXBuildFile; fileRef = 5FB918844CF6C1E2DA389B7A /* flag-tl.png */; };
+		5610F16977A02E74E6F59ADA /* flag-ir.png in Resources */ = {isa = PBXBuildFile; fileRef = 6EB6C50E180610A23E390D50 /* flag-ir.png */; };
+		572368153C02C42C44F121B5 /* flag-th.png in Resources */ = {isa = PBXBuildFile; fileRef = CA58713D1124C7B3DD242DDB /* flag-th.png */; };
 		578B565B9172FCEA76A00B61 /* flag-np.png in Resources */ = {isa = PBXBuildFile; fileRef = 5BCF8D65878776A025DD9C06 /* flag-np.png */; };
+		57EA37CFFABB79587A67DDE6 /* flag-ht.png in Resources */ = {isa = PBXBuildFile; fileRef = D128A373D7BF606F0A5B6A2C /* flag-ht.png */; };
+		581E8D3D6225CC3FB5D21883 /* flag-kz.png in Resources */ = {isa = PBXBuildFile; fileRef = 5008AF36B09AF019C046F5D5 /* flag-kz.png */; };
+		58353ED291E64792988A5E97 /* flag-tw.png in Resources */ = {isa = PBXBuildFile; fileRef = 3F45338F5560A0E8E1B437AD /* flag-tw.png */; };
 		588BEA4FCA92B57CC1751DE7 /* flag-eh.png in Resources */ = {isa = PBXBuildFile; fileRef = 8501B7EC51470955406B7752 /* flag-eh.png */; };
 		588FBD7F3BDD0E530F3B8231 /* flag-ky.png in Resources */ = {isa = PBXBuildFile; fileRef = 35F31A68B0AB4B2DBBA5485E /* flag-ky.png */; };
+		589ED989F55B50EEBF959543 /* flag-tt.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C568EB8D89D281C2DC4962D /* flag-tt.png */; };
+		590E6F49FEB769B948E6371A /* flag-sb.png in Resources */ = {isa = PBXBuildFile; fileRef = BCD84D5AEEB7F25CE4B67CCE /* flag-sb.png */; };
 		5AC079D6B2A88DF958B9B94C /* flag-eu.png in Resources */ = {isa = PBXBuildFile; fileRef = 746A9FA435E7E232E8B3B585 /* flag-eu.png */; };
+		5CE703ABAB1D78ECFEFE8B9A /* flag-mo.png in Resources */ = {isa = PBXBuildFile; fileRef = BABFBC6088D2F0B8A70589AF /* flag-mo.png */; };
 		5DA3A8DE4382A05E5D3F10DC /* flag-mf.png in Resources */ = {isa = PBXBuildFile; fileRef = C998094040F5487A187BE8DE /* flag-mf.png */; };
+		5EB0D71839A9F8DE1C9C1401 /* flag-il.png in Resources */ = {isa = PBXBuildFile; fileRef = 8756E3B345421A39FF75AA9E /* flag-il.png */; };
 		5F29D5E0EC776C68D43D21F6 /* flag-nf.png in Resources */ = {isa = PBXBuildFile; fileRef = 51613C843AA2544E57528CF5 /* flag-nf.png */; };
+		5F53D0929A3709557902757B /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CA96354409C0B5DB71EF6B /* WidgetStore.swift */; };
 		5F62A40C06DF4EF4E87F7E28 /* flag-il.png in Resources */ = {isa = PBXBuildFile; fileRef = 8756E3B345421A39FF75AA9E /* flag-il.png */; };
+		60000BBA1FB411C987D5FA47 /* flag-um.png in Resources */ = {isa = PBXBuildFile; fileRef = 716683F1DFFC3566C5B3367E /* flag-um.png */; };
 		6027B23D500DE96329D692FC /* flag-fo.png in Resources */ = {isa = PBXBuildFile; fileRef = D93D61B2789FCB8C33CEF44A /* flag-fo.png */; };
 		6073999E435707EB205522D0 /* flag-ba.png in Resources */ = {isa = PBXBuildFile; fileRef = 0195F9B8525CFEDE5D594A59 /* flag-ba.png */; };
 		615ADB976204EA4EDDC516A3 /* flag-bj.png in Resources */ = {isa = PBXBuildFile; fileRef = 5FC86759F05CF53C0B72E2FF /* flag-bj.png */; };
+		63435F44B37E51A7096A8869 /* flag-gf.png in Resources */ = {isa = PBXBuildFile; fileRef = 47DAA970A57DEF88550C202B /* flag-gf.png */; };
+		6376201F939CB5742BD77519 /* flag-vg.png in Resources */ = {isa = PBXBuildFile; fileRef = C3C9F5777756EE03D8265142 /* flag-vg.png */; };
 		63A881D557567F6595B37EF9 /* flag-la.png in Resources */ = {isa = PBXBuildFile; fileRef = 5DADB1062CDB4C3F9A409FD1 /* flag-la.png */; };
+		653B51CA3D2C685EFF4BF01D /* flag-fk.png in Resources */ = {isa = PBXBuildFile; fileRef = D25EB9F570A58ED475E08820 /* flag-fk.png */; };
+		653FDD4E0D15EAE94A55477C /* flag-gl.png in Resources */ = {isa = PBXBuildFile; fileRef = 5954B099F626F3F47A3F9328 /* flag-gl.png */; };
 		65ECB2F701A51C8FDA6958B6 /* flag-mh.png in Resources */ = {isa = PBXBuildFile; fileRef = 2F2B5D369CA19661709EF3CC /* flag-mh.png */; };
 		66E65D597DE78B279557F1D5 /* flag-st.png in Resources */ = {isa = PBXBuildFile; fileRef = 2CF3BA4E6D00F66EB7A5EB29 /* flag-st.png */; };
+		66F44B59563D367DFF9D9651 /* flag-tr.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C6280674F732F7B167FB630 /* flag-tr.png */; };
+		67272CAAE65E8DBC4BA073F5 /* flag-cf.png in Resources */ = {isa = PBXBuildFile; fileRef = DB836913AC1B33E86679B28F /* flag-cf.png */; };
+		6736857CFA1AE55E710E9189 /* flag-yt.png in Resources */ = {isa = PBXBuildFile; fileRef = 26BAF84FF6FC850E4B84F45F /* flag-yt.png */; };
 		6779F44D2092B68C7A66424F /* flag-zw.png in Resources */ = {isa = PBXBuildFile; fileRef = CA5302F5B7FE3F03DFC80799 /* flag-zw.png */; };
 		67E5467FDCBEB06DEF98EBBE /* Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99EF1BF5731F2C8946A2DE4 /* Currency.swift */; };
 		67F49069060ECF45D7818A99 /* flag-mp.png in Resources */ = {isa = PBXBuildFile; fileRef = 86CB8E060D2BA05B0275C68A /* flag-mp.png */; };
+		68B94ABBA5C8C6471558970C /* flag-in.png in Resources */ = {isa = PBXBuildFile; fileRef = 42C4EAD3696025C5272F6819 /* flag-in.png */; };
 		69EB8F5B7A4868717139228F /* flag-si.png in Resources */ = {isa = PBXBuildFile; fileRef = 2112A4DCF19452877719F408 /* flag-si.png */; };
 		6A65CD4FF88D037E4E6CC714 /* flag-ck.png in Resources */ = {isa = PBXBuildFile; fileRef = 3FBFEB9BD8AB1E502D5944F0 /* flag-ck.png */; };
 		6B46652D9A0A32F708612E32 /* flag-sj.png in Resources */ = {isa = PBXBuildFile; fileRef = 11A622FE0DD811CA9E01CB02 /* flag-sj.png */; };
+		6D63AFEA0992EB452A95FC60 /* flag-ws.png in Resources */ = {isa = PBXBuildFile; fileRef = D1069B3191E53B7A05963006 /* flag-ws.png */; };
 		6DCB20E4C2FA69738ABEA4C1 /* flag-vn.png in Resources */ = {isa = PBXBuildFile; fileRef = BBC1D9E9434FCA0A9EAD1DF6 /* flag-vn.png */; };
+		6E332873D4D5C203426A675F /* flag-ki.png in Resources */ = {isa = PBXBuildFile; fileRef = 08853842C6989C50105EF026 /* flag-ki.png */; };
+		6E99ECF7AFED732DD3227CC0 /* flag-fi.png in Resources */ = {isa = PBXBuildFile; fileRef = 3CB15EBB0A0C0DB2A63A544F /* flag-fi.png */; };
 		6EC54DB8EF1BF447832A7DA1 /* flag-re.png in Resources */ = {isa = PBXBuildFile; fileRef = 9E37CB44EE6306A753CC3CC9 /* flag-re.png */; };
+		6F015069B53749957AC1D991 /* flag-vi.png in Resources */ = {isa = PBXBuildFile; fileRef = E889628676B3216480DCFD8B /* flag-vi.png */; };
+		6FB8EEE42391B11F0BCBBA1E /* flag-ch.png in Resources */ = {isa = PBXBuildFile; fileRef = E2F6519611B553EFF739F275 /* flag-ch.png */; };
 		7096B7AFA782DBDCA73BAB93 /* flag-ss.png in Resources */ = {isa = PBXBuildFile; fileRef = 50FD011BEE233A39C4C23504 /* flag-ss.png */; };
+		70C8D84EEFDCB97E9D62A53D /* flag-se.png in Resources */ = {isa = PBXBuildFile; fileRef = 7A4ED22A3EC114DF737D4747 /* flag-se.png */; };
 		70F2542D740C5E4BB98D5B37 /* flag-do.png in Resources */ = {isa = PBXBuildFile; fileRef = 7903250D64CBD383038CE86C /* flag-do.png */; };
 		717AA65DB4940DC15493D026 /* flag-dk.png in Resources */ = {isa = PBXBuildFile; fileRef = A4A043AB49357AD47F2DDBF9 /* flag-dk.png */; };
 		718EA729616E128369CC5641 /* flag-ne.png in Resources */ = {isa = PBXBuildFile; fileRef = A77F6450E271871C73C3261D /* flag-ne.png */; };
 		72340D95CF2999F525F010E4 /* flag-bt.png in Resources */ = {isa = PBXBuildFile; fileRef = 4887F71D5DAFDC88BA92DFCE /* flag-bt.png */; };
 		72FB4AEDBE835E0556C34D12 /* flag-bh.png in Resources */ = {isa = PBXBuildFile; fileRef = 64A2A5460016769ED8B6A01B /* flag-bh.png */; };
+		73ABF597BAB4256D252A1DA3 /* flag-nl.png in Resources */ = {isa = PBXBuildFile; fileRef = FF4D9A536DB9D742AE48C1AB /* flag-nl.png */; };
+		73E25D578F81C38D3EF045ED /* flag-ge.png in Resources */ = {isa = PBXBuildFile; fileRef = 1D21679311987056E07A0A1B /* flag-ge.png */; };
 		747CD3F182953598FE10650A /* flag-cg.png in Resources */ = {isa = PBXBuildFile; fileRef = 7CA2C3967F8D3EEA59A89D49 /* flag-cg.png */; };
 		763946924AFB1D43A5D3B87A /* flag-rw.png in Resources */ = {isa = PBXBuildFile; fileRef = 0CA66215D17322CBD433484D /* flag-rw.png */; };
+		7676CBE3ABDB55957890D462 /* flag-kr.png in Resources */ = {isa = PBXBuildFile; fileRef = ACD6447B1C649C8CB89FB842 /* flag-kr.png */; };
 		768C20A6BD3E7EA8439059FA /* flag-ni.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F0F9C838ECD94602E2F97D2 /* flag-ni.png */; };
 		77AEBC83C499852CF9FDAEF8 /* flag-kr.png in Resources */ = {isa = PBXBuildFile; fileRef = ACD6447B1C649C8CB89FB842 /* flag-kr.png */; };
 		78A609DDE56BEAF1EDDAD8AA /* flag-it.png in Resources */ = {isa = PBXBuildFile; fileRef = 8AADCCE51D66F61261B90BE3 /* flag-it.png */; };
+		797404DF5B5454454EC18D26 /* flag-nc.png in Resources */ = {isa = PBXBuildFile; fileRef = 7ED4A3227D78C1348CD1749B /* flag-nc.png */; };
 		79A72383D6F18E281EA4662F /* CurrencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5BEAFAB86056A01A5C92EF /* CurrencyTests.swift */; };
 		79BA8E6C3930C4B12069B238 /* flag-ga.png in Resources */ = {isa = PBXBuildFile; fileRef = CDD0B90A8BA1FD9B667A6188 /* flag-ga.png */; };
+		79BCE623CB0994ACE9D46345 /* flag-sr.png in Resources */ = {isa = PBXBuildFile; fileRef = 82B56E3440006014CD40C9D6 /* flag-sr.png */; };
+		7A4E49AFD1A2B62AABEF8A54 /* flag-gh.png in Resources */ = {isa = PBXBuildFile; fileRef = 5C542EF6161806A629DA87D5 /* flag-gh.png */; };
+		7A7AAC01120CFF929C7AC2C5 /* flag-cp.png in Resources */ = {isa = PBXBuildFile; fileRef = 31B64389157BD125D1E2D4D3 /* flag-cp.png */; };
+		7AA11DBF0E73E80985E6AC45 /* flag-id.png in Resources */ = {isa = PBXBuildFile; fileRef = 55E2D5F1ABEE74BE34498321 /* flag-id.png */; };
 		7B1BE0F8963A45B281A919E1 /* flag-to.png in Resources */ = {isa = PBXBuildFile; fileRef = 6FE9A2317FA2B952A0F9C144 /* flag-to.png */; };
 		7B9DD56318435CEF3BAF7AA5 /* flag-id.png in Resources */ = {isa = PBXBuildFile; fileRef = 55E2D5F1ABEE74BE34498321 /* flag-id.png */; };
 		7BA11963DA5DE045C9562BE0 /* flag-mq.png in Resources */ = {isa = PBXBuildFile; fileRef = 3ED2FDB31A8CD97895CF7859 /* flag-mq.png */; };
+		7BC0957149CE3A71EB72C247 /* flag-sj.png in Resources */ = {isa = PBXBuildFile; fileRef = 11A622FE0DD811CA9E01CB02 /* flag-sj.png */; };
 		7C24365870CCDA2E12F8A7BF /* flag-mx.png in Resources */ = {isa = PBXBuildFile; fileRef = 84BB8D0D82E486937203C975 /* flag-mx.png */; };
+		7C3229FEF945694D472F83B2 /* flag-dk.png in Resources */ = {isa = PBXBuildFile; fileRef = A4A043AB49357AD47F2DDBF9 /* flag-dk.png */; };
+		7C8FF368EF28CF3BFBF6380F /* flag-ph.png in Resources */ = {isa = PBXBuildFile; fileRef = B0177761889A8489B96D4F5D /* flag-ph.png */; };
 		7E44DCEE06BC7DF87B8CE653 /* flag-ci.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D1DABA580CE30A60BE377A6 /* flag-ci.png */; };
 		7EE36DB2F6B9543FDE49E656 /* flag-jp.png in Resources */ = {isa = PBXBuildFile; fileRef = 2B558AFB403804B47F417A1C /* flag-jp.png */; };
 		7F4DEEF3312B68772AA5FF92 /* flag-au.png in Resources */ = {isa = PBXBuildFile; fileRef = BA936A06B9A415F7BEA912D7 /* flag-au.png */; };
 		7FB0F1E0B6ACD2BBFB0AB542 /* flag-um.png in Resources */ = {isa = PBXBuildFile; fileRef = 716683F1DFFC3566C5B3367E /* flag-um.png */; };
 		80B9942C44B4C0C3594F4FBB /* flag-bd.png in Resources */ = {isa = PBXBuildFile; fileRef = E9F72B141235BF7E5B0D4614 /* flag-bd.png */; };
+		80D7AF1DD56CAEEEF45E18CB /* flag-as.png in Resources */ = {isa = PBXBuildFile; fileRef = 579290D25FEF89014A78EF4E /* flag-as.png */; };
+		812791C7A0E065A67572A382 /* flag-sl.png in Resources */ = {isa = PBXBuildFile; fileRef = C51DFA1D5C144338A5EF3CA1 /* flag-sl.png */; };
 		8388AC7824A31EB089AD18D3 /* flag-ml.png in Resources */ = {isa = PBXBuildFile; fileRef = 4450802678677B4775E17A8D /* flag-ml.png */; };
+		848C4451AC1C16E5EB66A6E6 /* CurrencyTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E817206CEF49A316DA66CBE /* CurrencyTypes.swift */; };
 		84B211F2D5E644A47637F242 /* flag-iq.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A6DA85DC8520FFB234B4995 /* flag-iq.png */; };
+		84E6C40406E3CF86087DABAB /* flag-ms.png in Resources */ = {isa = PBXBuildFile; fileRef = B477679DFF37451664B8FE7F /* flag-ms.png */; };
 		8533C506E52FA1AF5404F008 /* flag-md.png in Resources */ = {isa = PBXBuildFile; fileRef = 6DA38AB7C02054C0817112BE /* flag-md.png */; };
+		85C92429A297A3F0B1D3B8B0 /* flag-ye.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C343F145F3F11187D10ABDB /* flag-ye.png */; };
+		85CA8B22D456A4661C2D7408 /* flag-al.png in Resources */ = {isa = PBXBuildFile; fileRef = B1D59A2F962CE6270BE19E92 /* flag-al.png */; };
 		8642199637A22F72B1E5F46F /* flag-sb.png in Resources */ = {isa = PBXBuildFile; fileRef = BCD84D5AEEB7F25CE4B67CCE /* flag-sb.png */; };
 		86616CAB00C885E3A1629F99 /* flag-ws.png in Resources */ = {isa = PBXBuildFile; fileRef = D1069B3191E53B7A05963006 /* flag-ws.png */; };
+		870BBD021E4904AF6349F5B3 /* flag-no.png in Resources */ = {isa = PBXBuildFile; fileRef = 7DC583840CF89DAA4AB53CD5 /* flag-no.png */; };
+		8899B442F9C619C4466FFADA /* flag-si.png in Resources */ = {isa = PBXBuildFile; fileRef = 2112A4DCF19452877719F408 /* flag-si.png */; };
+		8910AD045AB766210B2AFA72 /* flag-md.png in Resources */ = {isa = PBXBuildFile; fileRef = 6DA38AB7C02054C0817112BE /* flag-md.png */; };
 		894EBEBF2FB201F19D5D6382 /* flag-ae.png in Resources */ = {isa = PBXBuildFile; fileRef = BDBFE6156860FF46C9ED289D /* flag-ae.png */; };
 		8A721485D2AB8954A4392CC6 /* flag-tz.png in Resources */ = {isa = PBXBuildFile; fileRef = 0160E977E9800CF9EC053A50 /* flag-tz.png */; };
 		8A90C26A5CF2C6D6C616EC5B /* flag-bg.png in Resources */ = {isa = PBXBuildFile; fileRef = 014F3AC7A01FCD81F012A3A1 /* flag-bg.png */; };
+		8D36D4853BBAD3D57C06BB26 /* flag-km.png in Resources */ = {isa = PBXBuildFile; fileRef = 4109297EF3AA7ED531AFEF69 /* flag-km.png */; };
+		8D54C3AB911EA03C2FC13AEA /* flag-ls.png in Resources */ = {isa = PBXBuildFile; fileRef = 86B2B85037F2FD5A1DB2E90D /* flag-ls.png */; };
 		8D9612CC3BB22588FE7F795A /* flag-tj.png in Resources */ = {isa = PBXBuildFile; fileRef = 203018C4E755C88BBB11720F /* flag-tj.png */; };
+		8DCCD0345118B1F49B16F742 /* flag-am.png in Resources */ = {isa = PBXBuildFile; fileRef = 320ADD391D566C2FA8EB62E5 /* flag-am.png */; };
+		8E20E6F02D55ED957A835128 /* flag-mu.png in Resources */ = {isa = PBXBuildFile; fileRef = 84839227F91B608581197805 /* flag-mu.png */; };
+		8E82BCBE34E400F96A1F4F61 /* flag-na.png in Resources */ = {isa = PBXBuildFile; fileRef = BD254540CA757AE91067D7C5 /* flag-na.png */; };
+		8EC28A82F8A648CCDBDBCF5E /* flag-la.png in Resources */ = {isa = PBXBuildFile; fileRef = 5DADB1062CDB4C3F9A409FD1 /* flag-la.png */; };
+		8F4112E618F41B12630215B0 /* flag-pw.png in Resources */ = {isa = PBXBuildFile; fileRef = BEE42BD3C162AD3D27CB42E6 /* flag-pw.png */; };
+		903DB551E769C0141CE4AE49 /* flag-pm.png in Resources */ = {isa = PBXBuildFile; fileRef = 919C5932FD5E495A0A52B192 /* flag-pm.png */; };
+		9091EDD06FA7D45E36627CE6 /* flag-af.png in Resources */ = {isa = PBXBuildFile; fileRef = 2A05BDA2656D7E03250F7BDD /* flag-af.png */; };
 		90A5F8DE2F77D094E4CEFC35 /* flag-kz.png in Resources */ = {isa = PBXBuildFile; fileRef = 5008AF36B09AF019C046F5D5 /* flag-kz.png */; };
+		90BB7A0D9BE90FAD1832800F /* flag-mf.png in Resources */ = {isa = PBXBuildFile; fileRef = C998094040F5487A187BE8DE /* flag-mf.png */; };
+		90CFA0F0207E55A59281F648 /* flag-ad.png in Resources */ = {isa = PBXBuildFile; fileRef = 430360C05CB7873C76133177 /* flag-ad.png */; };
 		91FA952929C98817789E1D29 /* flag-pw.png in Resources */ = {isa = PBXBuildFile; fileRef = BEE42BD3C162AD3D27CB42E6 /* flag-pw.png */; };
+		9270600EF827EB5B0316699A /* flag-lc.png in Resources */ = {isa = PBXBuildFile; fileRef = 37DFBCD558FDA59307A215FB /* flag-lc.png */; };
+		92F87E8304550EE4EF2B1C29 /* flag-jm.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E13DA16BB1BEFFEAB0111C3 /* flag-jm.png */; };
+		932EDB5578BEDFF556BA962F /* flag-gb.png in Resources */ = {isa = PBXBuildFile; fileRef = B3EB543B09783A2C94BC8FD6 /* flag-gb.png */; };
+		93CEE4913504E2E3FF65791E /* flag-ie.png in Resources */ = {isa = PBXBuildFile; fileRef = D1293BB9B9A536E7482B793F /* flag-ie.png */; };
 		942BDAC176381A83C2C39DA9 /* flag-as.png in Resources */ = {isa = PBXBuildFile; fileRef = 579290D25FEF89014A78EF4E /* flag-as.png */; };
 		94BB15982C1FF5B8B20C03F9 /* flag-nz.png in Resources */ = {isa = PBXBuildFile; fileRef = 449D8B9D79248B41B7FC7643 /* flag-nz.png */; };
+		94EB8CBCB3E7E391F6BB9142 /* flag-uy.png in Resources */ = {isa = PBXBuildFile; fileRef = 1185078B8D61EE67FBC52E41 /* flag-uy.png */; };
 		9567333FA8CDF562B7BBDB8D /* flag-cw.png in Resources */ = {isa = PBXBuildFile; fileRef = CB27AAE0F4EB3A28688EFA5B /* flag-cw.png */; };
+		95B7CC0C94823D6393BBDE5F /* flag-gt.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BA13FE4F2038F9A064C7D2C /* flag-gt.png */; };
 		97DD741584C24E73C57D70BF /* flag-at.png in Resources */ = {isa = PBXBuildFile; fileRef = 35B48F2D9E5FE7804679E148 /* flag-at.png */; };
+		97F2F6F9A9F908534717B2F2 /* flag-kw.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A737F99C8540D767F44E39C /* flag-kw.png */; };
+		980AC4942750C9FAB4DFE7C4 /* flag-ps.png in Resources */ = {isa = PBXBuildFile; fileRef = E7C8BC524909892EBCEB2BC2 /* flag-ps.png */; };
+		981D7822FA14A1AE7C3113C9 /* flag-fm.png in Resources */ = {isa = PBXBuildFile; fileRef = 589E0E2085FD5FA270008F1B /* flag-fm.png */; };
+		98745B54B039EE677528631F /* flag-st.png in Resources */ = {isa = PBXBuildFile; fileRef = 2CF3BA4E6D00F66EB7A5EB29 /* flag-st.png */; };
 		9889255CB0E67AB08126C6A1 /* flag-mw.png in Resources */ = {isa = PBXBuildFile; fileRef = C35A9429C59063B17B960095 /* flag-mw.png */; };
+		98D4EAB08803DC79F41FBF11 /* flag-ne.png in Resources */ = {isa = PBXBuildFile; fileRef = A77F6450E271871C73C3261D /* flag-ne.png */; };
 		98FD558095D6F13E9B3FB572 /* flag-qa.png in Resources */ = {isa = PBXBuildFile; fileRef = 7571812F8922B6F67722368E /* flag-qa.png */; };
 		9902DB4474DDBB5C1F3531E1 /* flag-tn.png in Resources */ = {isa = PBXBuildFile; fileRef = 60AFBF57E493F8AA290202BE /* flag-tn.png */; };
+		99261EA4F4096596F4D26D53 /* flag-be.png in Resources */ = {isa = PBXBuildFile; fileRef = EFFF92C3AA910AFF70598CE2 /* flag-be.png */; };
+		99541C7B58C0603BF69D4AD9 /* flag-pl.png in Resources */ = {isa = PBXBuildFile; fileRef = 3B8D36CCA83858520C68B41A /* flag-pl.png */; };
+		99842698ED5F63FEFE46BA07 /* flag-hk.png in Resources */ = {isa = PBXBuildFile; fileRef = 35FD0A6349B0A046815C26E0 /* flag-hk.png */; };
 		9A31AE1D42416E4D1AD60055 /* flag-ax.png in Resources */ = {isa = PBXBuildFile; fileRef = B4B0C68709E5355884ABA861 /* flag-ax.png */; };
+		9AA213D2AB2A916F0C19633F /* flag-cg.png in Resources */ = {isa = PBXBuildFile; fileRef = 7CA2C3967F8D3EEA59A89D49 /* flag-cg.png */; };
+		9AF90D31AFB19E8EBCF57238 /* flag-vc.png in Resources */ = {isa = PBXBuildFile; fileRef = C484FB26DE583FB98DBC138A /* flag-vc.png */; };
+		9CE275B57CAED629FB187F3F /* flag-xk.png in Resources */ = {isa = PBXBuildFile; fileRef = 8D29832B54CC2DBC91DCEF59 /* flag-xk.png */; };
 		9D8A5FCBC5B1D64031A1561A /* flag-mk.png in Resources */ = {isa = PBXBuildFile; fileRef = A396EF44DF138350AAE41C19 /* flag-mk.png */; };
 		9DB954A623B2EE1A3F7DF541 /* flag-er.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D9F1F058BA7496743DC9A8C /* flag-er.png */; };
 		9DD833FFD2CA3454FCE9CE59 /* flag-tv.png in Resources */ = {isa = PBXBuildFile; fileRef = 17DC5743C983416C31FC86E9 /* flag-tv.png */; };
+		9E80FCF2EBF4B232BA33B170 /* flag-co.png in Resources */ = {isa = PBXBuildFile; fileRef = 4762E8159B003BD77181E9CC /* flag-co.png */; };
 		9E8FBF2F3769AB9FC21D50E2 /* flag-kh.png in Resources */ = {isa = PBXBuildFile; fileRef = DEF5A6348C477101C26E8BDD /* flag-kh.png */; };
 		9ED4850F658CF8351C2E7C77 /* flag-ee.png in Resources */ = {isa = PBXBuildFile; fileRef = 3907BB3A22D6DDFE8E907C33 /* flag-ee.png */; };
 		A0326A693C35C3ACC9B2BD72 /* flag-gl.png in Resources */ = {isa = PBXBuildFile; fileRef = 5954B099F626F3F47A3F9328 /* flag-gl.png */; };
+		A08AC32F8412301712E41BC6 /* flag-sn.png in Resources */ = {isa = PBXBuildFile; fileRef = 584303F18E0F7450FCC637D1 /* flag-sn.png */; };
 		A11EAD1AFA3CE46F0148808D /* flag-om.png in Resources */ = {isa = PBXBuildFile; fileRef = 709585C9A9227F990A9D04E9 /* flag-om.png */; };
 		A2700C3E49AF4EAD1A3EC3BE /* flag-us.png in Resources */ = {isa = PBXBuildFile; fileRef = D1E8E08450575BECDE8CCF81 /* flag-us.png */; };
 		A2B255F8416F75C93A91B446 /* flag-cr.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C7DB5C0992B8A3C3D2AEB18 /* flag-cr.png */; };
@@ -165,24 +327,48 @@
 		A3BA8260E90BB961874F7B84 /* flag-ai.png in Resources */ = {isa = PBXBuildFile; fileRef = 1599990363BCE59A4529BE92 /* flag-ai.png */; };
 		A3CF94C73E5A9012AEC30BE0 /* flag-ch.png in Resources */ = {isa = PBXBuildFile; fileRef = E2F6519611B553EFF739F275 /* flag-ch.png */; };
 		A3F45B2811FD58165DEC09D0 /* flag-uy.png in Resources */ = {isa = PBXBuildFile; fileRef = 1185078B8D61EE67FBC52E41 /* flag-uy.png */; };
+		A4371484208D9EB1375AA59F /* flag-kh.png in Resources */ = {isa = PBXBuildFile; fileRef = DEF5A6348C477101C26E8BDD /* flag-kh.png */; };
+		A5658C0BFBA9887C351E2FED /* flag-bq.png in Resources */ = {isa = PBXBuildFile; fileRef = 5EE6B743133B144D0BD95675 /* flag-bq.png */; };
+		A5E2B59EFB974E2609BD572F /* flag-pc.png in Resources */ = {isa = PBXBuildFile; fileRef = BBD6CF08DD461A0CF7303E28 /* flag-pc.png */; };
 		A5EB1D063ECC638C10C1D2AC /* flag-my.png in Resources */ = {isa = PBXBuildFile; fileRef = F3E72BA8FDE821D89A75D2E4 /* flag-my.png */; };
+		A6299BAD867DE4333C7B3DD3 /* flag-pf.png in Resources */ = {isa = PBXBuildFile; fileRef = 45DCD89445A210994BD67BE3 /* flag-pf.png */; };
+		A64637034F6ADCBFC57EB173 /* flag-tv.png in Resources */ = {isa = PBXBuildFile; fileRef = 17DC5743C983416C31FC86E9 /* flag-tv.png */; };
+		A6D13900102B0639BA1FBA91 /* flag-ua.png in Resources */ = {isa = PBXBuildFile; fileRef = CA726E0413FD099C0C342692 /* flag-ua.png */; };
+		A945CD13659C1EF8E02D87A4 /* flag-xx.png in Resources */ = {isa = PBXBuildFile; fileRef = ABA0EABD1993A3C397843EC5 /* flag-xx.png */; };
 		A960AB12397FC61CBE8AB782 /* flag-dm.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AEDA51110ACEC461AEDEB7C /* flag-dm.png */; };
 		A9A7C88C1F0841172CE0D7FF /* flag-li.png in Resources */ = {isa = PBXBuildFile; fileRef = 333AC3DEEA01593A54DFF544 /* flag-li.png */; };
 		A9E5DFFAEA78145926D83A8A /* flag-kn.png in Resources */ = {isa = PBXBuildFile; fileRef = 174D976C553FD9FA1AFE2596 /* flag-kn.png */; };
 		AA1117432604BE59F6829E4E /* flag-tl.png in Resources */ = {isa = PBXBuildFile; fileRef = 5FB918844CF6C1E2DA389B7A /* flag-tl.png */; };
+		AB5000A9A346E129735D0ABC /* flag-qa.png in Resources */ = {isa = PBXBuildFile; fileRef = 7571812F8922B6F67722368E /* flag-qa.png */; };
 		AB6E0AFCDE3D0678686D2325 /* flag-lr.png in Resources */ = {isa = PBXBuildFile; fileRef = 45284B914E92622EF3B7A2F8 /* flag-lr.png */; };
 		AB88418450B7EB0FA83EECAC /* flag-sc.png in Resources */ = {isa = PBXBuildFile; fileRef = B096DE7F3BBC84EE6352A1B3 /* flag-sc.png */; };
+		AC54A0322D58D6145F915335 /* flag-tg.png in Resources */ = {isa = PBXBuildFile; fileRef = 67507770D27B37667FB4486A /* flag-tg.png */; };
 		ACCF43B190935AC0A3E339B3 /* flag-ye.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C343F145F3F11187D10ABDB /* flag-ye.png */; };
 		AD73BB4A65993ACACEB772BD /* flag-gb.png in Resources */ = {isa = PBXBuildFile; fileRef = B3EB543B09783A2C94BC8FD6 /* flag-gb.png */; };
+		ADD521E182F1E6D9EBE6490D /* flag-ao.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C254AC49F6851E295BAA468 /* flag-ao.png */; };
+		ADF616AB0017F74D8B263F84 /* flag-lr.png in Resources */ = {isa = PBXBuildFile; fileRef = 45284B914E92622EF3B7A2F8 /* flag-lr.png */; };
 		AE2EED8C16D721A150C224DB /* flag-lu.png in Resources */ = {isa = PBXBuildFile; fileRef = EC34F9B873C1AB3B46507E33 /* flag-lu.png */; };
+		AE386DD5F0AA261E60A097C3 /* flag-sd.png in Resources */ = {isa = PBXBuildFile; fileRef = 55DCC39CA60B84EC8F74EF17 /* flag-sd.png */; };
+		AE38E0A724CC8DB3D6FB5391 /* flag-ic.png in Resources */ = {isa = PBXBuildFile; fileRef = EB0A45AC35EE82612C6B3080 /* flag-ic.png */; };
+		AEB8DE60D2E1612212D1153F /* flag-au.png in Resources */ = {isa = PBXBuildFile; fileRef = BA936A06B9A415F7BEA912D7 /* flag-au.png */; };
+		AED2C35DCEB0EA00C3513D34 /* flag-bi.png in Resources */ = {isa = PBXBuildFile; fileRef = 05EAC13861BA414FA6729447 /* flag-bi.png */; };
+		AEE6437DE2762E8122E9C7DE /* flag-gm.png in Resources */ = {isa = PBXBuildFile; fileRef = 82C3EBCA7196B80BE9D72953 /* flag-gm.png */; };
+		AF50B17CF17E9E290409E888 /* flag-mp.png in Resources */ = {isa = PBXBuildFile; fileRef = 86CB8E060D2BA05B0275C68A /* flag-mp.png */; };
 		B0248BFE12622CB7BBB157DF /* flag-cn.png in Resources */ = {isa = PBXBuildFile; fileRef = 36979BC035B280D1A954B024 /* flag-cn.png */; };
+		B04199372325885DB5377E73 /* flag-ai.png in Resources */ = {isa = PBXBuildFile; fileRef = 1599990363BCE59A4529BE92 /* flag-ai.png */; };
+		B06FCAC29A05B2F2B86C1775 /* flag-gw.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE08D912008B252F92C3737 /* flag-gw.png */; };
 		B090A31D28A45D008F8456C1 /* flag-yt.png in Resources */ = {isa = PBXBuildFile; fileRef = 26BAF84FF6FC850E4B84F45F /* flag-yt.png */; };
+		B0A623CA75BF80C3E1B05544 /* flag-bt.png in Resources */ = {isa = PBXBuildFile; fileRef = 4887F71D5DAFDC88BA92DFCE /* flag-bt.png */; };
 		B0A63D94FCE30B62F189B28F /* flag-by.png in Resources */ = {isa = PBXBuildFile; fileRef = D8448932C06C9B01EFB00393 /* flag-by.png */; };
+		B1227E53ADE601CCCABF0BCA /* flag-dz.png in Resources */ = {isa = PBXBuildFile; fileRef = BC935339809F3842B9EF9BA0 /* flag-dz.png */; };
 		B145B1934DF26AE175F43227 /* flag-io.png in Resources */ = {isa = PBXBuildFile; fileRef = F110836D054BBFA717C057C8 /* flag-io.png */; };
 		B2487E863893F8929BAFDF85 /* flag-lc.png in Resources */ = {isa = PBXBuildFile; fileRef = 37DFBCD558FDA59307A215FB /* flag-lc.png */; };
 		B2671A906A2696ACC8152CA0 /* flag-nu.png in Resources */ = {isa = PBXBuildFile; fileRef = 65CF2654BCBEA9C998E8C651 /* flag-nu.png */; };
+		B2BE8DBFC4778471B17DC9AC /* flag-cw.png in Resources */ = {isa = PBXBuildFile; fileRef = CB27AAE0F4EB3A28688EFA5B /* flag-cw.png */; };
+		B2D56221534693B028ED1EAA /* flag-bn.png in Resources */ = {isa = PBXBuildFile; fileRef = 7D3DF86FDAA5E6B4FCA3F9F5 /* flag-bn.png */; };
 		B3AE2B3D87FA8F5212BF4A45 /* flag-mv.png in Resources */ = {isa = PBXBuildFile; fileRef = 2CBAADB9AC048B3DB1512607 /* flag-mv.png */; };
 		B3DE0BB0A658D32B40632E38 /* flag-pr.png in Resources */ = {isa = PBXBuildFile; fileRef = A97F983FCD62BF1AAB22A458 /* flag-pr.png */; };
+		B3EB8F896B9C4D13254FAF4E /* flag-cv.png in Resources */ = {isa = PBXBuildFile; fileRef = 8F37FDFAF2A838FE5221BEE9 /* flag-cv.png */; };
 		B425E80BFDF5FB1B179DB000 /* flag-az.png in Resources */ = {isa = PBXBuildFile; fileRef = 8831D6E1767A9E4702DA35C0 /* flag-az.png */; };
 		B442CAADF6A5339F1C4688D3 /* flag-bw.png in Resources */ = {isa = PBXBuildFile; fileRef = EF0126D41EAA03D33B880715 /* flag-bw.png */; };
 		B469AAA952CBAE1894964AD3 /* flag-gy.png in Resources */ = {isa = PBXBuildFile; fileRef = 23E2E3ADD20BB3DFB0C4B248 /* flag-gy.png */; };
@@ -191,14 +377,21 @@
 		B58C906EE41E3D7BBD74F347 /* flag-bi.png in Resources */ = {isa = PBXBuildFile; fileRef = 05EAC13861BA414FA6729447 /* flag-bi.png */; };
 		B5D04DDF39E08162E0A4E575 /* flag-bl.png in Resources */ = {isa = PBXBuildFile; fileRef = 282B6AD5B46E6964DF7EBEBB /* flag-bl.png */; };
 		B6093E7DFEBC6A9B907FB84D /* flag-pm.png in Resources */ = {isa = PBXBuildFile; fileRef = 919C5932FD5E495A0A52B192 /* flag-pm.png */; };
+		B6FE073D5D33822B1687AAE2 /* flag-va.png in Resources */ = {isa = PBXBuildFile; fileRef = 837D600057984958DEAF0821 /* flag-va.png */; };
 		B710363F32BF51734EAC54E3 /* flag-bq.png in Resources */ = {isa = PBXBuildFile; fileRef = 5EE6B743133B144D0BD95675 /* flag-bq.png */; };
 		B83B2CDC545E012E16AAB5A6 /* flag-pn.png in Resources */ = {isa = PBXBuildFile; fileRef = FF7E45204A57CDCA3FCAD595 /* flag-pn.png */; };
+		B8E573CC90F6BF67CC6DDF57 /* flag-mq.png in Resources */ = {isa = PBXBuildFile; fileRef = 3ED2FDB31A8CD97895CF7859 /* flag-mq.png */; };
+		B96C068C73BF99A0B5DF97A7 /* flag-sv.png in Resources */ = {isa = PBXBuildFile; fileRef = 1EFABF26A0563E5B4DE1A88E /* flag-sv.png */; };
 		B99D13DEF9EC2B5D4F62F852 /* flag-na.png in Resources */ = {isa = PBXBuildFile; fileRef = BD254540CA757AE91067D7C5 /* flag-na.png */; };
+		BAA666562302458ED98E515A /* flag-ro.png in Resources */ = {isa = PBXBuildFile; fileRef = 7556AB7FCA034142614E1C56 /* flag-ro.png */; };
 		BAFF3199BBA708697E7C226C /* flag-tt.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C568EB8D89D281C2DC4962D /* flag-tt.png */; };
 		BAFF6F773A73B36A629757D7 /* flag-dz.png in Resources */ = {isa = PBXBuildFile; fileRef = BC935339809F3842B9EF9BA0 /* flag-dz.png */; };
+		BB547797B5FDC34A022E2725 /* flag-nu.png in Resources */ = {isa = PBXBuildFile; fileRef = 65CF2654BCBEA9C998E8C651 /* flag-nu.png */; };
+		BB87432D0D6202CE06082D00 /* flag-ky.png in Resources */ = {isa = PBXBuildFile; fileRef = 35F31A68B0AB4B2DBBA5485E /* flag-ky.png */; };
 		BD15F3B3E2DCB37926ABB42E /* flag-sl.png in Resources */ = {isa = PBXBuildFile; fileRef = C51DFA1D5C144338A5EF3CA1 /* flag-sl.png */; };
 		BD6B7C88E12397C95C22532F /* flag-gp.png in Resources */ = {isa = PBXBuildFile; fileRef = DFF5A048BB9532069247BCCC /* flag-gp.png */; };
 		BDE5284431179759AF0F1EFC /* flag-aq.png in Resources */ = {isa = PBXBuildFile; fileRef = D43816A4EFB1B4B333A319BF /* flag-aq.png */; };
+		BDE7F72D39F6D21E362610E0 /* flag-cz.png in Resources */ = {isa = PBXBuildFile; fileRef = 3CABBA9E185A6511CC4FF6D7 /* flag-cz.png */; };
 		BE23E4414C7F87B84DB64E25 /* flag-tr.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C6280674F732F7B167FB630 /* flag-tr.png */; };
 		BE6AA2A061EB86062D1DA7A6 /* flag-bv.png in Resources */ = {isa = PBXBuildFile; fileRef = 9E9D0A6D072E824AA5FE4DD4 /* flag-bv.png */; };
 		BEDAE33BA018415EA41549C6 /* flag-za.png in Resources */ = {isa = PBXBuildFile; fileRef = 4BED31A260DE2746DB95BBEA /* flag-za.png */; };
@@ -207,75 +400,156 @@
 		C0E63E23CB41335D6B84B547 /* flag-ms.png in Resources */ = {isa = PBXBuildFile; fileRef = B477679DFF37451664B8FE7F /* flag-ms.png */; };
 		C0FDC17017E1BA944C8AA6A2 /* flag-mt.png in Resources */ = {isa = PBXBuildFile; fileRef = B416346CD5471A739E58DB99 /* flag-mt.png */; };
 		C14EB473354E689239DB5841 /* flag-rs.png in Resources */ = {isa = PBXBuildFile; fileRef = 5E8F75711D72E6469A043345 /* flag-rs.png */; };
+		C167A39872916370960B55D9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */; };
 		C1A075B0739B8F2FA62BE33B /* flag-lv.png in Resources */ = {isa = PBXBuildFile; fileRef = 2B0AA845F700B3A6D8D49BC7 /* flag-lv.png */; };
 		C20AA4ACFA21E714D15C2D86 /* flag-sr.png in Resources */ = {isa = PBXBuildFile; fileRef = 82B56E3440006014CD40C9D6 /* flag-sr.png */; };
+		C25764C975E009D3A77A17E6 /* flag-ug.png in Resources */ = {isa = PBXBuildFile; fileRef = 8696B0041CB7123D9E59EA5E /* flag-ug.png */; };
+		C38C4E564D32F31503832237 /* flag-sc.png in Resources */ = {isa = PBXBuildFile; fileRef = B096DE7F3BBC84EE6352A1B3 /* flag-sc.png */; };
+		C3A1BD6A1C6E64E1C66C162E /* flag-bg.png in Resources */ = {isa = PBXBuildFile; fileRef = 014F3AC7A01FCD81F012A3A1 /* flag-bg.png */; };
+		C3C02CCAE90846243C3FCFF1 /* flag-bm.png in Resources */ = {isa = PBXBuildFile; fileRef = 0CA2DFBD5CE6E88B149C14C3 /* flag-bm.png */; };
+		C3E05CBDBE2ACE586DA1AAAD /* flag-az.png in Resources */ = {isa = PBXBuildFile; fileRef = 8831D6E1767A9E4702DA35C0 /* flag-az.png */; };
+		C4000A12F6E77C3574656D8E /* flag-vn.png in Resources */ = {isa = PBXBuildFile; fileRef = BBC1D9E9434FCA0A9EAD1DF6 /* flag-vn.png */; };
 		C44E2D07256ACF7FE86DC834 /* flag-ar.png in Resources */ = {isa = PBXBuildFile; fileRef = FBED7D7C3F8505089CE1EAF8 /* flag-ar.png */; };
 		C46BAC48FE205579AFF8E331 /* flag-hn.png in Resources */ = {isa = PBXBuildFile; fileRef = 4197FBCF0571B62831707E4B /* flag-hn.png */; };
 		C48E9DF1BBD301FB76E5935C /* flag-cm.png in Resources */ = {isa = PBXBuildFile; fileRef = F76307FB153A9A2A7E77A04B /* flag-cm.png */; };
+		C49894FBD19D25A374766FE2 /* flag-zm.png in Resources */ = {isa = PBXBuildFile; fileRef = 85D9C829DB53CF70DD9C6974 /* flag-zm.png */; };
 		C5DA714421F7C47C23E39D7B /* flag-tk.png in Resources */ = {isa = PBXBuildFile; fileRef = DD1B2BF049C0BD2C5D918225 /* flag-tk.png */; };
 		C5FEB96830CF003D1840C0FA /* flag-dj.png in Resources */ = {isa = PBXBuildFile; fileRef = 65FEDF6B33E2C37EF3B64506 /* flag-dj.png */; };
+		C68B4248CE810C32D5AB4DB8 /* flag-so.png in Resources */ = {isa = PBXBuildFile; fileRef = 84062497BF43691735697FD1 /* flag-so.png */; };
+		C796D114209CA8DD9153A928 /* flag-bd.png in Resources */ = {isa = PBXBuildFile; fileRef = E9F72B141235BF7E5B0D4614 /* flag-bd.png */; };
 		C957C70F8C20B249B18D8A89 /* flag-ge.png in Resources */ = {isa = PBXBuildFile; fileRef = 1D21679311987056E07A0A1B /* flag-ge.png */; };
 		C9847443882FD12C67C24C1F /* flag-mo.png in Resources */ = {isa = PBXBuildFile; fileRef = BABFBC6088D2F0B8A70589AF /* flag-mo.png */; };
+		C99C54D807B911C3521E1D82 /* flag-ec.png in Resources */ = {isa = PBXBuildFile; fileRef = D239E96C18F47BDF88105EE6 /* flag-ec.png */; };
 		CA7E0D14A1B1984DC3EBFDA5 /* flag-nc.png in Resources */ = {isa = PBXBuildFile; fileRef = 7ED4A3227D78C1348CD1749B /* flag-nc.png */; };
+		CAF64F418BC1C354DACF82FA /* flag-pn.png in Resources */ = {isa = PBXBuildFile; fileRef = FF7E45204A57CDCA3FCAD595 /* flag-pn.png */; };
+		CB208339D2D6B7E4F3D016B7 /* flag-cu.png in Resources */ = {isa = PBXBuildFile; fileRef = B33D4FD918B1A80DF958491E /* flag-cu.png */; };
 		CB23A0E9B23509E9C7A9E095 /* flag-hm.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CAD4C28A091CC410E576842 /* flag-hm.png */; };
 		CB2D8E613693B1395173BBB6 /* flag-br.png in Resources */ = {isa = PBXBuildFile; fileRef = 4ADA1CD05E540B786ED582A8 /* flag-br.png */; };
 		CCD736DDDB091912F9B63B16 /* flag-co.png in Resources */ = {isa = PBXBuildFile; fileRef = 4762E8159B003BD77181E9CC /* flag-co.png */; };
+		CD8E606DA97621E2D40E59F0 /* flag-mw.png in Resources */ = {isa = PBXBuildFile; fileRef = C35A9429C59063B17B960095 /* flag-mw.png */; };
 		CE966989F2E0A3250678F38C /* flag-ug.png in Resources */ = {isa = PBXBuildFile; fileRef = 8696B0041CB7123D9E59EA5E /* flag-ug.png */; };
+		CFBC6C27FDE5ECE8AAB7EFCC /* flag-tk.png in Resources */ = {isa = PBXBuildFile; fileRef = DD1B2BF049C0BD2C5D918225 /* flag-tk.png */; };
+		CFE36713FBA1DC581E32AAB5 /* flag-gu.png in Resources */ = {isa = PBXBuildFile; fileRef = C701B96A1611B193E5149BBB /* flag-gu.png */; };
+		D0A17CDDD13450AD3138564A /* flag-li.png in Resources */ = {isa = PBXBuildFile; fileRef = 333AC3DEEA01593A54DFF544 /* flag-li.png */; };
 		D0CEDEC108B5E089BA62884D /* flag-mg.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B8A0E2D95C71A2492A9690A /* flag-mg.png */; };
 		D12D02B3469435D5FCB05B44 /* flag-py.png in Resources */ = {isa = PBXBuildFile; fileRef = FE5EA5A27A48ED003C5902D8 /* flag-py.png */; };
+		D1626C71C5D5A2CB17F9F86C /* flag-sm.png in Resources */ = {isa = PBXBuildFile; fileRef = 61B58E94E9AF1A29E332FAEC /* flag-sm.png */; };
 		D16473FC438B7729C54ABA1C /* flag-vc.png in Resources */ = {isa = PBXBuildFile; fileRef = C484FB26DE583FB98DBC138A /* flag-vc.png */; };
+		D1D9B12E1D4A2E4E20AA53DF /* flag-kn.png in Resources */ = {isa = PBXBuildFile; fileRef = 174D976C553FD9FA1AFE2596 /* flag-kn.png */; };
+		D2088897BF7207190247DEBE /* flag-nr.png in Resources */ = {isa = PBXBuildFile; fileRef = 5DAAF91DDC91C663C023A71B /* flag-nr.png */; };
+		D249DE075C54011BFF4BB224 /* flag-ee.png in Resources */ = {isa = PBXBuildFile; fileRef = 3907BB3A22D6DDFE8E907C33 /* flag-ee.png */; };
+		D2DD32567D757F079CC14AD4 /* flag-jo.png in Resources */ = {isa = PBXBuildFile; fileRef = EB038F61447BD2593415BE81 /* flag-jo.png */; };
+		D3FA99A7D4395FA3EF82B5EE /* flag-sz.png in Resources */ = {isa = PBXBuildFile; fileRef = 0AB62C210AF45203F6576D17 /* flag-sz.png */; };
+		D49C0232014DF41BCE1C734E /* flag-ag.png in Resources */ = {isa = PBXBuildFile; fileRef = 895B2D2CBE6B653654836F0C /* flag-ag.png */; };
+		D4CB9740B4553E5D69E756DE /* flag-tn.png in Resources */ = {isa = PBXBuildFile; fileRef = 60AFBF57E493F8AA290202BE /* flag-tn.png */; };
 		D4CEB0B3EBA8F394ED828EB1 /* flag-kw.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A737F99C8540D767F44E39C /* flag-kw.png */; };
 		D5117A4F4946CC78F6D23A97 /* flag-un.png in Resources */ = {isa = PBXBuildFile; fileRef = 2EB8D1C5DA394EEC69D1D799 /* flag-un.png */; };
 		D5B3E955C12B6BA8A5F6518E /* flag-zm.png in Resources */ = {isa = PBXBuildFile; fileRef = 85D9C829DB53CF70DD9C6974 /* flag-zm.png */; };
 		D619095A102AD8EABF1B835B /* flag-sg.png in Resources */ = {isa = PBXBuildFile; fileRef = 1141C28E3CFEDB35BE2DDF40 /* flag-sg.png */; };
+		D706B5E22250194629B7FD87 /* flag-mk.png in Resources */ = {isa = PBXBuildFile; fileRef = A396EF44DF138350AAE41C19 /* flag-mk.png */; };
 		D75215EE4C775D9AEE9CF1EC /* flag-fj.png in Resources */ = {isa = PBXBuildFile; fileRef = CA5AF3042E4B41A06D0B5B17 /* flag-fj.png */; };
+		D7C1DD2C5A74D1310F2856E2 /* flag-ba.png in Resources */ = {isa = PBXBuildFile; fileRef = 0195F9B8525CFEDE5D594A59 /* flag-ba.png */; };
+		D879C4401D839832F4F968B4 /* WidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CA96354409C0B5DB71EF6B /* WidgetStore.swift */; };
+		D993FAC60749C4041507751F /* flag-mt.png in Resources */ = {isa = PBXBuildFile; fileRef = B416346CD5471A739E58DB99 /* flag-mt.png */; };
 		DA1748CC7C450A43C5ECA8F9 /* flag-fr.png in Resources */ = {isa = PBXBuildFile; fileRef = 9F3F80CF806A818F249E11B6 /* flag-fr.png */; };
 		DA4A090011D1BA4481430B11 /* flag-lt.png in Resources */ = {isa = PBXBuildFile; fileRef = E6AF02E41B3B80C04CDF87A6 /* flag-lt.png */; };
+		DAD71A209F6DB7D34F1E5B30 /* flag-de.png in Resources */ = {isa = PBXBuildFile; fileRef = 6E6C72F6897DD22EA738AFB9 /* flag-de.png */; };
 		DB47C27803ED4CD00CFBBD92 /* flag-cl.png in Resources */ = {isa = PBXBuildFile; fileRef = 50FBF5E66D3F3DE7C42FE836 /* flag-cl.png */; };
 		DCDAE8ED87EAB6A944A85740 /* flag-ma.png in Resources */ = {isa = PBXBuildFile; fileRef = 56B0F3C84A81A5D53BDD3B0C /* flag-ma.png */; };
 		DCE23CABD25D1E892BB49379 /* flag-sd.png in Resources */ = {isa = PBXBuildFile; fileRef = 55DCC39CA60B84EC8F74EF17 /* flag-sd.png */; };
 		DDB78C9DADE7962885EE4113 /* flag-ls.png in Resources */ = {isa = PBXBuildFile; fileRef = 86B2B85037F2FD5A1DB2E90D /* flag-ls.png */; };
+		DE1C668CE21DBD94B8CBE457 /* flag-aq.png in Resources */ = {isa = PBXBuildFile; fileRef = D43816A4EFB1B4B333A319BF /* flag-aq.png */; };
 		DE361C1360A71548EF02EBC6 /* flag-tc.png in Resources */ = {isa = PBXBuildFile; fileRef = 866DFFDB4F2D17A885D821B9 /* flag-tc.png */; };
 		DE485D25AB5785E989618A35 /* flag-fk.png in Resources */ = {isa = PBXBuildFile; fileRef = D25EB9F570A58ED475E08820 /* flag-fk.png */; };
 		DE708C77E750B333E19ED37C /* flag-dg.png in Resources */ = {isa = PBXBuildFile; fileRef = 93EEF9596177A6280EF2B430 /* flag-dg.png */; };
+		DEF237869A71DACC798A4891 /* flag-gd.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F93940B993C1B446E9A7664 /* flag-gd.png */; };
+		DFA456AD44EBB3277E03C48F /* flag-re.png in Resources */ = {isa = PBXBuildFile; fileRef = 9E37CB44EE6306A753CC3CC9 /* flag-re.png */; };
 		E1453689206BD046E12BBC7F /* flag-sn.png in Resources */ = {isa = PBXBuildFile; fileRef = 584303F18E0F7450FCC637D1 /* flag-sn.png */; };
 		E1A3F6B11C1D991B4C9F4C44 /* flag-fm.png in Resources */ = {isa = PBXBuildFile; fileRef = 589E0E2085FD5FA270008F1B /* flag-fm.png */; };
 		E245D9579D0D989F04EAB000 /* flag-uz.png in Resources */ = {isa = PBXBuildFile; fileRef = 1F2F3D4FEF325AC0D48D19DB /* flag-uz.png */; };
 		E2878BC4DECF41062F874774 /* flag-be.png in Resources */ = {isa = PBXBuildFile; fileRef = EFFF92C3AA910AFF70598CE2 /* flag-be.png */; };
+		E2D35D6AF4A538CE04CC4978 /* flag-dg.png in Resources */ = {isa = PBXBuildFile; fileRef = 93EEF9596177A6280EF2B430 /* flag-dg.png */; };
 		E326C30DEAD4E3BB16B540A4 /* flag-ad.png in Resources */ = {isa = PBXBuildFile; fileRef = 430360C05CB7873C76133177 /* flag-ad.png */; };
+		E41E42541D902E05FBBE1C72 /* flag-ss.png in Resources */ = {isa = PBXBuildFile; fileRef = 50FD011BEE233A39C4C23504 /* flag-ss.png */; };
 		E4C569E02EB32ED74480F758 /* flag-ke.png in Resources */ = {isa = PBXBuildFile; fileRef = CA520747DC0EE9777F85D8E5 /* flag-ke.png */; };
+		E4F3029DC30A3405A6F5254C /* flag-sg.png in Resources */ = {isa = PBXBuildFile; fileRef = 1141C28E3CFEDB35BE2DDF40 /* flag-sg.png */; };
+		E52DB44215469E8C1CF0F25E /* flag-ma.png in Resources */ = {isa = PBXBuildFile; fileRef = 56B0F3C84A81A5D53BDD3B0C /* flag-ma.png */; };
+		E59C3819835DD83FA17EACA4 /* flag-ly.png in Resources */ = {isa = PBXBuildFile; fileRef = E6E7A48293E196043824A85B /* flag-ly.png */; };
+		E5C40238F3460A8943E61C15 /* flag-kp.png in Resources */ = {isa = PBXBuildFile; fileRef = B10B0D57A644D005524B6F54 /* flag-kp.png */; };
+		E5CC1E7849644D88D64BEA53 /* flag-cx.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B475138F1BD414FBC1036E9 /* flag-cx.png */; };
+		E5F08C9113D3DD3CEC7C2268 /* flag-bo.png in Resources */ = {isa = PBXBuildFile; fileRef = E3E15E35FEF3BD3A49B28B95 /* flag-bo.png */; };
 		E682EC2FFC17268352E44F68 /* flag-cy.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D70A81F6C040A3FD89785B4 /* flag-cy.png */; };
+		E6DE507F0D1792C4A4F5265B /* flag-ax.png in Resources */ = {isa = PBXBuildFile; fileRef = B4B0C68709E5355884ABA861 /* flag-ax.png */; };
 		E8F6F07236167A6044A2F944 /* flag-ng.png in Resources */ = {isa = PBXBuildFile; fileRef = 2C44917299E3685938A75385 /* flag-ng.png */; };
 		E94C12DF187F247D66174292 /* flag-gt.png in Resources */ = {isa = PBXBuildFile; fileRef = 3BA13FE4F2038F9A064C7D2C /* flag-gt.png */; };
 		E98D4C50A97BED067E4E6934 /* flag-gg.png in Resources */ = {isa = PBXBuildFile; fileRef = B192E2A7F674CCABD566CB56 /* flag-gg.png */; };
 		E9AEB277C99650E49B6807AE /* flag-jo.png in Resources */ = {isa = PBXBuildFile; fileRef = EB038F61447BD2593415BE81 /* flag-jo.png */; };
+		EA54F0471D0498948872F4EC /* flag-cl.png in Resources */ = {isa = PBXBuildFile; fileRef = 50FBF5E66D3F3DE7C42FE836 /* flag-cl.png */; };
 		EAE4787DC1912F9DDAB4EED8 /* flag-ir.png in Resources */ = {isa = PBXBuildFile; fileRef = 6EB6C50E180610A23E390D50 /* flag-ir.png */; };
 		EB01699517A551CAD1D1DC2E /* flag-mc.png in Resources */ = {isa = PBXBuildFile; fileRef = 275325E3782A5297BCD91128 /* flag-mc.png */; };
+		EB0C3F4D906B92BB00563BF2 /* flag-bh.png in Resources */ = {isa = PBXBuildFile; fileRef = 64A2A5460016769ED8B6A01B /* flag-bh.png */; };
+		EBEBA13BB95498C9F895A9C4 /* flag-td.png in Resources */ = {isa = PBXBuildFile; fileRef = BFE708C768AE4D18EAFCD1F2 /* flag-td.png */; };
+		EBFA95E60DF65492D81C3957 /* flag-gr.png in Resources */ = {isa = PBXBuildFile; fileRef = D3E1D5BA6C5BA25356D47200 /* flag-gr.png */; };
+		EC3E69DF93BFB45F668B3037 /* flag-mz.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C4ACE51210B55A71A3B3BE3 /* flag-mz.png */; };
+		ECA74288A26F48E7D00436A2 /* flag-cy.png in Resources */ = {isa = PBXBuildFile; fileRef = 2D70A81F6C040A3FD89785B4 /* flag-cy.png */; };
 		ED03F0D94A0BA39A60DFCD0E /* flag-sz.png in Resources */ = {isa = PBXBuildFile; fileRef = 0AB62C210AF45203F6576D17 /* flag-sz.png */; };
+		ED24D1F47ECEA1E3DF11B1A6 /* flag-gq.png in Resources */ = {isa = PBXBuildFile; fileRef = A699ED4E5251E98B8D6BDC2B /* flag-gq.png */; };
+		EE42195DD419703316517FAF /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 147EF17D9DC60AE5CD6834F6 /* Intents.swift */; };
+		EE69F9D46D13A0D39F1E3AA3 /* flag-mm.png in Resources */ = {isa = PBXBuildFile; fileRef = 8C2AC86DF94AD0E0AB5706CF /* flag-mm.png */; };
+		EEADD3E3B0A66BD4372AEE7E /* flag-je.png in Resources */ = {isa = PBXBuildFile; fileRef = 507B75CAA2BFF159E4EF0379 /* flag-je.png */; };
 		EEBC7EA31E947D69144AFDDF /* flag-ua.png in Resources */ = {isa = PBXBuildFile; fileRef = CA726E0413FD099C0C342692 /* flag-ua.png */; };
+		EF38F0B66F249BEA00ED30E9 /* flag-im.png in Resources */ = {isa = PBXBuildFile; fileRef = 1B56B46325547156A3E4E82D /* flag-im.png */; };
+		EF8493B8F5E43620D5F49058 /* flag-bf.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C4C36B65278CFA15385DD91 /* flag-bf.png */; };
 		EF9D0ED6B12901B34BB18929 /* flag-gw.png in Resources */ = {isa = PBXBuildFile; fileRef = FBE08D912008B252F92C3737 /* flag-gw.png */; };
+		EFEFA7339A78A5ABE2353DB9 /* flag-io.png in Resources */ = {isa = PBXBuildFile; fileRef = F110836D054BBFA717C057C8 /* flag-io.png */; };
 		F03C542218B356B9B3B34E93 /* flag-ve.png in Resources */ = {isa = PBXBuildFile; fileRef = BD81D6B9AAB745231ADA2C17 /* flag-ve.png */; };
+		F1E58A5E9727A88210D27DF4 /* flag-lb.png in Resources */ = {isa = PBXBuildFile; fileRef = 5834AB960BED4AC91F0B9FBA /* flag-lb.png */; };
+		F26916C2F49C0EF07F9AA861 /* flag-tm.png in Resources */ = {isa = PBXBuildFile; fileRef = A78A30ABC9D400C89901B593 /* flag-tm.png */; };
+		F2900E705B3A7FC7318ADE84 /* flag-my.png in Resources */ = {isa = PBXBuildFile; fileRef = F3E72BA8FDE821D89A75D2E4 /* flag-my.png */; };
 		F3384A13BE2DD30454FA258A /* flag-bb.png in Resources */ = {isa = PBXBuildFile; fileRef = CBAA3FAC81A605892B9359E0 /* flag-bb.png */; };
+		F4592E7C02E271FF67848CD4 /* flag-bv.png in Resources */ = {isa = PBXBuildFile; fileRef = 9E9D0A6D072E824AA5FE4DD4 /* flag-bv.png */; };
+		F47426233470F94A8C439C5A /* flag-vu.png in Resources */ = {isa = PBXBuildFile; fileRef = C089B607C6E82EF16B4D54EE /* flag-vu.png */; };
+		F49262E311F6E1E5EA681D68 /* Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8BA3D859D8437251D91EE75 /* Widget.swift */; };
 		F4C2CF1355D6A4AB22348F2B /* flag-me.png in Resources */ = {isa = PBXBuildFile; fileRef = EC4EB7ED20962EF2AA07C26B /* flag-me.png */; };
 		F4CF9F8E5DA9548949F36910 /* flag-de.png in Resources */ = {isa = PBXBuildFile; fileRef = 6E6C72F6897DD22EA738AFB9 /* flag-de.png */; };
 		F53775505425B34D7EC44026 /* flag-sh.png in Resources */ = {isa = PBXBuildFile; fileRef = 32C34F9A964B1FFF33C13313 /* flag-sh.png */; };
 		F5512794CE4A09931A1DEC12 /* flag-lb.png in Resources */ = {isa = PBXBuildFile; fileRef = 5834AB960BED4AC91F0B9FBA /* flag-lb.png */; };
 		F5D4A6069956E7B8E28CA142 /* flag-wf.png in Resources */ = {isa = PBXBuildFile; fileRef = A6F86C022ADC96904FD93619 /* flag-wf.png */; };
 		F61375BDF880B1DE68C9C92A /* flag-ao.png in Resources */ = {isa = PBXBuildFile; fileRef = 9C254AC49F6851E295BAA468 /* flag-ao.png */; };
+		F6832CD839A1524072EBD837 /* flag-mn.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A33E949BB1FA603F4A736F6 /* flag-mn.png */; };
 		F6A336D043740DD99000B28D /* flag-ro.png in Resources */ = {isa = PBXBuildFile; fileRef = 7556AB7FCA034142614E1C56 /* flag-ro.png */; };
 		F70170DD7C2D37F160EB879E /* flag-vi.png in Resources */ = {isa = PBXBuildFile; fileRef = E889628676B3216480DCFD8B /* flag-vi.png */; };
+		F79FB01FBEEE490D55FD7227 /* flag-gs.png in Resources */ = {isa = PBXBuildFile; fileRef = D2622811A309222C35C90443 /* flag-gs.png */; };
 		F80565756BA926042FD40D01 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 36BE801410E9760B4110A02B /* Sparkle */; };
 		F82158AC5C61099934220698 /* flag-im.png in Resources */ = {isa = PBXBuildFile; fileRef = 1B56B46325547156A3E4E82D /* flag-im.png */; };
 		F826751AB9D244B16132E1EB /* flag-so.png in Resources */ = {isa = PBXBuildFile; fileRef = 84062497BF43691735697FD1 /* flag-so.png */; };
 		F8560B9850C1B1F3C972772A /* flag-ki.png in Resources */ = {isa = PBXBuildFile; fileRef = 08853842C6989C50105EF026 /* flag-ki.png */; };
+		F86FE36BBF92D78F325B8CA4 /* EasyCurrencyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FEC292910E3E674B9AF9D479 /* EasyCurrencyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F87514E67FEBC53444000DF5 /* CurrencyTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E817206CEF49A316DA66CBE /* CurrencyTypes.swift */; };
+		FA93EE8CACF94988B5A383E5 /* flag-nz.png in Resources */ = {isa = PBXBuildFile; fileRef = 449D8B9D79248B41B7FC7643 /* flag-nz.png */; };
 		FAEE0B56E0916980553F9D80 /* flag-pl.png in Resources */ = {isa = PBXBuildFile; fileRef = 3B8D36CCA83858520C68B41A /* flag-pl.png */; };
 		FC01439403B16DE875C1068E /* flag-td.png in Resources */ = {isa = PBXBuildFile; fileRef = BFE708C768AE4D18EAFCD1F2 /* flag-td.png */; };
+		FC0AAEAD05F563C6D02AC5B8 /* flag-dm.png in Resources */ = {isa = PBXBuildFile; fileRef = 4AEDA51110ACEC461AEDEB7C /* flag-dm.png */; };
+		FD4D69DDA16D775EF267374F /* flag-gp.png in Resources */ = {isa = PBXBuildFile; fileRef = DFF5A048BB9532069247BCCC /* flag-gp.png */; };
 		FD5BFE5F88B1634E13DA83FD /* flag-lk.png in Resources */ = {isa = PBXBuildFile; fileRef = F9F4C3412EFBEB9872DE6170 /* flag-lk.png */; };
+		FE4B1F92FB2F5215A9FB1A9D /* flag-lv.png in Resources */ = {isa = PBXBuildFile; fileRef = 2B0AA845F700B3A6D8D49BC7 /* flag-lv.png */; };
+		FE6597D60BC27FD15D52AE39 /* flag-sk.png in Resources */ = {isa = PBXBuildFile; fileRef = 0C4A094E5D8B01E77877FB51 /* flag-sk.png */; };
+		FE708E740496779509D7F277 /* flag-us.png in Resources */ = {isa = PBXBuildFile; fileRef = D1E8E08450575BECDE8CCF81 /* flag-us.png */; };
+		FF366287510232DB0BC40994 /* flag-fo.png in Resources */ = {isa = PBXBuildFile; fileRef = D93D61B2789FCB8C33CEF44A /* flag-fo.png */; };
 		FF3DFC80818361ACF2F4BB34 /* flag-cx.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B475138F1BD414FBC1036E9 /* flag-cx.png */; };
+		FF5C4744F59457F4FF957ADA /* flag-fj.png in Resources */ = {isa = PBXBuildFile; fileRef = CA5AF3042E4B41A06D0B5B17 /* flag-fj.png */; };
 		FF95C15ECC44C9A3F9503F36 /* flag-sx.png in Resources */ = {isa = PBXBuildFile; fileRef = FB688B992654AD1327B1B2D6 /* flag-sx.png */; };
+		FFC127727D235F303CBCF00E /* flag-ke.png in Resources */ = {isa = PBXBuildFile; fileRef = CA520747DC0EE9777F85D8E5 /* flag-ke.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		50A54F69C51F5A5F2724B068 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BE32C0D0D53E46EF98324675 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DB79F561EA2A56F3FAA93DDE;
+			remoteInfo = EasyCurrencyWidget;
+		};
 		6B06A2110568B8835E541A74 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BE32C0D0D53E46EF98324675 /* Project object */;
@@ -284,6 +558,20 @@
 			remoteInfo = EasyCurrency;
 		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		823304C4F52E3F8F233C5C06 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F86FE36BBF92D78F325B8CA4 /* EasyCurrencyWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		014F3AC7A01FCD81F012A3A1 /* flag-bg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-bg.png"; sourceTree = "<group>"; };
@@ -296,9 +584,11 @@
 		0C4A094E5D8B01E77877FB51 /* flag-sk.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-sk.png"; sourceTree = "<group>"; };
 		0CA2DFBD5CE6E88B149C14C3 /* flag-bm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-bm.png"; sourceTree = "<group>"; };
 		0CA66215D17322CBD433484D /* flag-rw.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-rw.png"; sourceTree = "<group>"; };
+		0E817206CEF49A316DA66CBE /* CurrencyTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyTypes.swift; sourceTree = "<group>"; };
 		1141C28E3CFEDB35BE2DDF40 /* flag-sg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-sg.png"; sourceTree = "<group>"; };
 		1185078B8D61EE67FBC52E41 /* flag-uy.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-uy.png"; sourceTree = "<group>"; };
 		11A622FE0DD811CA9E01CB02 /* flag-sj.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-sj.png"; sourceTree = "<group>"; };
+		147EF17D9DC60AE5CD6834F6 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		1599990363BCE59A4529BE92 /* flag-ai.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-ai.png"; sourceTree = "<group>"; };
 		167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		174D976C553FD9FA1AFE2596 /* flag-kn.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-kn.png"; sourceTree = "<group>"; };
@@ -312,9 +602,11 @@
 		203018C4E755C88BBB11720F /* flag-tj.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-tj.png"; sourceTree = "<group>"; };
 		2112A4DCF19452877719F408 /* flag-si.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-si.png"; sourceTree = "<group>"; };
 		23E2E3ADD20BB3DFB0C4B248 /* flag-gy.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-gy.png"; sourceTree = "<group>"; };
+		266D4091864E793476244E22 /* EasyCurrency.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EasyCurrency.entitlements; sourceTree = "<group>"; };
 		26BAF84FF6FC850E4B84F45F /* flag-yt.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-yt.png"; sourceTree = "<group>"; };
 		270F3F0502D4609B0627FA5A /* flag-gi.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-gi.png"; sourceTree = "<group>"; };
 		275325E3782A5297BCD91128 /* flag-mc.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-mc.png"; sourceTree = "<group>"; };
+		27CA96354409C0B5DB71EF6B /* WidgetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStore.swift; sourceTree = "<group>"; };
 		282B6AD5B46E6964DF7EBEBB /* flag-bl.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-bl.png"; sourceTree = "<group>"; };
 		28435134CC3BEE1A799BCDF8 /* flag-pk.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-pk.png"; sourceTree = "<group>"; };
 		2A05BDA2656D7E03250F7BDD /* flag-af.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-af.png"; sourceTree = "<group>"; };
@@ -324,6 +616,7 @@
 		2CBAADB9AC048B3DB1512607 /* flag-mv.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-mv.png"; sourceTree = "<group>"; };
 		2CF3BA4E6D00F66EB7A5EB29 /* flag-st.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-st.png"; sourceTree = "<group>"; };
 		2D1DABA580CE30A60BE377A6 /* flag-ci.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-ci.png"; sourceTree = "<group>"; };
+		2D3B2316854701FC2CF451EF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2D70A81F6C040A3FD89785B4 /* flag-cy.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-cy.png"; sourceTree = "<group>"; };
 		2D9F1F058BA7496743DC9A8C /* flag-er.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-er.png"; sourceTree = "<group>"; };
 		2EB8D1C5DA394EEC69D1D799 /* flag-un.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-un.png"; sourceTree = "<group>"; };
@@ -497,6 +790,7 @@
 		C35A9429C59063B17B960095 /* flag-mw.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-mw.png"; sourceTree = "<group>"; };
 		C3C9F5777756EE03D8265142 /* flag-vg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-vg.png"; sourceTree = "<group>"; };
 		C484FB26DE583FB98DBC138A /* flag-vc.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-vc.png"; sourceTree = "<group>"; };
+		C4B173CE1E79A6DCF3AA9555 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		C51DFA1D5C144338A5EF3CA1 /* flag-sl.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-sl.png"; sourceTree = "<group>"; };
 		C701B96A1611B193E5149BBB /* flag-gu.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-gu.png"; sourceTree = "<group>"; };
 		C998094040F5487A187BE8DE /* flag-mf.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-mf.png"; sourceTree = "<group>"; };
@@ -547,11 +841,13 @@
 		F3E72BA8FDE821D89A75D2E4 /* flag-my.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-my.png"; sourceTree = "<group>"; };
 		F69F047678E92E3D80F40A57 /* flag-cc.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-cc.png"; sourceTree = "<group>"; };
 		F76307FB153A9A2A7E77A04B /* flag-cm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-cm.png"; sourceTree = "<group>"; };
+		F8BA3D859D8437251D91EE75 /* Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
 		F9F4C3412EFBEB9872DE6170 /* flag-lk.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-lk.png"; sourceTree = "<group>"; };
 		FB688B992654AD1327B1B2D6 /* flag-sx.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-sx.png"; sourceTree = "<group>"; };
 		FBE08D912008B252F92C3737 /* flag-gw.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-gw.png"; sourceTree = "<group>"; };
 		FBED7D7C3F8505089CE1EAF8 /* flag-ar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-ar.png"; sourceTree = "<group>"; };
 		FE5EA5A27A48ED003C5902D8 /* flag-py.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-py.png"; sourceTree = "<group>"; };
+		FEC292910E3E674B9AF9D479 /* EasyCurrencyWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EasyCurrencyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF4D9A536DB9D742AE48C1AB /* flag-nl.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-nl.png"; sourceTree = "<group>"; };
 		FF7E45204A57CDCA3FCAD595 /* flag-pn.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "flag-pn.png"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -568,12 +864,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		173C45D8049E5E338D3C19B7 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				2D3B2316854701FC2CF451EF /* Info.plist */,
+				C4B173CE1E79A6DCF3AA9555 /* Widget.entitlements */,
+				F8BA3D859D8437251D91EE75 /* Widget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
 		35C205E962EAFD2B1D6D3DA9 /* EasyCurrency */ = {
 			isa = PBXGroup;
 			children = (
 				9BE67566A697919E9FD582DF /* App.swift */,
 				789B7F6CCBF9882BCEFCBA9D /* Assets.xcassets */,
 				A99EF1BF5731F2C8946A2DE4 /* Currency.swift */,
+				266D4091864E793476244E22 /* EasyCurrency.entitlements */,
 				C25CFD5B14BA927334631194 /* Info.plist */,
 				167B3A2F9C009CB4AE52D72D /* Localizable.xcstrings */,
 				F306BBB74ED1A477F50F9743 /* Panel.swift */,
@@ -861,8 +1168,19 @@
 			children = (
 				AA9390575B5F005AC4C4DE34 /* EasyCurrency.app */,
 				E5859C76E8CBA423E8140ED2 /* EasyCurrencyTests.xctest */,
+				FEC292910E3E674B9AF9D479 /* EasyCurrencyWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		B8AE37B654C3E67B8F819CCE /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				0E817206CEF49A316DA66CBE /* CurrencyTypes.swift */,
+				147EF17D9DC60AE5CD6834F6 /* Intents.swift */,
+				27CA96354409C0B5DB71EF6B /* WidgetStore.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		F8111BBD3ABEAAEF2B7B1837 = {
@@ -870,6 +1188,8 @@
 			children = (
 				35C205E962EAFD2B1D6D3DA9 /* EasyCurrency */,
 				4A589A2E5094FAB5D8BF473E /* EasyCurrencyTests */,
+				B8AE37B654C3E67B8F819CCE /* Shared */,
+				173C45D8049E5E338D3C19B7 /* Widget */,
 				76C9C245CCF6DCE8495C9F57 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -884,11 +1204,13 @@
 				8143A4DBE50983902D814668 /* Sources */,
 				6BEE5458C57356DBDF8B27EB /* Resources */,
 				CD9330BA8C89E970340C9AED /* Frameworks */,
+				823304C4F52E3F8F233C5C06 /* Embed Foundation Extensions */,
 				86BAC7B5E0137A77B06DE7AA /* Record revision */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E0386E89ABADE85F424FB949 /* PBXTargetDependency */,
 			);
 			name = EasyCurrency;
 			packageProductDependencies = (
@@ -916,6 +1238,24 @@
 			productReference = E5859C76E8CBA423E8140ED2 /* EasyCurrencyTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		DB79F561EA2A56F3FAA93DDE /* EasyCurrencyWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7EFB8E322F0CDEE635619B3 /* Build configuration list for PBXNativeTarget "EasyCurrencyWidget" */;
+			buildPhases = (
+				CC61BE6B7F4B67F423875642 /* Sources */,
+				B5D444D40EB7DA33BBB3738B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EasyCurrencyWidget;
+			packageProductDependencies = (
+			);
+			productName = EasyCurrencyWidget;
+			productReference = FEC292910E3E674B9AF9D479 /* EasyCurrencyWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -925,6 +1265,18 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					D41C0CB81FAE01855A7B7FB2 = {
+						DevelopmentTeam = KNS7MMQF3V;
+						ProvisioningStyle = Manual;
+					};
+					D85D1A1BAF0AB4B0FBE2C079 = {
+						DevelopmentTeam = KNS7MMQF3V;
+						ProvisioningStyle = Manual;
+					};
+					DB79F561EA2A56F3FAA93DDE = {
+						DevelopmentTeam = KNS7MMQF3V;
+						ProvisioningStyle = Manual;
+					};
 				};
 			};
 			buildConfigurationList = D0B7285267921697EC559122 /* Build configuration list for PBXProject "EasyCurrency" */;
@@ -946,6 +1298,7 @@
 			projectRoot = "";
 			targets = (
 				D41C0CB81FAE01855A7B7FB2 /* EasyCurrency */,
+				DB79F561EA2A56F3FAA93DDE /* EasyCurrencyWidget */,
 				D85D1A1BAF0AB4B0FBE2C079 /* EasyCurrencyTests */,
 			);
 		};
@@ -1219,6 +1572,272 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B5D444D40EB7DA33BBB3738B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C167A39872916370960B55D9 /* Localizable.xcstrings in Resources */,
+				90CFA0F0207E55A59281F648 /* flag-ad.png in Resources */,
+				37AC40B72FAA964EC5840176 /* flag-ae.png in Resources */,
+				9091EDD06FA7D45E36627CE6 /* flag-af.png in Resources */,
+				D49C0232014DF41BCE1C734E /* flag-ag.png in Resources */,
+				B04199372325885DB5377E73 /* flag-ai.png in Resources */,
+				85CA8B22D456A4661C2D7408 /* flag-al.png in Resources */,
+				8DCCD0345118B1F49B16F742 /* flag-am.png in Resources */,
+				ADD521E182F1E6D9EBE6490D /* flag-ao.png in Resources */,
+				DE1C668CE21DBD94B8CBE457 /* flag-aq.png in Resources */,
+				17DBAC58E2D7054B42A454B8 /* flag-ar.png in Resources */,
+				80D7AF1DD56CAEEEF45E18CB /* flag-as.png in Resources */,
+				4AAB885E76F9D3F3B7897BC6 /* flag-at.png in Resources */,
+				AEB8DE60D2E1612212D1153F /* flag-au.png in Resources */,
+				231F7DB3A05FA5D34E7E72A6 /* flag-aw.png in Resources */,
+				E6DE507F0D1792C4A4F5265B /* flag-ax.png in Resources */,
+				C3E05CBDBE2ACE586DA1AAAD /* flag-az.png in Resources */,
+				D7C1DD2C5A74D1310F2856E2 /* flag-ba.png in Resources */,
+				3A22F227B711F6D7E0E97C3A /* flag-bb.png in Resources */,
+				C796D114209CA8DD9153A928 /* flag-bd.png in Resources */,
+				99261EA4F4096596F4D26D53 /* flag-be.png in Resources */,
+				EF8493B8F5E43620D5F49058 /* flag-bf.png in Resources */,
+				C3A1BD6A1C6E64E1C66C162E /* flag-bg.png in Resources */,
+				EB0C3F4D906B92BB00563BF2 /* flag-bh.png in Resources */,
+				AED2C35DCEB0EA00C3513D34 /* flag-bi.png in Resources */,
+				5329C7C7960E81174F8D8FC9 /* flag-bj.png in Resources */,
+				263753D1EBA4ED0C369E356B /* flag-bl.png in Resources */,
+				C3C02CCAE90846243C3FCFF1 /* flag-bm.png in Resources */,
+				B2D56221534693B028ED1EAA /* flag-bn.png in Resources */,
+				E5F08C9113D3DD3CEC7C2268 /* flag-bo.png in Resources */,
+				A5658C0BFBA9887C351E2FED /* flag-bq.png in Resources */,
+				13C466DE57D3ED16EDEAED59 /* flag-br.png in Resources */,
+				18EFFD8027EC116705DD7CBF /* flag-bs.png in Resources */,
+				B0A623CA75BF80C3E1B05544 /* flag-bt.png in Resources */,
+				F4592E7C02E271FF67848CD4 /* flag-bv.png in Resources */,
+				2765A9A8FCAD7F7C3F7E7B71 /* flag-bw.png in Resources */,
+				29F4A309DCF5DA8099D750F1 /* flag-by.png in Resources */,
+				139C18E85F21BD545FC5F36A /* flag-bz.png in Resources */,
+				28C19EF7E902F0A6BA23B2EB /* flag-ca.png in Resources */,
+				2246EB5BA9A13AC3718CF657 /* flag-cc.png in Resources */,
+				08E1069F8AB042184B85C0BA /* flag-cd.png in Resources */,
+				67272CAAE65E8DBC4BA073F5 /* flag-cf.png in Resources */,
+				9AA213D2AB2A916F0C19633F /* flag-cg.png in Resources */,
+				6FB8EEE42391B11F0BCBBA1E /* flag-ch.png in Resources */,
+				04F977697F12DFA642D71EC2 /* flag-ci.png in Resources */,
+				108940FEC41B34A9F947D945 /* flag-ck.png in Resources */,
+				EA54F0471D0498948872F4EC /* flag-cl.png in Resources */,
+				466C8816BA2B05B1AD676960 /* flag-cm.png in Resources */,
+				0A934E4D0BE774269895904D /* flag-cn.png in Resources */,
+				9E80FCF2EBF4B232BA33B170 /* flag-co.png in Resources */,
+				7A7AAC01120CFF929C7AC2C5 /* flag-cp.png in Resources */,
+				2299BE1DFD93C958A2746757 /* flag-cr.png in Resources */,
+				CB208339D2D6B7E4F3D016B7 /* flag-cu.png in Resources */,
+				B3EB8F896B9C4D13254FAF4E /* flag-cv.png in Resources */,
+				B2BE8DBFC4778471B17DC9AC /* flag-cw.png in Resources */,
+				E5CC1E7849644D88D64BEA53 /* flag-cx.png in Resources */,
+				ECA74288A26F48E7D00436A2 /* flag-cy.png in Resources */,
+				BDE7F72D39F6D21E362610E0 /* flag-cz.png in Resources */,
+				DAD71A209F6DB7D34F1E5B30 /* flag-de.png in Resources */,
+				E2D35D6AF4A538CE04CC4978 /* flag-dg.png in Resources */,
+				0E94AE85B963CAD46F5E5F22 /* flag-dj.png in Resources */,
+				7C3229FEF945694D472F83B2 /* flag-dk.png in Resources */,
+				FC0AAEAD05F563C6D02AC5B8 /* flag-dm.png in Resources */,
+				351BBCDBD617FB00933D44E8 /* flag-do.png in Resources */,
+				B1227E53ADE601CCCABF0BCA /* flag-dz.png in Resources */,
+				C99C54D807B911C3521E1D82 /* flag-ec.png in Resources */,
+				D249DE075C54011BFF4BB224 /* flag-ee.png in Resources */,
+				2D2E203A598FBC75FC40F303 /* flag-eg.png in Resources */,
+				301A3322221B458DE8C371BB /* flag-eh.png in Resources */,
+				4E5B97E809A63BF9063A4A57 /* flag-er.png in Resources */,
+				310E008AF39A5203D22A71A6 /* flag-es.png in Resources */,
+				213942F2C3A8173D4BD77EB4 /* flag-et.png in Resources */,
+				379E7013D6C96AE4DCE27C1E /* flag-eu.png in Resources */,
+				6E99ECF7AFED732DD3227CC0 /* flag-fi.png in Resources */,
+				FF5C4744F59457F4FF957ADA /* flag-fj.png in Resources */,
+				653B51CA3D2C685EFF4BF01D /* flag-fk.png in Resources */,
+				981D7822FA14A1AE7C3113C9 /* flag-fm.png in Resources */,
+				FF366287510232DB0BC40994 /* flag-fo.png in Resources */,
+				3D60CE7D95DB2130AF1843BF /* flag-fr.png in Resources */,
+				053EA76E081C2579B3481683 /* flag-ga.png in Resources */,
+				932EDB5578BEDFF556BA962F /* flag-gb.png in Resources */,
+				DEF237869A71DACC798A4891 /* flag-gd.png in Resources */,
+				73E25D578F81C38D3EF045ED /* flag-ge.png in Resources */,
+				63435F44B37E51A7096A8869 /* flag-gf.png in Resources */,
+				10CF07104DEAC2E8A0319CC7 /* flag-gg.png in Resources */,
+				7A4E49AFD1A2B62AABEF8A54 /* flag-gh.png in Resources */,
+				000581A9F6455942568C9AF3 /* flag-gi.png in Resources */,
+				653FDD4E0D15EAE94A55477C /* flag-gl.png in Resources */,
+				AEE6437DE2762E8122E9C7DE /* flag-gm.png in Resources */,
+				264F032391AF05E5D39EBFC4 /* flag-gn.png in Resources */,
+				FD4D69DDA16D775EF267374F /* flag-gp.png in Resources */,
+				ED24D1F47ECEA1E3DF11B1A6 /* flag-gq.png in Resources */,
+				EBFA95E60DF65492D81C3957 /* flag-gr.png in Resources */,
+				F79FB01FBEEE490D55FD7227 /* flag-gs.png in Resources */,
+				95B7CC0C94823D6393BBDE5F /* flag-gt.png in Resources */,
+				CFE36713FBA1DC581E32AAB5 /* flag-gu.png in Resources */,
+				B06FCAC29A05B2F2B86C1775 /* flag-gw.png in Resources */,
+				49E3B3F0B2247683CB6A6C8B /* flag-gy.png in Resources */,
+				99842698ED5F63FEFE46BA07 /* flag-hk.png in Resources */,
+				0C7B4585030B3E918EBA10E8 /* flag-hm.png in Resources */,
+				0A19990D49B44111ABADD617 /* flag-hn.png in Resources */,
+				4F686DF9B96BB6BB054D471B /* flag-hr.png in Resources */,
+				57EA37CFFABB79587A67DDE6 /* flag-ht.png in Resources */,
+				3AB4C468E529A19434146FAD /* flag-hu.png in Resources */,
+				AE38E0A724CC8DB3D6FB5391 /* flag-ic.png in Resources */,
+				024579523E956429BCE189A4 /* flag-icons-LICENSE.txt in Resources */,
+				7AA11DBF0E73E80985E6AC45 /* flag-id.png in Resources */,
+				93CEE4913504E2E3FF65791E /* flag-ie.png in Resources */,
+				5EB0D71839A9F8DE1C9C1401 /* flag-il.png in Resources */,
+				EF38F0B66F249BEA00ED30E9 /* flag-im.png in Resources */,
+				68B94ABBA5C8C6471558970C /* flag-in.png in Resources */,
+				EFEFA7339A78A5ABE2353DB9 /* flag-io.png in Resources */,
+				318787DB22F4A9541B7F2449 /* flag-iq.png in Resources */,
+				5610F16977A02E74E6F59ADA /* flag-ir.png in Resources */,
+				3838E51681041EE83E5D2E4E /* flag-is.png in Resources */,
+				0CA4FD36536FBA1AF1C30987 /* flag-it.png in Resources */,
+				EEADD3E3B0A66BD4372AEE7E /* flag-je.png in Resources */,
+				92F87E8304550EE4EF2B1C29 /* flag-jm.png in Resources */,
+				D2DD32567D757F079CC14AD4 /* flag-jo.png in Resources */,
+				2B0B6D79A3B9310FE2B5B767 /* flag-jp.png in Resources */,
+				FFC127727D235F303CBCF00E /* flag-ke.png in Resources */,
+				07117A060215925551369019 /* flag-kg.png in Resources */,
+				A4371484208D9EB1375AA59F /* flag-kh.png in Resources */,
+				6E332873D4D5C203426A675F /* flag-ki.png in Resources */,
+				8D36D4853BBAD3D57C06BB26 /* flag-km.png in Resources */,
+				D1D9B12E1D4A2E4E20AA53DF /* flag-kn.png in Resources */,
+				E5C40238F3460A8943E61C15 /* flag-kp.png in Resources */,
+				7676CBE3ABDB55957890D462 /* flag-kr.png in Resources */,
+				97F2F6F9A9F908534717B2F2 /* flag-kw.png in Resources */,
+				BB87432D0D6202CE06082D00 /* flag-ky.png in Resources */,
+				581E8D3D6225CC3FB5D21883 /* flag-kz.png in Resources */,
+				8EC28A82F8A648CCDBDBCF5E /* flag-la.png in Resources */,
+				F1E58A5E9727A88210D27DF4 /* flag-lb.png in Resources */,
+				9270600EF827EB5B0316699A /* flag-lc.png in Resources */,
+				D0A17CDDD13450AD3138564A /* flag-li.png in Resources */,
+				42A362284C815BB5459BAA71 /* flag-lk.png in Resources */,
+				ADF616AB0017F74D8B263F84 /* flag-lr.png in Resources */,
+				8D54C3AB911EA03C2FC13AEA /* flag-ls.png in Resources */,
+				4C04A068FBB589F6F6E09855 /* flag-lt.png in Resources */,
+				138CFF8F0E8F8F3982402E39 /* flag-lu.png in Resources */,
+				FE4B1F92FB2F5215A9FB1A9D /* flag-lv.png in Resources */,
+				E59C3819835DD83FA17EACA4 /* flag-ly.png in Resources */,
+				E52DB44215469E8C1CF0F25E /* flag-ma.png in Resources */,
+				0455936BAD84626BBEE1F44E /* flag-mc.png in Resources */,
+				8910AD045AB766210B2AFA72 /* flag-md.png in Resources */,
+				23AAA48980826697C9E166E2 /* flag-me.png in Resources */,
+				90BB7A0D9BE90FAD1832800F /* flag-mf.png in Resources */,
+				39E97184D0B704C228A9E8A4 /* flag-mg.png in Resources */,
+				25DB21E4623FB0C0E45DFD75 /* flag-mh.png in Resources */,
+				D706B5E22250194629B7FD87 /* flag-mk.png in Resources */,
+				0A3DC41BA62938DFFD94D4F9 /* flag-ml.png in Resources */,
+				EE69F9D46D13A0D39F1E3AA3 /* flag-mm.png in Resources */,
+				F6832CD839A1524072EBD837 /* flag-mn.png in Resources */,
+				5CE703ABAB1D78ECFEFE8B9A /* flag-mo.png in Resources */,
+				AF50B17CF17E9E290409E888 /* flag-mp.png in Resources */,
+				B8E573CC90F6BF67CC6DDF57 /* flag-mq.png in Resources */,
+				07A3B317C77587EC5860D6F0 /* flag-mr.png in Resources */,
+				84E6C40406E3CF86087DABAB /* flag-ms.png in Resources */,
+				D993FAC60749C4041507751F /* flag-mt.png in Resources */,
+				8E20E6F02D55ED957A835128 /* flag-mu.png in Resources */,
+				4F6B32DD65BE688CD5AEC2A0 /* flag-mv.png in Resources */,
+				CD8E606DA97621E2D40E59F0 /* flag-mw.png in Resources */,
+				07CB8C2B34878EAB8EB945FE /* flag-mx.png in Resources */,
+				F2900E705B3A7FC7318ADE84 /* flag-my.png in Resources */,
+				EC3E69DF93BFB45F668B3037 /* flag-mz.png in Resources */,
+				8E82BCBE34E400F96A1F4F61 /* flag-na.png in Resources */,
+				797404DF5B5454454EC18D26 /* flag-nc.png in Resources */,
+				98D4EAB08803DC79F41FBF11 /* flag-ne.png in Resources */,
+				3EFA9AFEE29990C1AF5E5043 /* flag-nf.png in Resources */,
+				20A85D5EF86003771D7C9178 /* flag-ng.png in Resources */,
+				4306E7FD5C6C9F3451611770 /* flag-ni.png in Resources */,
+				73ABF597BAB4256D252A1DA3 /* flag-nl.png in Resources */,
+				870BBD021E4904AF6349F5B3 /* flag-no.png in Resources */,
+				0CF73623285FAFA833DB195B /* flag-np.png in Resources */,
+				D2088897BF7207190247DEBE /* flag-nr.png in Resources */,
+				BB547797B5FDC34A022E2725 /* flag-nu.png in Resources */,
+				FA93EE8CACF94988B5A383E5 /* flag-nz.png in Resources */,
+				3BF11540EC3F2BAE38345113 /* flag-om.png in Resources */,
+				12D893D1C3AB8F9FD9380362 /* flag-pa.png in Resources */,
+				A5E2B59EFB974E2609BD572F /* flag-pc.png in Resources */,
+				154A3011400160249C5B709F /* flag-pe.png in Resources */,
+				A6299BAD867DE4333C7B3DD3 /* flag-pf.png in Resources */,
+				1458950FD14C8955F23E45C0 /* flag-pg.png in Resources */,
+				7C8FF368EF28CF3BFBF6380F /* flag-ph.png in Resources */,
+				1CE0B8BC3E10BA7A5F2874F8 /* flag-pk.png in Resources */,
+				99541C7B58C0603BF69D4AD9 /* flag-pl.png in Resources */,
+				903DB551E769C0141CE4AE49 /* flag-pm.png in Resources */,
+				CAF64F418BC1C354DACF82FA /* flag-pn.png in Resources */,
+				0E2A503A515770B49B74179F /* flag-pr.png in Resources */,
+				980AC4942750C9FAB4DFE7C4 /* flag-ps.png in Resources */,
+				433D7D40425C2ED8487A1595 /* flag-pt.png in Resources */,
+				8F4112E618F41B12630215B0 /* flag-pw.png in Resources */,
+				05877600D29A8540F4786D99 /* flag-py.png in Resources */,
+				AB5000A9A346E129735D0ABC /* flag-qa.png in Resources */,
+				DFA456AD44EBB3277E03C48F /* flag-re.png in Resources */,
+				BAA666562302458ED98E515A /* flag-ro.png in Resources */,
+				07CDB08A7F3FC2A116433EE4 /* flag-rs.png in Resources */,
+				1ACD7B375C85A733F83C28AC /* flag-ru.png in Resources */,
+				24F66B2AE8C33DCF3686C632 /* flag-rw.png in Resources */,
+				266D0FF43630A6B95A4C77D9 /* flag-sa.png in Resources */,
+				590E6F49FEB769B948E6371A /* flag-sb.png in Resources */,
+				C38C4E564D32F31503832237 /* flag-sc.png in Resources */,
+				AE386DD5F0AA261E60A097C3 /* flag-sd.png in Resources */,
+				70C8D84EEFDCB97E9D62A53D /* flag-se.png in Resources */,
+				E4F3029DC30A3405A6F5254C /* flag-sg.png in Resources */,
+				3E6E367CF4F5766AFAF15887 /* flag-sh.png in Resources */,
+				8899B442F9C619C4466FFADA /* flag-si.png in Resources */,
+				7BC0957149CE3A71EB72C247 /* flag-sj.png in Resources */,
+				FE6597D60BC27FD15D52AE39 /* flag-sk.png in Resources */,
+				812791C7A0E065A67572A382 /* flag-sl.png in Resources */,
+				D1626C71C5D5A2CB17F9F86C /* flag-sm.png in Resources */,
+				A08AC32F8412301712E41BC6 /* flag-sn.png in Resources */,
+				C68B4248CE810C32D5AB4DB8 /* flag-so.png in Resources */,
+				79BCE623CB0994ACE9D46345 /* flag-sr.png in Resources */,
+				E41E42541D902E05FBBE1C72 /* flag-ss.png in Resources */,
+				98745B54B039EE677528631F /* flag-st.png in Resources */,
+				B96C068C73BF99A0B5DF97A7 /* flag-sv.png in Resources */,
+				22CC543B093F3E77B26ECF67 /* flag-sx.png in Resources */,
+				426EA74F7A5ECB6A83AB2E0D /* flag-sy.png in Resources */,
+				D3FA99A7D4395FA3EF82B5EE /* flag-sz.png in Resources */,
+				4DE9DAC1523FC58E70D69E41 /* flag-tc.png in Resources */,
+				EBEBA13BB95498C9F895A9C4 /* flag-td.png in Resources */,
+				1EEDF0DD7045E9B2A6417EDA /* flag-tf.png in Resources */,
+				AC54A0322D58D6145F915335 /* flag-tg.png in Resources */,
+				572368153C02C42C44F121B5 /* flag-th.png in Resources */,
+				2DC111D8924C28CD049C22C9 /* flag-tj.png in Resources */,
+				CFBC6C27FDE5ECE8AAB7EFCC /* flag-tk.png in Resources */,
+				55C7BE4577C93BF85EBCAA24 /* flag-tl.png in Resources */,
+				F26916C2F49C0EF07F9AA861 /* flag-tm.png in Resources */,
+				D4CB9740B4553E5D69E756DE /* flag-tn.png in Resources */,
+				433C10775962C6176DFCF202 /* flag-to.png in Resources */,
+				66F44B59563D367DFF9D9651 /* flag-tr.png in Resources */,
+				589ED989F55B50EEBF959543 /* flag-tt.png in Resources */,
+				A64637034F6ADCBFC57EB173 /* flag-tv.png in Resources */,
+				58353ED291E64792988A5E97 /* flag-tw.png in Resources */,
+				38F6CBE4369507C9F5CC3F91 /* flag-tz.png in Resources */,
+				A6D13900102B0639BA1FBA91 /* flag-ua.png in Resources */,
+				C25764C975E009D3A77A17E6 /* flag-ug.png in Resources */,
+				60000BBA1FB411C987D5FA47 /* flag-um.png in Resources */,
+				14A6C5BA07D8DCEFE11AADE2 /* flag-un.png in Resources */,
+				FE708E740496779509D7F277 /* flag-us.png in Resources */,
+				94EB8CBCB3E7E391F6BB9142 /* flag-uy.png in Resources */,
+				3CE095D6A49B5157496621F5 /* flag-uz.png in Resources */,
+				B6FE073D5D33822B1687AAE2 /* flag-va.png in Resources */,
+				9AF90D31AFB19E8EBCF57238 /* flag-vc.png in Resources */,
+				42CE9F6ED8371846A60960DD /* flag-ve.png in Resources */,
+				6376201F939CB5742BD77519 /* flag-vg.png in Resources */,
+				6F015069B53749957AC1D991 /* flag-vi.png in Resources */,
+				C4000A12F6E77C3574656D8E /* flag-vn.png in Resources */,
+				F47426233470F94A8C439C5A /* flag-vu.png in Resources */,
+				3DD11F65F4906C42DFD8AAA1 /* flag-wf.png in Resources */,
+				6D63AFEA0992EB452A95FC60 /* flag-ws.png in Resources */,
+				9CE275B57CAED629FB187F3F /* flag-xk.png in Resources */,
+				A945CD13659C1EF8E02D87A4 /* flag-xx.png in Resources */,
+				85C92429A297A3F0B1D3B8B0 /* flag-ye.png in Resources */,
+				6736857CFA1AE55E710E9189 /* flag-yt.png in Resources */,
+				1694C97CAE232E6B6B99D0F8 /* flag-za.png in Resources */,
+				C49894FBD19D25A374766FE2 /* flag-zm.png in Resources */,
+				4E984832ED729248F7F84814 /* flag-zw.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
@@ -1240,7 +1859,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "git rev-parse --short=7 HEAD > \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt\" || echo unknown > \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt\"\n";
+			shellScript = "revision=unknown\nif head=$(git -C \"$SRCROOT\" rev-parse --short=7 HEAD) && changes=$(git -C \"$SRCROOT\" status --porcelain --untracked-files=normal); then\n  revision=\"$head\"\n  if [ -n \"$changes\" ]; then\n    revision=\"$revision - dirty\"\n  fi\nfi\necho \"$revision\" > \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1251,7 +1870,10 @@
 			files = (
 				2784AE712D37A635E7A4B21F /* App.swift in Sources */,
 				67E5467FDCBEB06DEF98EBBE /* Currency.swift in Sources */,
+				848C4451AC1C16E5EB66A6E6 /* CurrencyTypes.swift in Sources */,
+				EE42195DD419703316517FAF /* Intents.swift in Sources */,
 				2DB9E4D1469BA5FB652F446E /* Panel.swift in Sources */,
+				D879C4401D839832F4F968B4 /* WidgetStore.swift in Sources */,
 				5067AE9E86FCA4562489B4F7 /* Windows.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1264,6 +1886,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CC61BE6B7F4B67F423875642 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F87514E67FEBC53444000DF5 /* CurrencyTypes.swift in Sources */,
+				543A980089E9E7907561F5CE /* Intents.swift in Sources */,
+				F49262E311F6E1E5EA681D68 /* Widget.swift in Sources */,
+				5F53D0929A3709557902757B /* WidgetStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1272,9 +1905,54 @@
 			target = D41C0CB81FAE01855A7B7FB2 /* EasyCurrency */;
 			targetProxy = 6B06A2110568B8835E541A74 /* PBXContainerItemProxy */;
 		};
+		E0386E89ABADE85F424FB949 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DB79F561EA2A56F3FAA93DDE /* EasyCurrencyWidget */;
+			targetProxy = 50A54F69C51F5A5F2724B068 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0639579721172AECB693AF1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.stone.easycurrency.widget;
+				PRODUCT_MODULE_NAME = EasyCurrency;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_INSTALL_MODULE = NO;
+			};
+			name = Debug;
+		};
+		06B1FCC8E9EEC7406543BA45 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.stone.easycurrency.widget;
+				PRODUCT_MODULE_NAME = EasyCurrency;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_INSTALL_MODULE = NO;
+			};
+			name = Release;
+		};
 		4692E64944CD7A9CCD53538B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1308,10 +1986,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = KNS7MMQF3V;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1330,7 +2010,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 0.9.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1346,6 +2026,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = EasyCurrency/EasyCurrency.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = EasyCurrency/Info.plist;
@@ -1364,6 +2045,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = EasyCurrency/EasyCurrency.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = EasyCurrency/Info.plist;
@@ -1443,10 +2125,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = KNS7MMQF3V;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1459,7 +2143,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 0.9.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1496,6 +2180,15 @@
 			buildConfigurations = (
 				4692E64944CD7A9CCD53538B /* Debug */,
 				AEDF332BB079EC6BEAFE9869 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E7EFB8E322F0CDEE635619B3 /* Build configuration list for PBXNativeTarget "EasyCurrencyWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0639579721172AECB693AF1D /* Debug */,
+				06B1FCC8E9EEC7406543BA45 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

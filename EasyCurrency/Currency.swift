@@ -1,76 +1,127 @@
 import SwiftUI
-import AppKit
-
-struct Quote: Codable {
-    let base: String
-    let quote: String
-    let date: String
-    let rate: Decimal
-}
-
-struct Snapshot: Codable {
-    let synced: Date
-    let quotes: [String: Quote]
-
-    init(rows: [Quote], now: Date = .now) throws {
-        var valid = [String: Quote]()
-        for row in rows where row.base == "USD" && row.rate > 0 && row.quote.count == 3 {
-            valid[row.quote] = row
-        }
-        guard !valid.isEmpty else { throw URLError(.cannotParseResponse) }
-        synced = now
-        quotes = valid
-    }
-
-    func rate(_ code: String) -> Decimal? {
-        code == "USD" ? 1 : quotes[code]?.rate
-    }
-
-    func convert(_ amount: Decimal, from: String, to: String) -> Decimal? {
-        if from == to { return amount }
-        guard let source = rate(from), let target = rate(to) else { return nil }
-        let result = amount * target / source
-        return result.isNaN ? nil : result
-    }
-
-    var hasFutureDate: Bool {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd"
-        let today = formatter.string(from: .now)
-        return quotes.values.contains { $0.date > today }
-    }
-
-    var dates: String {
-        let days = quotes.values.map(\.date)
-        return Array(Set([days.min(), days.max()].compactMap { $0 })).sorted().joined(separator: " – ")
-    }
-}
-
-struct Selection: Codable {
-    var codes = ["USD","EUR","CNY","JPY","HKD","TWD","AUD","SGD","GBP"]
-    var source = "USD"
-    var amount: Decimal? = 1
-}
+import WidgetKit
 
 @MainActor
 final class CurrencyModel: ObservableObject {
+    private let defaults: UserDefaults
+    private let store: WidgetStore?
+    private var lastActivation: UUID?
+    private var receiving = false
+    private var pendingReload: Task<Void, Never>?
+    @Published var needsDefaultFocus: Bool
+    @Published private(set) var editorRevision = 0
     @Published var selection: Selection {
-        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(selection), forKey: "selection") }
+        didSet {
+            defaults.set(try? JSONEncoder().encode(selection), forKey: "selection")
+            guard !receiving, let store else { return }
+            let changedList = selection.codes != oldValue.codes
+            let state = try? store.update { state in
+                if changedList {
+                    state.independent = state.independent.filter { selection.codes.contains($0.value) }
+                }
+                // A reorder must not undo a simultaneous widget selection.
+                if changedList && selection.source == oldValue.source && selection.amount == oldValue.amount
+                    && selection.codes.contains(state.selection.source) && !restoring {
+                    state.selection.codes = selection.codes
+                } else {
+                    state.selection = selection
+                }
+            }
+            if let state, state.selection.source != selection.source { receiveSharedChanges() }
+            reloadWidgets(immediate: changedList || selection.source != oldValue.source)
+        }
     }
     @Published private(set) var snapshot: Snapshot?
     @Published private(set) var loading = false
     @Published private(set) var failed = false
+    private var restoring = false
     private var retryAfter = Date.distantPast
     private let cache = URL.applicationSupportDirectory
         .appending(path: "com.stone.easycurrency/rates.json")
 
-    init() {
-        let data = UserDefaults.standard.data(forKey: "selection") ?? Data()
-        selection = (try? JSONDecoder().decode(Selection.self, from: data)) ?? Selection()
+    init(defaults: UserDefaults = .standard, sharedStore: WidgetStore? = nil) {
+        store = sharedStore
+        self.defaults = defaults
+        let data = defaults.data(forKey: "selection") ?? Data()
+        let saved = try? JSONDecoder().decode(Selection.self, from: data)
+        let initial = WidgetState(selection: saved ?? Selection(), preferences: Self.preferences(defaults))
+        let shared = try? sharedStore?.update(initial: initial) { $0.preferences = initial.preferences }
+        selection = shared?.selection ?? initial.selection
+        lastActivation = shared?.activation
+        needsDefaultFocus = saved == nil && (shared?.selection.source ?? "USD") == "USD"
         if let data = try? Data(contentsOf: cache) {
             snapshot = try? JSONDecoder().decode(Snapshot.self, from: data)
         }
+        if let store {
+            if let snapshot { _ = try? store.save(snapshot) }
+            snapshot = store.rates() ?? snapshot
+            defaults.set(try? JSONEncoder().encode(selection), forKey: "selection")
+            reloadWidgets(immediate: true)
+        }
+    }
+
+    private static func preferences(_ defaults: UserDefaults) -> WidgetPreferences {
+        WidgetPreferences(digits: defaults.object(forKey: "digits") as? Int ?? 3,
+                          grouping: defaults.object(forKey: "grouping") as? Bool ?? true,
+                          language: defaults.string(forKey: "language") ?? "system")
+    }
+
+    func syncPreferences() {
+        guard let store else { return }
+        let preferences = Self.preferences(defaults)
+        guard store.read()?.preferences != preferences else { return }
+        _ = try? store.update { $0.preferences = preferences }
+        reloadWidgets(immediate: true)
+    }
+
+    func receiveSharedChanges() {
+        guard let store else { return }
+        if let rates = store.rates(), rates.synced > (snapshot?.synced ?? .distantPast) {
+            snapshot = rates
+            failed = false
+        }
+        guard let state = store.read(), lastActivation != state.activation else { return }
+        lastActivation = state.activation
+        editorRevision += 1
+        receiving = true
+        selection = state.selection
+        receiving = false
+        needsDefaultFocus = true
+    }
+
+    private func reloadWidgets(immediate: Bool) {
+        guard store != nil else { return }
+        pendingReload?.cancel()
+        pendingReload = Task {
+            if !immediate { try? await Task.sleep(for: .milliseconds(450)) }
+            guard !Task.isCancelled else { return }
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetStore.kind)
+        }
+    }
+
+    func restoreDefaultCurrencies() {
+        if let limit = defaults.object(forKey: "limit") as? Int, limit < Selection.defaultCodes.count {
+            defaults.set(Selection.defaultCodes.count, forKey: "limit")
+        }
+        // Invalidate pending field-editor callbacks before replacing the selection.
+        editorRevision += 1
+        restoring = true
+        selection = Selection()
+        restoring = false
+        needsDefaultFocus = true
+    }
+
+    func activate(_ code: String) {
+        guard code != selection.source, selection.codes.contains(code) else { return }
+        selection = Selection(codes: selection.codes, source: code, amount: 1)
+    }
+
+    func applyAmount(_ amount: Decimal?, from code: String, revision: Int) {
+        guard revision == editorRevision, selection.codes.contains(code) else { return }
+        guard code == selection.source else { return }
+        var next = selection
+        next.amount = amount
+        selection = next
     }
 
     func value(_ code: String) -> Decimal? {
@@ -85,7 +136,7 @@ final class CurrencyModel: ObservableObject {
         next.codes.removeAll { $0 == code }
         if next.source == code {
             next.source = next.codes.first(where: { value($0) != nil }) ?? next.codes[0]
-            next.amount = value(next.source)
+            next.amount = 1
         }
         selection = next
     }
@@ -99,60 +150,17 @@ final class CurrencyModel: ObservableObject {
         loading = true
         defer { loading = false }
         do {
-            let url = URL(string: "https://api.frankfurter.dev/v2/rates?base=USD")!
-            let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-            let rows = try JSONDecoder().decode([Quote].self, from: data)
-            let latest = try Snapshot(rows: rows)
+            let fetched = try await WidgetStore.fetch()
+            let latest = try store?.save(fetched) ?? fetched
+            snapshot = latest
+            reloadWidgets(immediate: true)
             try FileManager.default.createDirectory(at: cache.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(latest).write(to: cache, options: .atomic)
-            snapshot = latest
             retryAfter = .distantPast
             failed = false
         } catch {
             failed = true
             retryAfter = .now.addingTimeInterval(900)
         }
-    }
-}
-
-enum Money {
-    static func parse(_ text: String, locale: Locale = .current) -> Decimal? {
-        let decimal = locale.decimalSeparator ?? "."
-        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            .replacingOccurrences(of: locale.groupingSeparator ?? ",", with: "")
-            .replacingOccurrences(of: decimal, with: ".")
-        guard clean.range(of: #"^-?(?:[0-9]+\.?[0-9]*|\.[0-9]+)$"#, options: .regularExpression) != nil,
-              clean.filter(\.isNumber).count <= 30 else { return nil }
-        return Decimal(string: clean, locale: Locale(identifier: "en_US_POSIX"))
-    }
-
-    static func display(_ value: Decimal, digits: Int, grouping: Bool) -> String {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.maximumFractionDigits = digits
-        formatter.usesGroupingSeparator = grouping
-        formatter.roundingMode = .halfUp
-        return formatter.string(from: value as NSDecimalNumber) ?? "—"
-    }
-}
-
-enum CurrencyInfo {
-    static let regions: [String: String] = {
-        var map = [String:String]()
-        for region in Locale.Region.isoRegions where region.identifier.count == 2 {
-            if let code = Locale(identifier: "en_\(region.identifier)").currency?.identifier {
-                map[code] = region.identifier
-            }
-        }
-        for pair in ["USD":"US","EUR":"EU","GBP":"GB","AUD":"AU","NZD":"NZ","CHF":"CH","CNY":"CN","TWD":"TW","HKD":"HK","SGD":"SG","JPY":"JP"] {
-            map[pair.key] = pair.value
-        }
-        return map
-    }()
-
-    static func name(_ code: String, _ locale: Locale) -> String {
-        locale.localizedString(forCurrencyCode: code) ?? code
     }
 }

@@ -5,9 +5,11 @@ options:
 settings:
   SWIFT_VERSION: "5.0"
   GENERATE_INFOPLIST_FILE: YES
-  CODE_SIGN_IDENTITY: "-"
-  MARKETING_VERSION: 1.1.1
-  CURRENT_PROJECT_VERSION: 3
+  CODE_SIGN_IDENTITY: Apple Development
+  DEVELOPMENT_TEAM: KNS7MMQF3V
+  CODE_SIGN_STYLE: Manual
+  MARKETING_VERSION: 0.9.0
+  CURRENT_PROJECT_VERSION: 4
 packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
@@ -16,15 +18,25 @@ targets:
   EasyCurrency:
     type: application
     platform: macOS
-    sources: [EasyCurrency]
+    sources: [EasyCurrency, Shared]
+    entitlements:
+      path: EasyCurrency/EasyCurrency.entitlements
+      properties:
+        com.apple.security.application-groups: ["$(DEVELOPMENT_TEAM).com.stone.easycurrency"]
     dependencies:
       - package: Sparkle
+      - target: EasyCurrencyWidget
+        embed: true
     info:
       path: EasyCurrency/Info.plist
       properties:
+        CurrencyGroup: $(DEVELOPMENT_TEAM).com.stone.easycurrency
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.stone.easycurrency
+            CFBundleURLSchemes: [easycurrency]
         SUFeedURL: https://raw.githubusercontent.com/w8y56f/easy-currency/main/appcast.xml
         SUPublicEDKey: vQbDtirEJ53S4T2/vWsH0cNkc/RVKu9a4uHOEdhduvY=
         SURequireSignedFeed: true
@@ -36,7 +48,14 @@ targets:
       - name: Record revision
         basedOnDependencyAnalysis: false
         script: |
-          git rev-parse --short=7 HEAD > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt" || echo unknown > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt"
+          revision=unknown
+          if head=$(git -C "$SRCROOT" rev-parse --short=7 HEAD) && changes=$(git -C "$SRCROOT" status --porcelain --untracked-files=normal); then
+            revision="$head"
+            if [ -n "$changes" ]; then
+              revision="$revision - dirty"
+            fi
+          fi
+          echo "$revision" > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/revision.txt"
         outputFiles:
           - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/revision.txt
     settings:
@@ -45,6 +64,31 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency
       ENABLE_USER_SCRIPT_SANDBOXING: NO
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  EasyCurrencyWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Widget, Shared, EasyCurrency/Flags, EasyCurrency/Localizable.xcstrings]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.stone.easycurrency.widget
+      PRODUCT_MODULE_NAME: EasyCurrency
+      SWIFT_INSTALL_MODULE: NO
+      SKIP_INSTALL: YES
+      APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Easy Currency
+        CurrencyGroup: $(DEVELOPMENT_TEAM).com.stone.easycurrency
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups: ["$(DEVELOPMENT_TEAM).com.stone.easycurrency"]
   EasyCurrencyTests:
     type: bundle.unit-test
     platform: macOS
