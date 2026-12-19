@@ -7,10 +7,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <item>
       <title>Easy Currency 0.9.1</title>
       <link>https://github.com/w8y56f/easy-currency/releases/tag/v0.9.1</link>
-      <pubDate>Sat, 19 Dec 2026 14:06:31 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 14:22:58 +0000</pubDate>
       <description sparkle:format="plain-text">## 简体中文
 
-Easy Currency 0.9.1（构建号 5）支持 macOS 15 及以上版本的 Apple 芯片和 Intel Mac。
+Easy Currency 0.9.1（构建号 6）支持 macOS 15 及以上版本的 Apple 芯片和 Intel Mac。
 
 ### 新增功能
 
@@ -18,6 +18,7 @@ Easy Currency 0.9.1（构建号 5）支持 macOS 15 及以上版本的 Apple 芯
 
 ### 功能优化
 
+- 三种尺寸的小组件均按分钟显示距上次刷新汇率的时间，并用蓝色突出刷新按钮。小号组件分两行显示时间和操作按钮。
 - 从 Finder 或 Spotlight 打开应用时，汇率面板会自动展开，Dock 中也会显示应用图标。收起面板并关闭设置窗口后，应用继续驻留菜单栏。登录时自动启动仍保持静默。
 - 菜单栏采用新的单色 ¥⇄$ 图标，随菜单栏背景自动切换深浅。
 
@@ -25,7 +26,7 @@ Easy Currency 0.9.1（构建号 5）支持 macOS 15 及以上版本的 Apple 芯
 
 ## English
 
-Easy Currency 0.9.1 (build 5) supports Apple silicon and Intel Macs running macOS 15 or later.
+Easy Currency 0.9.1 (build 6) supports Apple silicon and Intel Macs running macOS 15 or later.
 
 ### New Features
 
@@ -33,14 +34,15 @@ Easy Currency 0.9.1 (build 5) supports Apple silicon and Intel Macs running macO
 
 ### Improvements
 
+- All three widget sizes now show the time since the last rate refresh in minutes and highlight the refresh button in blue. The small widget places the time and controls on separate lines.
 - Opening the app from Finder or Spotlight now shows the currency panel and Dock icon immediately. Once you dismiss the panel and close Settings, the app stays in the menu bar. Launching at login remains silent.
 - The new monochrome ¥⇄$ icon adapts to light and dark menu bar backgrounds.
 
 **Installation** Open the DMG and drag Easy Currency into Applications. This build is signed with an Apple Development certificate and has not been notarized by Apple. macOS may block the first launch.</description>
-      <sparkle:version>5</sparkle:version>
+      <sparkle:version>6</sparkle:version>
       <sparkle:shortVersionString>0.9.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/w8y56f/easy-currency/releases/download/v0.9.1/easy-currency-0.9.1-universal.dmg" length="3335379" type="application/octet-stream" sparkle:edSignature="j+8LPkqd32oKCSBuAaQgChXF00vH6YgVDOaOeHAi2b0nR08Kk7WBHoXFObyInZqAY57uLMzI90EpC014+BEEBA=="></enclosure>
+      <enclosure url="https://github.com/w8y56f/easy-currency/releases/download/v0.9.1/easy-currency-0.9.1-universal.dmg" length="3338910" type="application/octet-stream" sparkle:edSignature="bR9yX7331re9rnBFc/l93xAxKa3YTdcrKeRz7AabA8Su1OgICQNVFkn8ZFgKtLAuaGhBaSoGM7dIycBA5PUODQ=="></enclosure>
     </item>
     <item>
       <title>Easy Currency 0.9.0</title>
@@ -78,6 +80,6 @@ Easy Currency 0.9.0 (build 4) is the first release for Apple silicon and Intel M
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: sPIP40FsjBDdowo+M/S56zq0A5MB8xZh7CgdBL2mn1BNWn1ALO0axGOuPXW8fc6GYNi3fd1twXjW50d1qT8DDg==
-length: 5554
+edSignature: 3EkRfS+qEhXzm43px4u/g9t4axrGLl8Tc0OODKyFll9oPRBLbxtji8W7jOJQVf+k6JCTR0u8idfeNwB7t1zNAQ==
+length: 5905
 -->
