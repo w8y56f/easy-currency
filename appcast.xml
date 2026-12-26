@@ -5,6 +5,32 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Easy Currency</title>
     <link>https://github.com/w8y56f/easy-currency/releases</link>
     <item>
+      <title>Easy Currency 1.0.0</title>
+      <link>https://github.com/w8y56f/easy-currency/releases/tag/v1.0.0</link>
+      <pubDate>Sat, 26 Dec 2026 11:12:24 +0000</pubDate>
+      <description sparkle:format="plain-text">## 简体中文
+
+### 功能优化
+
+- 三种尺寸的小组件都使用更短的汇率更新时间。满一小时后，219 分钟会显示为「3小时39分钟」。满一天后改用天和小时。
+- 开发版和正式版的应用与小组件可以同时安装，方便分别测试和使用。
+
+Easy Currency 1.0.0（构建号 7）支持 Apple 芯片和 Intel Mac。此版本未经 Apple 公证，macOS 可能会阻止首次打开。
+
+## English
+
+### Improvements
+
+- All three widget sizes now show shorter rate update times. For example, 219 minutes appears as “3h 39min”. After a day, widgets show days and hours.
+- Development and release builds of the app and its widgets can now be installed side by side.
+
+Easy Currency 1.0.0 (build 7) supports Apple silicon and Intel Macs. This release has not been notarized by Apple, so macOS may block it on first launch.</description>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/w8y56f/easy-currency/releases/download/v1.0.0/easy-currency-1.0.0-universal.dmg" length="3343005" type="application/octet-stream" sparkle:edSignature="jx5v0sNY5L/0e4s8K6xcGFfdlgp3oJMb12+fvCjVx8XcTthmZ3bCU0KQ1exWbEy7lFdq/GhjfRaajZejF5n2Bg=="></enclosure>
+    </item>
+    <item>
       <title>Easy Currency 0.9.1</title>
       <link>https://github.com/w8y56f/easy-currency/releases/tag/v0.9.1</link>
       <pubDate>Sat, 19 Dec 2026 14:22:58 +0000</pubDate>
@@ -80,6 +106,6 @@ Easy Currency 0.9.0 (build 4) is the first release for Apple silicon and Intel M
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 3EkRfS+qEhXzm43px4u/g9t4axrGLl8Tc0OODKyFll9oPRBLbxtji8W7jOJQVf+k6JCTR0u8idfeNwB7t1zNAQ==
-length: 5905
+edSignature: /Yy26MUhL7UQc+Hzw8CywbogjluUJZzEeJ2gp1veot+OC4Hjh0xFsOzRB3MfP4j/X98ak+Ecs6oitB+lQbtoBQ==
+length: 7515
 -->
