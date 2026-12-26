@@ -1,6 +1,37 @@
 import Foundation
 import WidgetKit
 
+struct RateAgeFormat {
+    let synced: Date
+    let chinese: Bool
+
+    private func minutes(at date: Date) -> Int {
+        Int(max(0, date.timeIntervalSince(synced)) / 60)
+    }
+
+    func format(_ value: Date) -> String {
+        let minutes = minutes(at: value)
+        let hours = minutes / 60
+        if hours == 0 { return "\(minutes)" + (chinese ? "分钟" : "min") }
+
+        let days = hours / 24
+        let first = days > 0 ? days : hours
+        let second = days > 0 ? hours % 24 : minutes % 60
+        let units = chinese ? ["分钟", "小时", "天"] : ["min", "h", "d"]
+        let index = days > 0 ? 2 : 1
+        let leading = "\(first)" + units[index]
+        guard second > 0 else { return leading }
+        return leading + (chinese ? "" : " ") + "\(second)" + units[index - 1]
+    }
+
+    func nextChange(after input: Date) -> Date {
+        let minutes = minutes(at: input)
+        let step = minutes >= 1440 ? 60 : 1
+        return synced.addingTimeInterval(TimeInterval((minutes / step + 1) * step * 60))
+    }
+
+}
+
 struct WidgetPreferences: Codable, Equatable {
     var digits = 3
     var grouping = true

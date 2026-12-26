@@ -2,6 +2,26 @@ import XCTest
 @testable import EasyCurrency
 
 final class CurrencyTests: XCTestCase {
+    func testWidgetRateAge() throws {
+        let synced = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let en = RateAgeFormat(synced: synced, chinese: false)
+        let zh = RateAgeFormat(synced: synced, chinese: true)
+        for (minutes, english, chinese) in [
+            (-1, "0min", "0分钟"), (0, "0min", "0分钟"), (59, "59min", "59分钟"),
+            (60, "1h", "1小时"), (219, "3h 39min", "3小时39分钟"),
+            (1439, "23h 59min", "23小时59分钟"), (1440, "1d", "1天"),
+            (1659, "1d 3h", "1天3小时")
+        ] {
+            let date = synced.addingTimeInterval(Double(minutes * 60))
+            XCTAssertEqual(en.format(date), english)
+            XCTAssertEqual(zh.format(date), chinese)
+            let next = en.nextChange(after: date)
+            XCTAssertGreaterThan(next, date)
+            XCTAssertNotEqual(en.format(next), english)
+            XCTAssertEqual(en.format(next.addingTimeInterval(-0.01)), english)
+        }
+    }
+
     func testConversionAndCache() throws {
         let rows = [Quote(base: "USD", quote: "CNY", date: "2026-12-18", rate: 7),
                     Quote(base: "USD", quote: "SGD", date: "2026-12-17", rate: 1.25)]
