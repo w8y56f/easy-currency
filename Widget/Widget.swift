@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 struct RateEntry: TimelineEntry {
-    var date = Date()
+    let date = Date()
     let state: WidgetState
     let rates: Snapshot?
     let config: CurrencyConfiguration
@@ -32,21 +32,9 @@ struct Provider: AppIntentTimelineProvider {
         }
         let entry = RateEntry(state: store?.read() ?? WidgetState(), rates: rates, config: configuration)
         let next = max(Date.now.addingTimeInterval(900), rates?.synced.addingTimeInterval(21600) ?? .distantPast)
-        guard configuration.showTime, let synced = rates?.synced else {
-            return Timeline(entries: [entry], policy: .after(next))
-        }
-        // Widget hosts cannot decode app-defined format styles. Archive plain text
-        // and schedule changes in bounded batches, independent of network fetches.
-        let age = RateAgeFormat(synced: synced, chinese: false)
-        var entries = [entry]
-        var change = age.nextChange(after: entry.date)
-        while change < next && entries.count < 60 {
-            var updated = entry
-            updated.date = change
-            entries.append(updated)
-            change = age.nextChange(after: change)
-        }
-        return Timeline(entries: entries, policy: .after(min(next, change)))
+        // Let the host update elapsed time. Per-minute entries duplicate the entire
+        // view and can exceed the WidgetKit archive limit on large widgets.
+        return Timeline(entries: [entry], policy: .after(next))
     }
 }
 
@@ -178,9 +166,8 @@ struct RateView: View {
 
     private func refreshTime(_ date: Date) -> Text {
         let time = date.formatted(.verbatim("\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits)", timeZone: .current, calendar: .current))
-        let chinese = preferences.locale.language.languageCode?.identifier == "zh"
-        let age = RateAgeFormat(synced: date, chinese: chinese).format(entry.date)
-        if chinese {
+        let age = Text(.currentDate, format: .offset(to: date, allowedFields: [.day, .hour, .minute], sign: .never))
+        if preferences.locale.language.languageCode?.identifier == "zh" {
             return Text("\(time) · \(age)前刷新汇率")
         }
         return Text("\(time) · Rates updated \(age) ago")
