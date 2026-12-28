@@ -5,6 +5,30 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>Easy Currency</title>
     <link>https://github.com/w8y56f/easy-currency/releases</link>
     <item>
+      <title>Easy Currency 1.0.1</title>
+      <link>https://github.com/w8y56f/easy-currency/releases/tag/v1.0.1</link>
+      <pubDate>Mon, 28 Dec 2026 12:38:43 +0000</pubDate>
+      <description sparkle:format="plain-text">## 简体中文
+
+### 问题修复
+
+- 修复了开启“显示更新时间”后，大号小组件可能一直显示占位符、无法显示汇率的问题。小组件现在由系统自动更新已过去的时间，时间单位的显示方式可能略有变化。
+
+Easy Currency 1.0.1（构建号 8）支持 Apple 芯片和 Intel Mac。此版本未经 Apple 公证，macOS 可能会阻止首次打开。
+
+## English
+
+### Bug Fixes
+
+- Fixed an issue where the large widget could keep showing placeholders instead of exchange rates when Show Update Time was enabled. The system now updates the elapsed time automatically, so time units may look slightly different.
+
+Easy Currency 1.0.1 (build 8) supports Apple silicon and Intel Macs. This release has not been notarized by Apple. macOS may prevent it from opening the first time.</description>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/w8y56f/easy-currency/releases/download/v1.0.1/easy-currency-1.0.1-universal.dmg" length="3340479" type="application/octet-stream" sparkle:edSignature="jlI1w4XKCIN67Dt5dZje9Uy4h++3Gsv8ekBHNLBZ3Ui6qqGOyUTohdwvQltd7mr3dxNvbV37LNMPTFgsVxRhBw=="></enclosure>
+    </item>
+    <item>
       <title>Easy Currency 1.0.0</title>
       <link>https://github.com/w8y56f/easy-currency/releases/tag/v1.0.0</link>
       <pubDate>Sat, 26 Dec 2026 11:12:24 +0000</pubDate>
@@ -106,6 +130,6 @@ Easy Currency 0.9.0 (build 4) is the first release for Apple silicon and Intel M
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: /Yy26MUhL7UQc+Hzw8CywbogjluUJZzEeJ2gp1veot+OC4Hjh0xFsOzRB3MfP4j/X98ak+Ecs6oitB+lQbtoBQ==
-length: 7515
+edSignature: MBpIaTF8Lo078s6SD05iUIa5QYFTj/iiRKgtGaxG6Wqr+PQtOi6uBaltiPpdEEUYpM23MpVo/O3wLAauZW2EAA==
+length: 9083
 -->
